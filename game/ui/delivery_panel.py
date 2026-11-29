@@ -50,7 +50,10 @@ class DeliveryPanel:
         self._box(panel_x, 0, right_edge, height, (25, 39, 48))
         self._box(panel_x, 0, panel_x + 2, height, EDGE)
         self.value_font.draw(panel_x + 24, height - 34, '배송 현황', CREAM, max_width=232)
-        self.label_font.draw(panel_x + 24, height - 60, '출발 기준 마감 / 고객 기분',
+        guidance = ('수령 후 배송 위치가 표시됩니다' if controller.state == StageState.WAITING else
+                    '배송 완료 · 미니맵의 복귀 지점으로' if controller.state == StageState.RETURNING else
+                    '배송지 이름 = 지도·고객 이름표')
+        self.label_font.draw(panel_x + 24, height - 60, guidance,
                              MUTED, max_width=232)
         self._box(panel_x + 12, height - 78, right_edge - 12, height - 76, EDGE)
 
@@ -65,7 +68,7 @@ class DeliveryPanel:
             self._box(left + 2, bottom + 6, left + 4, top - 6, color)
             x = left + 12
             # 구획별 폭을 제한해 긴 글자와 숫자가 옆 정보에 닿지 않게 한다.
-            self.font.draw(x, top - 17, house.label.removesuffix('집'), CREAM, max_width=80)
+            self.font.draw(x, top - 17, house.label, CREAM, max_width=80)
             self.label_font.draw(x + 90, top - 17, status, color, max_width=142)
             self.value_font.draw(x, top - 40, message, color, max_width=232)
             self.label_font.draw(x, top - 62, f'기분: {mood}', MUTED, max_width=174)

@@ -83,12 +83,15 @@ class CargoDebugText:
         self.delivery_panel.draw(width, height, delivery_houses, cargo_by_id, controller)
 
         if controller.state == StageState.RETURNING:
-            self._notice('배달소로 돌아가세요')
+            self._notice('배송 완료! 미니맵의 복귀 지점으로 이동하세요. 배달소 구역에 들어가면 완료됩니다.')
         elif controller.state == StageState.FAILED:
             reason = controller.failure_reason
             self._notice(reason, kind='실패', priority=100)
         elif waiting:
-            self._notice('배달소에서 화물을 수령하세요')
+            self._notice('먼저 미니맵의 배달소로 이동하세요. 화물 수령 → 고객 배송 → 배달소 복귀')
+        elif controller.state == StageState.DELIVERING:
+            self._notice(f'남은 배송 {len(delivery_houses) - completed}곳 · '
+                         '우측 배송지 이름을 미니맵과 고객 이름표에서 찾으세요. 배송 후 배달소 복귀')
 
         if debug_view.enabled:
             lines = [f'FPS {game_framework.fps:.1f} | 계산 {game_framework.update_ms:.1f}ms',
@@ -124,7 +127,7 @@ class CargoDebugText:
 
     def draw_delivery_hint(self, target):
         if target is not None:
-            self._notice(f'Space: {target.label} 배달', kind='조작', priority=70)
+            self._notice(f'Space: {target.label} 배달 · 고객 앞 배송 구역', kind='조작', priority=70)
 
     def draw_signal_penalty(self, penalties):
         if penalties.notice_remaining > 0:
@@ -154,7 +157,7 @@ class CargoDebugText:
 
     def draw_pickup_hint(self, visible):
         if visible:
-            self._notice('Space: 화물 수령', kind='조작', priority=70)
+            self._notice('Space: 화물 수령 · 고객 배송 후 배달소로 복귀', kind='조작', priority=70)
 
     def draw_clear_result(self, delivery_houses, total_revenue, target_revenue):
         completed = sum(house.delivered for house in delivery_houses)

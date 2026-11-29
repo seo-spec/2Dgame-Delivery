@@ -129,11 +129,12 @@ class MiniMap:
             self._circle_line(x, y + 2, x, y, CREAM)
             self._disk(x, y - 2, 0.8, CREAM)
 
-    def _legend(self):
+    def _legend(self, returning=False):
         cx, cy = self.center_x, self.center_y
         # 기존 원 안의 하단 여백만 사용하므로 외부 예약 영역은 늘어나지 않는다.
         for x, y, kind, label in ((cx - 48, cy - 68, 'player', '나'),
-                                  (cx + 8, cy - 68, 'delivery', '배송'),
+                                  (cx + 8, cy - 68, 'return' if returning else 'delivery',
+                                   '복귀' if returning else '배송'),
                                   (cx - 48, cy - 84, 'complete', '완료'),
                                   (cx + 8, cy - 84, 'danger', '위험')):
             if kind == 'player':
@@ -146,6 +147,12 @@ class MiniMap:
             elif kind == 'complete':
                 self._circle_line(x - 4, y, x - 1, y - 3, MINT)
                 self._circle_line(x - 1, y - 3, x + 4, y + 3, MINT)
+            elif kind == 'return':
+                self._circle_line(x - 4, y, x, y + 4, MINT)
+                self._circle_line(x, y + 4, x + 4, y, MINT)
+                self._circle_line(x - 3, y, x - 3, y - 4, MINT)
+                self._circle_line(x - 3, y - 4, x + 3, y - 4, MINT)
+                self._circle_line(x + 3, y - 4, x + 3, y, MINT)
             else:
                 self._ring(x, y, 4, RED)
                 self._circle_line(x - 2, y - 2, x + 2, y + 2, CREAM)
@@ -197,6 +204,12 @@ class MiniMap:
             self._disk(sx, sy, 4, color)
             if returning:
                 self._ring(sx, sy, 7, color)
+                # 배달소는 배송지 사각형과 다른 집 기호로 복귀 목적지를 구분한다.
+                self._circle_line(sx - 5, sy, sx, sy + 5, CREAM)
+                self._circle_line(sx, sy + 5, sx + 5, sy, CREAM)
+                self._circle_line(sx - 4, sy, sx - 4, sy - 4, CREAM)
+                self._circle_line(sx - 4, sy - 4, sx + 4, sy - 4, CREAM)
+                self._circle_line(sx + 4, sy - 4, sx + 4, sy, CREAM)
             self._text('복귀' if returning else '배달소', sx - 25, sy - 20, color)
         for house in delivery_houses:
             x, y = self.world_to_minimap(house.x, house.y)
@@ -207,8 +220,8 @@ class MiniMap:
             else:
                 draw_rectangle(round(x - 3), round(y - 3), round(x + 3), round(y + 3),
                                *color, filled=True)
-            # 색 외에도 완료 기호를 추가한다. A~E의 짧은 이름으로 서로 구분한다.
-            self._text(house.label.removesuffix('집'),
+            # 월드 고객 이름표·우측 패널과 같은 식별자를 사용한다.
+            self._text(house.label,
                        x + 5, y + 3, color)
         x, y = self.world_to_minimap(motorcycle.x, motorcycle.y)
         forward = (cos(motorcycle.angle), sin(motorcycle.angle))
@@ -221,4 +234,4 @@ class MiniMap:
             self._circle_line(start[0], start[1], end[0], end[1], MINT)
         self._disk(x, y, 1.5, CREAM)
         self.font.draw(round(cx - 5), round(cy + 86), 'N', CREAM, max_width=12)
-        self._legend()
+        self._legend(returning)
