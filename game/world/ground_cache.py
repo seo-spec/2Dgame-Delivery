@@ -24,7 +24,7 @@ def _rules(road_map):
     selected = {
         'road_finish.py': {'ASPHALT_TINT', 'PAINT_TINT', '_compose', '_road_mask', '_fade_alpha',
                            '_quiet_mask', '_grass_color', '_tint', '_strength', '_material_pixels', '_fade_axes',
-                           '_paint_paving', '_paint_entrances', '_paint_markings'},
+                           '_paint_paving', '_paint_entrances', '_paint_markings', '_paint_extra_markings'},
         'start_scene_art.py': {'GROUND_BOUNDS', 'TINTS', 'ground_strength', 'ground_tint',
                                '_solid_ground_tint'},
         'road_geometry.py': {'GRASS_COLOR', 'SIDEWALK_COLOR', 'MARKING_COLOR'},
@@ -120,6 +120,8 @@ def cache_entry(road_map, config):
             sidewalks.append((l, b, r, t + 1))
         inputs['sidewalks'] = mask_rectangles(sidewalks)
         inputs['markings'] = mask_rectangles(markings)
+        inputs['extra_markings'] = [m for m in road_map.config.get('road_markings', [])
+                                    if intersects(m['bounds'])]
         yard = config.get('forecourt')
         inputs['forecourt'] = ({key: yard[key] for key in ('bounds', 'edge_fade')}
                                if yard and intersects(yard['bounds']) else None)

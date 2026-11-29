@@ -13,7 +13,7 @@ def ground_inputs(stage_id=1):
     from game.config.stages import get_stage
     from game.world.road_map import RoadMap
     from game.world.road_geometry import RoadGeometry
-    from game.world.road_surface import RoadSurface
+    from game.world.road_surface import RoadSurface, access_road_bounds
 
     model = RoadMap.__new__(RoadMap)
     model.stage_config = get_stage(stage_id).require_ready()
@@ -33,9 +33,7 @@ def ground_inputs(stage_id=1):
                   for x, y, connection in model.tiles
                   for l, b, r, t in model.geometry.road_tiles[connection]]
     for path in model.config.get('access_paths', []):
-        l, b, r, t = path['bounds']
-        curb = path['curb_width']
-        rectangles.append((l + curb, b, r - curb, t + 1))
+        rectangles.append(access_road_bounds(path))
     model.road_surface = RoadSurface(rectangles)
     finish = model.config['road_finish']
     regions = [finish['bounds'], *finish.get('extensions', [])]

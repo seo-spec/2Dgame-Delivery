@@ -83,7 +83,21 @@ class RoadFinish:
                                layout, _pump_loading_events)
         self._paint_entrances(pixels, mask, road_map, config)
         self._paint_markings(pixels, mask, quiet, road_map)
+        self._paint_extra_markings(pixels, mask, road_map)
         return pixels
+
+    def _paint_extra_markings(self, pixels, mask, road_map):
+        for marking in road_map.config.get('road_markings', []):
+            left,bottom,right,top = marking['bounds']
+            for wy in range(max(self.bottom,bottom), min(self.bottom+self.height,top)):
+                if wy % 16 == 0:
+                    _pump_loading_events()
+                row = self.height-1-(wy-self.bottom)
+                for wx in range(max(self.left,left), min(self.left+self.width,right)):
+                    index = row*self.width+wx-self.left
+                    if mask[index]:
+                        color = marking.get('color', PAINT_TINT)
+                        pixels[index*4:index*4+3] = bytes(color)
 
     def _road_mask(self, rectangles):
         """반열린 월드 사각형을 표시용 마스크로 변환한다. 판정 데이터는 수정하지 않는다."""

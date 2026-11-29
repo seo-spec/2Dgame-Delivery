@@ -13,7 +13,7 @@ from game.core import debug_view
 from game.core import loading_feedback
 from game.world.traffic_signal import TrafficSignal
 from game.world.road_geometry import ASPHALT_COLOR, GRASS_COLOR, SIDEWALK_COLOR, RoadGeometry
-from game.world.road_surface import RoadSurface
+from game.world.road_surface import RoadSurface, access_road_bounds
 from game.world.road_finish import RoadFinish
 from game.world.depot_ambience import DepotAmbience
 from game.world.tree_sway import TreeSway
@@ -52,9 +52,7 @@ class RoadMap:
         ]
         # 진입로의 아스팔트도 실제 그리는 범위와 동일하게 합친다. 연석 제외.
         for path in self.config.get('access_paths', []):
-            left, bottom, right, top = path['bounds']
-            curb = path['curb_width']
-            rectangles.append((left + curb, bottom, right - curb, top + 1))
+            rectangles.append(access_road_bounds(path))
         self.road_surface = RoadSurface(rectangles)
         self.spawn = self.config['spawn']
         self.road_finish = None
@@ -157,13 +155,14 @@ class RoadMap:
         for path in self.config.get('access_paths', []):
             left, bottom, right, top = path['bounds']
             curb = path['curb_width']
-            for x1, x2, color in (
-                (left, right, SIDEWALK_COLOR),
-                (left + curb, right - curb, ASPHALT_COLOR),
+            for bounds, color in (
+                ((left,bottom,right,top+1), SIDEWALK_COLOR),
+                (access_road_bounds(path), ASPHALT_COLOR),
             ):
-                sx1, sy1 = self.camera.world_to_screen(x1, bottom)
-                sx2, sy2 = self.camera.world_to_screen(x2, top)
-                draw_rectangle(round(sx1), round(sy1), round(sx2) - 1, round(sy2),
+                x1,y1,x2,y2 = bounds
+                sx1, sy1 = self.camera.world_to_screen(x1, y1)
+                sx2, sy2 = self.camera.world_to_screen(x2, y2)
+                draw_rectangle(round(sx1), round(sy1), round(sx2) - 1, round(sy2)-1,
                                *color, filled=True)
 
     def _visible(self, x, y, width, height):

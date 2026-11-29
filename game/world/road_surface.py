@@ -3,6 +3,15 @@
 from math import isfinite, sqrt
 
 
+def access_road_bounds(path):
+    """진입로/큰길 덧붙임의 연석을 제외한 실제 아스팔트 반열린 사각형."""
+    left, bottom, right, top = path['bounds']
+    curb = path['curb_width']
+    if path.get('orientation') == 'horizontal':
+        return left, bottom+curb, right, top-curb+1
+    return left+curb, bottom, right-curb, top+1
+
+
 class RoadSurface:
     """닫힌 픽셀 셀 영역 [left, right] × [bottom, top]의 합집합.
 

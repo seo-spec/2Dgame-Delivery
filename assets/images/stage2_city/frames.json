@@ -1,0 +1,74 @@
+{
+  "station_kiosk_v1.png": {
+    "reference_rect": [
+      10,
+      0,
+      84,
+      96
+    ],
+    "source_rect": [
+      298,
+      190,
+      729,
+      833
+    ],
+    "reference_size": [
+      104,
+      96
+    ]
+  },
+  "pedestrians_walk_v1.png": {
+    "reference_rect": [
+      0,
+      0,
+      256,
+      128
+    ],
+    "source_rect": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "reference_size": [
+      256,
+      128
+    ]
+  },
+  "city_bus_v1.png": {
+    "reference_rect": [
+      0,
+      0,
+      64,
+      160
+    ],
+    "source_rect": [
+      96,
+      40,
+      599,
+      1907
+    ],
+    "reference_size": [
+      64,
+      160
+    ]
+  },
+  "market_station_v1.png": {
+    "reference_rect": [
+      0,
+      11,
+      560,
+      297
+    ],
+    "source_rect": [
+      42,
+      72,
+      1576,
+      836
+    ],
+    "reference_size": [
+      560,
+      320
+    ]
+  }
+}

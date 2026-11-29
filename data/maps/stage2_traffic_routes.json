@@ -399,6 +399,110 @@
           "end_degrees": 180
         }
       ]
+    },
+    {
+      "id": "s2_station_bus",
+      "vehicle": "bus",
+      "sprite": "city_bus",
+      "loop": true,
+      "speed_initial": 65,
+      "start_fraction": 0.6,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            474,
+            2004
+          ],
+          "end": [
+            474,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            2400
+          ],
+          "radius": 126,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            600,
+            2526
+          ],
+          "end": [
+            1896,
+            2526
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1896,
+            2496
+          ],
+          "radius": 30,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            1926,
+            2496
+          ],
+          "end": [
+            1926,
+            2004
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1896,
+            2004
+          ],
+          "radius": 30,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1896,
+            1974
+          ],
+          "end": [
+            504,
+            1974
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            504,
+            2004
+          ],
+          "radius": 30,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ],
+      "stops": [
+        {
+          "point": [
+            1740,
+            1974
+          ],
+          "dwell_seconds": 3.0,
+          "name": "시장역 정류장"
+        }
+      ]
     }
   ],
   "requirements": [
@@ -407,5 +511,103 @@
     "앞차 제동·차간거리",
     "운석 차단 시 대기와 재출발",
     "플레이어 동적 충돌·접촉 피해 중복 방지"
+  ],
+  "pedestrians": [
+    {
+      "id": "station_w1",
+      "points": [
+        [
+          1230,
+          2040
+        ],
+        [
+          1330,
+          2040
+        ]
+      ],
+      "variant": 0,
+      "phase": 0.0,
+      "speed": 22
+    },
+    {
+      "id": "station_w2",
+      "points": [
+        [
+          1260,
+          2012
+        ],
+        [
+          1350,
+          2012
+        ]
+      ],
+      "variant": 1,
+      "phase": 0.5,
+      "speed": 20
+    },
+    {
+      "id": "station_e",
+      "points": [
+        [
+          1850,
+          2130
+        ],
+        [
+          1850,
+          2280
+        ]
+      ],
+      "variant": 1,
+      "phase": 0.2,
+      "speed": 24
+    },
+    {
+      "id": "north",
+      "points": [
+        [
+          1110,
+          2695
+        ],
+        [
+          1200,
+          2695
+        ]
+      ],
+      "variant": 0,
+      "phase": 0.4,
+      "speed": 25
+    },
+    {
+      "id": "market_s",
+      "points": [
+        [
+          1420,
+          1210
+        ],
+        [
+          1580,
+          1210
+        ]
+      ],
+      "variant": 1,
+      "phase": 0.7,
+      "speed": 24
+    },
+    {
+      "id": "market_c",
+      "points": [
+        [
+          2640,
+          1780
+        ],
+        [
+          2700,
+          1780
+        ]
+      ],
+      "variant": 0,
+      "phase": 0.1,
+      "speed": 22
+    }
   ]
 }

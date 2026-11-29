@@ -168,7 +168,7 @@ def init(stage_config=None):
             building['id'], *building['position'], cargo_id,
             zone_offset=building['delivery_zone']['offset'],
             zone_size=building['delivery_zone']['size'],
-            base_fee=base_fee, deadline=deadline, label=label,
+            base_fee=base_fee, deadline=deadline, label=building.get('delivery_label', label),
         )
         delivery_houses.append(house)
         loading_feedback.checkpoint()
@@ -458,7 +458,7 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
     if fresh_contacts and not collision_applied:
         # 직접 피해는 충돌 감속 전 속도로 화물마다 한 번만 계산한다.
         impact_speed = motorcycle.speed
-        if traffic_ai is not None and fresh_contacts.intersection(v.obstacle_id for v in traffic_ai.vehicles):
+        if traffic_ai is not None and fresh_contacts.intersection(v.obstacle_id for v in traffic_ai.actors):
             impact_speed = max(abs(impact_speed), dynamic_impact)
         if controller.state == StageState.DELIVERING:
             for cargo in motorcycle.cargo_list:

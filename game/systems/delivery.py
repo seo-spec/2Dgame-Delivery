@@ -32,6 +32,11 @@ def select_delivery_buildings(buildings, count):
                   and building.get('id') and building.get('delivery_zone')]
     if len(candidates) < count:
         raise ValueError(f'배송 후보 건물이 부족합니다: 필요 {count}, 후보 {len(candidates)}')
+    required = [b for b in candidates if b.get('required_delivery')]
+    if len(required) > count:
+        raise ValueError('필수 배송 후보가 전체 배송 수보다 많습니다.')
+    if required:
+        return required + sample([b for b in candidates if not b.get('required_delivery')], count-len(required))
     return sample(candidates, count)
 
 

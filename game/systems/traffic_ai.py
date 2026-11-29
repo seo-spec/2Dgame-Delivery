@@ -1,5 +1,5 @@
 """2단계의 직선/원호 경로 주행, 실제 신호와 장애물 대기. 외부 AI 의존성 없음."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import atan2, cos, sin, hypot, pi, radians, ceil, isfinite
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ from game.world.start_scene_art import load_compact_image
 from game.systems.static_collision import (CircleObstacle, RectObstacle, circle_touches_bounds,
                                            _sweep_round)
 from game.world.traffic_signal import TrafficSignal
+from game.systems.city_pedestrians import Pedestrian
 
 ROOT = Path(__file__).resolve().parents[2]
 GAP = 8.0
@@ -89,6 +90,17 @@ class Route:
             ceiling = min(ceiling, (corner_speed**2 + 2*BRAKING*ahead)**.5)
         return ceiling
 
+    def point_distance(self, point):
+        for offset,length,item in self.parts:
+            if item['kind'] != 'line':
+                continue
+            x,y,angle=self._pose(item,0)
+            along=(point[0]-x)*cos(angle)+(point[1]-y)*sin(angle)
+            side=(point[0]-x)*sin(angle)-(point[1]-y)*cos(angle)
+            if abs(side)<1 and 0<=along<=length:
+                return offset+along
+        raise ValueError('정류장이 차량 직선 경로 위에 없습니다.')
+
 
 @dataclass
 class Vehicle:
@@ -104,6 +116,9 @@ class Vehicle:
     speed: float = 0.0
     state: str = '주행'
     velocity: tuple = (0.0, 0.0)
+    stops: list = field(default_factory=list)
+    served_stops: set = field(default_factory=set)
+    dwell_remaining: float = 0.0
 
     @property
     def pose(self):
@@ -113,8 +128,9 @@ class Vehicle:
         x, y, angle = self.route.pose(self.distance if distance is None else distance)
         radius = self.width / 2
         offset = self.length / 2 - radius
-        return tuple(CircleObstacle(x + cos(angle)*part, y + sin(angle)*part, radius,
-                                    self.obstacle_id) for part in (-offset, 0, offset))
+        count=max(3,ceil(offset*2/radius)+1)
+        return tuple(CircleObstacle(x + cos(angle)*part, y + sin(angle)*part, radius,self.obstacle_id)
+                     for part in (-offset+offset*2*i/(count-1) for i in range(count)))
 
     def bounds(self):
         circles = self.circles()
@@ -128,6 +144,7 @@ class TrafficAI:
         self.camera = road_map.camera
         self.images = {}
         self.vehicles = []
+        self.pedestrians = []
         self.signal_stops = {}
         self.previous_circles = {}
         self.motion_dt = 0.0
@@ -154,19 +171,20 @@ class TrafficAI:
         all_signals = [*signals, *self.signals]
         for spec in data['routes']:
             kind = spec['vehicle']
-            if kind not in ('car', 'motorcycle'):
+            if kind not in ('car', 'motorcycle', 'bus'):
                 raise ValueError('지원하지 않는 교통 차량 종류')
             sprite_name = spec.get('sprite', 'orange_car' if kind == 'car' else 'motorcycle')
             sprite = TRAFFIC_SPRITES[sprite_name]
             if sprite_name not in self.images:
                 if sprite.get('compact'):
-                    image = load_compact_image(sprite['path'].name, (32,64), sprite['path'].parent)
+                    image = load_compact_image(sprite['path'].name, sprite.get('texture_size',(32,64)),
+                                               sprite['path'].parent)
                 else:
                     image = load_image(str(sprite['path']))
                 import_module('pico2d.pico2d').SDL_SetTextureScaleMode(image.texture, 0)
                 self.images[sprite_name] = image
             width, length = sprite['width'], sprite['length']
-            # 기존 장애물과 같은 ID 공급원을 사용한다. 세 원은 한 차량의 ID를 공유한다.
+            # 기존 장애물과 같은 ID 공급원을 사용한다. 차체의 모든 원은 한 차량 ID를 공유한다.
             obstacle_id = CircleObstacle(0,0,1).obstacle_id
             vehicle = Vehicle(Route(spec['segments']), kind, self.images[sprite_name],
                               float(spec['speed_initial']), width, length, obstacle_id, sprite)
@@ -174,20 +192,31 @@ class TrafficAI:
             if not isfinite(phase) or not 0 <= phase < 1:
                 raise ValueError('교통 시작 위상은 0 이상 1 미만이어야 합니다.')
             vehicle.distance = vehicle.route.length * phase
+            vehicle.stops=[(vehicle.route.point_distance(s['point']),s.get('dwell_seconds',3.0))
+                           for s in spec.get('stops',[])]
             if not isfinite(vehicle.max_speed) or vehicle.max_speed <= 0:
                 raise ValueError('교통 차량 속도는 양수여야 합니다.')
             self.vehicles.append(vehicle)
             self.signal_stops[obstacle_id] = [(signal, stop) for signal in all_signals
                 if (stop := vehicle.route.signal_stop(signal, length/2)) is not None]
+        if data.get('pedestrians'):
+            directory=ROOT/'assets/images/stage2_city'
+            sheet=load_compact_image('pedestrians_walk_v1.png',(256,128),directory)
+            self.images['pedestrians']=sheet
+            self.pedestrians=[Pedestrian(spec,sheet) for spec in data['pedestrians']]
+
+    @property
+    def actors(self):
+        return (*self.vehicles,*self.pedestrians)
 
     @property
     def obstacles(self):
-        return tuple(circle for vehicle in self.vehicles for circle in vehicle.circles())
+        return tuple(circle for vehicle in self.actors for circle in vehicle.circles())
 
     @property
     def meteor_obstacles(self):
         # 운석 생성/착지 때 현재 위치만 조회한다. 정적 내비게이션 캐시에 넣지 않는다.
-        return tuple(RectObstacle(vehicle.bounds(), vehicle.obstacle_id) for vehicle in self.vehicles)
+        return tuple(RectObstacle(vehicle.bounds(), vehicle.obstacle_id) for vehicle in self.actors)
 
     def _obstacle_gap(self, vehicle, lookahead, obstacles, player_start, player_end, player_radius):
         nearby = []
@@ -223,13 +252,17 @@ class TrafficAI:
         if dt <= 0:
             return
         self.motion_dt = dt
-        self.previous_circles = {v.obstacle_id:v.circles() for v in self.vehicles}
+        self.previous_circles = {v.obstacle_id:v.circles() for v in self.actors}
         snapshot = self.obstacles
         hazards = tuple(item if isinstance(item, CircleObstacle) else
                         CircleObstacle(item.x,item.y,item.radius,-item.creation_id)
                         for item in meteors)
         plans = []
         for vehicle in self.vehicles:
+            if vehicle.dwell_remaining>0:
+                vehicle.dwell_remaining=max(0.0,vehicle.dwell_remaining-dt)
+                plans.append((vehicle,vehicle.distance,0.0,'정류장 대기'))
+                continue
             lookahead = vehicle.speed**2 / (2*BRAKING) + vehicle.max_speed*.4 + vehicle.length + GAP
             others = [c for c in snapshot if c.obstacle_id != vehicle.obstacle_id]
             gap, reason = self._obstacle_gap(vehicle,lookahead,(*static,*hazards,*others),
@@ -240,6 +273,15 @@ class TrafficAI:
                     ahead = 0.0  # 정지 여유를 지났어도 앞부분이 실제 선을 넘기 전이면 대기한다.
                 if signal.state == 'red' and ahead <= gap:
                     gap, reason = ahead, '신호 대기'
+            for index,(stop,duration) in enumerate(vehicle.stops):
+                passed=(vehicle.distance-stop)%vehicle.route.length
+                if vehicle.length+20 < passed < vehicle.route.length/2:
+                    vehicle.served_stops.discard(index)
+                if index in vehicle.served_stops:
+                    continue
+                ahead=(stop-vehicle.distance)%vehicle.route.length
+                if ahead<=gap:
+                    gap,reason=ahead,f'정류장:{index}'
             # 제동 거리로 속도 상한을 정하고 이동량도 남은 거리로 제한한다.
             limit = min(vehicle.route.speed_ceiling(vehicle.distance, vehicle.max_speed),
                         (2*BRAKING*max(0.0,gap))**.5)
@@ -250,6 +292,10 @@ class TrafficAI:
             advance = min(gap, (vehicle.speed+speed)*.5*dt)
             if advance >= gap and reason != '주행':
                 speed = 0.0
+                if reason.startswith('정류장:'):
+                    index=int(reason.split(':')[1])
+                    vehicle.served_stops.add(index)
+                    vehicle.dwell_remaining=vehicle.stops[index][1]
             proposed = vehicle.distance + advance
             if not all(self.road_map.is_circle_on_road(c.x,c.y,c.radius) for c in vehicle.circles(proposed)):
                 proposed, speed, reason = vehicle.distance, 0.0, '도로 경계 대기'
@@ -261,11 +307,14 @@ class TrafficAI:
             x, y, _ = vehicle.pose
             vehicle.velocity = ((x-ox)/dt,(y-oy)/dt)
             vehicle.speed, vehicle.state = speed, reason
+        for person in self.pedestrians:
+            others=[c for c in snapshot if c.obstacle_id!=person.obstacle_id]
+            person.advance(dt,self.road_map,(*static,*hazards,*others),player_start,player_end,player_radius)
 
     def clip_player_motion(self, start, end, radius):
         """상대 이동 선분의 최초 접촉으로 플레이어 목표를 자른다."""
         fraction, hits, impacts = 1.0, set(), {}
-        for vehicle in self.vehicles:
+        for vehicle in self.actors:
             old = self.previous_circles.get(vehicle.obstacle_id, vehicle.circles())
             for a,b in zip(old,vehicle.circles()):
                 dx,dy = end[0]-start[0]-(b.x-a.x), end[1]-start[1]-(b.y-a.y)
@@ -309,9 +358,12 @@ class TrafficAI:
             spec = vehicle.sprite_spec
             vehicle.image.clip_composite_draw(*spec['clip'],angle-pi/2,'',round(sx),round(sy),
                                                vehicle.width,vehicle.length)
+        for person in self.pedestrians:
+            person.draw(camera)
 
     def close(self):
         self.vehicles.clear()
+        self.pedestrians.clear()
         self.signal_stops.clear()
         self.previous_circles.clear()
         self.signals.clear()
