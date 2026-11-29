@@ -32,5 +32,39 @@
                                                32,
                                                64
                                            ]
-                          }
+                          },
+    "yellow_taxi_v1.png":  {
+                               "source_size":  [
+                                                   910,
+                                                   1728
+                                               ],
+                               "alpha_bounds":  [
+                                                    41,
+                                                    62,
+                                                    869,
+                                                    1675
+                                                ],
+                               "source_bytes":  1083191,
+                               "gpu_size":  [
+                                                32,
+                                                64
+                                            ]
+                           },
+    "light_truck_v1.png":  {
+                               "source_size":  [
+                                                   887,
+                                                   1774
+                                               ],
+                               "alpha_bounds":  [
+                                                    39,
+                                                    73,
+                                                    848,
+                                                    1718
+                                                ],
+                               "source_bytes":  1180464,
+                               "gpu_size":  [
+                                                32,
+                                                64
+                                            ]
+                           }
 }

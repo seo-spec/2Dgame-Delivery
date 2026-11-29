@@ -1,16 +1,24 @@
-"""보도 안의 짧은 왕복 보행. 플레이어/장애물 앞에서는 기다린다."""
-from math import atan2, hypot, pi, cos, sin
+"""보도의 여러 지점을 순환하는 보행. 플레이어/장애물 앞에서는 기다린다."""
+from math import atan2, hypot, cos, sin
 from game.systems.static_collision import (CircleObstacle, is_circle_path_clear,
                                            _sweep_round)
 
 
 class Pedestrian:
     def __init__(self, spec, image):
-        self.a, self.b = spec['points']
-        self.length = hypot(self.b[0]-self.a[0],self.b[1]-self.a[1])
+        points = spec['points']
+        self.parts = []
+        self.length = 0.0
+        for a, b in zip(points, points[1:] + points[:1]):
+            length = hypot(b[0]-a[0], b[1]-a[1])
+            if length > 0:
+                self.parts.append((self.length, length, a, b))
+                self.length += length
         if self.length <= 0:
             raise ValueError('보행 경로가 비어 있습니다.')
-        self.progress = self.length*2*spec.get('phase',0.0)
+        self.progress = self.length*spec.get('phase',0.0) % self.length
+        self.rest_seconds = spec.get('rest_seconds', 0.5)
+        self.corner_count = 0
         self.speed = spec.get('speed',24.0)
         self.variant = spec.get('variant',0) % 2
         self.image = image
@@ -29,13 +37,14 @@ class Pedestrian:
         return 3 if dy>0 else 0  # 북쪽/남쪽 행
 
     def position_at(self, progress):
-        step = progress % (2*self.length)
-        ratio = step/self.length if step <= self.length else 2-step/self.length
-        angle = atan2(self.b[1]-self.a[1],self.b[0]-self.a[0])
-        if step>self.length:
-            angle+=pi
-        return (self.a[0]+(self.b[0]-self.a[0])*ratio,
-                self.a[1]+(self.b[1]-self.a[1])*ratio,angle)
+        step = progress % self.length
+        for offset, length, a, b in self.parts:
+            if step < offset + length:
+                ratio = (step-offset)/length
+                return (a[0]+(b[0]-a[0])*ratio, a[1]+(b[1]-a[1])*ratio,
+                        atan2(b[1]-a[1],b[0]-a[0]))
+        a, b = self.parts[0][2:]
+        return a[0], a[1], atan2(b[1]-a[1],b[0]-a[0])
 
     @property
     def pose(self):
@@ -56,7 +65,8 @@ class Pedestrian:
             self.velocity=(0.0,0.0)
             return
         x,y,_=self.pose
-        endpoint=(int(self.progress/self.length)+1)*self.length
+        endpoint = next(offset+length for offset,length,_,_ in self.parts
+                        if self.progress < offset+length)
         next_progress=min(self.progress+self.speed*dt,endpoint)
         nx,ny,_=self.position_at(next_progress)
         if hypot(nx-x,ny-y)>1e-8:
@@ -71,11 +81,12 @@ class Pedestrian:
         if blocked:
             self.velocity=(0.0,0.0)
         else:
-            self.progress=next_progress%(2*self.length)
+            self.progress=next_progress%self.length
             self.velocity=((nx-x)/dt,(ny-y)/dt)
             self.walk_time+=dt
             if next_progress==endpoint:
-                self.pause_remaining=0.35
+                self.corner_count += 1
+                self.pause_remaining=self.rest_seconds*(0.6+0.2*(self.corner_count%5))
 
     def draw(self, camera):
         x,y,_=self.pose

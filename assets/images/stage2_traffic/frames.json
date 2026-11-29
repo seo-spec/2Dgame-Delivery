@@ -34,5 +34,41 @@
                                                      32,
                                                      64
                                                  ]
-                          }
+                          },
+    "yellow_taxi_v1.png":  {
+                               "reference_rect":  [
+                                                      0,
+                                                      1,
+                                                      32,
+                                                      62
+                                                  ],
+                               "source_rect":  [
+                                                   41,
+                                                   62,
+                                                   828,
+                                                   1613
+                                               ],
+                               "reference_size":  [
+                                                      32,
+                                                      64
+                                                  ]
+                           },
+    "light_truck_v1.png":  {
+                               "reference_rect":  [
+                                                      0,
+                                                      0,
+                                                      31,
+                                                      64
+                                                  ],
+                               "source_rect":  [
+                                                   39,
+                                                   73,
+                                                   809,
+                                                   1645
+                                               ],
+                               "reference_size":  [
+                                                      32,
+                                                      64
+                                                  ]
+                           }
 }

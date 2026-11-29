@@ -4,6 +4,10 @@ from game.config.title_animation import SPRITES
 
 TRAFFIC_ASSET_DIR = Path(__file__).resolve().parents[2] / 'assets/images/stage2_traffic'
 TRAFFIC_SPRITES = {
+    'yellow_taxi': {'path':TRAFFIC_ASSET_DIR / 'yellow_taxi_v1.png', 'compact':True,
+                    'clip':(0,0,32,64), 'width':38.0, 'length':72.0},
+    'light_truck': {'path':TRAFFIC_ASSET_DIR / 'light_truck_v1.png', 'compact':True,
+                    'clip':(0,0,32,64), 'width':40.0, 'length':80.0},
     'orange_car': {**SPRITES['car'], 'width':38.0, 'length':72.0},
     'motorcycle': {**SPRITES['motorcycle'], 'width':34.0, 'length':64.0},
     'teal_sedan': {'path':TRAFFIC_ASSET_DIR / 'teal_sedan_v1.png', 'compact':True,

@@ -1,7 +1,7 @@
 {
   "stage_id": 2,
   "enabled": true,
-  "status": "2단계 교통 AI 연결, 실행 검증 미완료",
+  "status": "9대 분산 순환·보행 다점 순환·112px 골목, 실행 검증 미완료",
   "signal_nodes": [
     {
       "tile": [
@@ -22,8 +22,8 @@
       ]
     }
   ],
-  "road_width": 96,
-  "lane_offset": 24,
+  "road_width": 112,
+  "lane_offset": 28,
   "driving_side": "right",
   "routes": [
     {
@@ -35,11 +35,11 @@
         {
           "kind": "line",
           "start": [
-            474,
+            478,
             600
           ],
           "end": [
-            474,
+            478,
             2400
           ]
         },
@@ -49,7 +49,7 @@
             600,
             2400
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -57,11 +57,11 @@
           "kind": "line",
           "start": [
             600,
-            2526
+            2522
           ],
           "end": [
             3600,
-            2526
+            2522
           ]
         },
         {
@@ -70,18 +70,18 @@
             3600,
             2400
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3726,
+            3722,
             2400
           ],
           "end": [
-            3726,
+            3722,
             600
           ]
         },
@@ -91,7 +91,7 @@
             3600,
             600
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 0,
           "end_degrees": -90
         },
@@ -99,11 +99,11 @@
           "kind": "line",
           "start": [
             3600,
-            474
+            478
           ],
           "end": [
             600,
-            474
+            478
           ]
         },
         {
@@ -112,7 +112,7 @@
             600,
             600
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -129,11 +129,11 @@
           "kind": "line",
           "start": [
             600,
-            426
+            422
           ],
           "end": [
             3600,
-            426
+            422
           ]
         },
         {
@@ -142,18 +142,18 @@
             3600,
             600
           ],
-          "radius": 174,
+          "radius": 178,
           "start_degrees": 270,
           "end_degrees": 360
         },
         {
           "kind": "line",
           "start": [
-            3774,
+            3778,
             600
           ],
           "end": [
-            3774,
+            3778,
             2400
           ]
         },
@@ -163,7 +163,7 @@
             3600,
             2400
           ],
-          "radius": 174,
+          "radius": 178,
           "start_degrees": 0,
           "end_degrees": 90
         },
@@ -171,11 +171,11 @@
           "kind": "line",
           "start": [
             3600,
-            2574
+            2578
           ],
           "end": [
             600,
-            2574
+            2578
           ]
         },
         {
@@ -184,18 +184,18 @@
             600,
             2400
           ],
-          "radius": 174,
+          "radius": 178,
           "start_degrees": 90,
           "end_degrees": 180
         },
         {
           "kind": "line",
           "start": [
-            426,
+            422,
             2400
           ],
           "end": [
-            426,
+            422,
             600
           ]
         },
@@ -205,7 +205,7 @@
             600,
             600
           ],
-          "radius": 174,
+          "radius": 178,
           "start_degrees": 180,
           "end_degrees": 270
         }
@@ -221,11 +221,11 @@
         {
           "kind": "line",
           "start": [
-            474,
+            478,
             600
           ],
           "end": [
-            474,
+            478,
             2400
           ]
         },
@@ -235,7 +235,7 @@
             600,
             2400
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -243,11 +243,11 @@
           "kind": "line",
           "start": [
             600,
-            2526
+            2522
           ],
           "end": [
             3600,
-            2526
+            2522
           ]
         },
         {
@@ -256,18 +256,18 @@
             3600,
             2400
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3726,
+            3722,
             2400
           ],
           "end": [
-            3726,
+            3722,
             600
           ]
         },
@@ -277,7 +277,7 @@
             3600,
             600
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 0,
           "end_degrees": -90
         },
@@ -285,11 +285,11 @@
           "kind": "line",
           "start": [
             3600,
-            474
+            478
           ],
           "end": [
             600,
-            474
+            478
           ]
         },
         {
@@ -298,7 +298,7 @@
             600,
             600
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -317,84 +317,84 @@
         {
           "kind": "line",
           "start": [
-            1974,
-            1410
+            1978,
+            1408
           ],
           "end": [
-            1974,
-            1890
+            1978,
+            1892
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2010,
-            1890
+            2008,
+            1892
           ],
-          "radius": 36,
+          "radius": 30,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            2010,
-            1926
+            2008,
+            1922
           ],
           "end": [
-            3090,
-            1926
+            3092,
+            1922
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3090,
-            1890
+            3092,
+            1892
           ],
-          "radius": 36,
+          "radius": 30,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3126,
-            1890
+            3122,
+            1892
           ],
           "end": [
-            3126,
-            1410
+            3122,
+            1408
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3090,
-            1410
+            3092,
+            1408
           ],
-          "radius": 36,
+          "radius": 30,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3090,
-            1374
+            3092,
+            1378
           ],
           "end": [
-            2010,
-            1374
+            2008,
+            1378
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2010,
-            1410
+            2008,
+            1408
           ],
-          "radius": 36,
+          "radius": 30,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -411,11 +411,11 @@
         {
           "kind": "line",
           "start": [
-            474,
-            2004
+            478,
+            2008
           ],
           "end": [
-            474,
+            478,
             2400
           ]
         },
@@ -425,7 +425,7 @@
             600,
             2400
           ],
-          "radius": 126,
+          "radius": 122,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -433,18 +433,18 @@
           "kind": "line",
           "start": [
             600,
-            2526
+            2522
           ],
           "end": [
-            1896,
-            2526
+            1892,
+            2522
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1896,
-            2496
+            1892,
+            2492
           ],
           "radius": 30,
           "start_degrees": 90,
@@ -453,19 +453,19 @@
         {
           "kind": "line",
           "start": [
-            1926,
-            2496
+            1922,
+            2492
           ],
           "end": [
-            1926,
-            2004
+            1922,
+            2008
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1896,
-            2004
+            1892,
+            2008
           ],
           "radius": 30,
           "start_degrees": 0,
@@ -474,19 +474,19 @@
         {
           "kind": "line",
           "start": [
-            1896,
-            1974
+            1892,
+            1978
           ],
           "end": [
-            504,
-            1974
+            508,
+            1978
           ]
         },
         {
           "kind": "arc",
           "center": [
-            504,
-            2004
+            508,
+            2008
           ],
           "radius": 30,
           "start_degrees": 270,
@@ -497,10 +497,386 @@
         {
           "point": [
             1740,
-            1974
+            1978
           ],
           "dwell_seconds": 3.0,
           "name": "시장역 정류장"
+        }
+      ]
+    },
+    {
+      "id": "s2_east_taxi",
+      "vehicle": "car",
+      "sprite": "yellow_taxi",
+      "loop": true,
+      "speed_initial": 82,
+      "start_fraction": 0.18,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            3178,
+            1408
+          ],
+          "end": [
+            3178,
+            1892
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3208,
+            1892
+          ],
+          "radius": 30,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3208,
+            1922
+          ],
+          "end": [
+            3692,
+            1922
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3692,
+            1892
+          ],
+          "radius": 30,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3722,
+            1892
+          ],
+          "end": [
+            3722,
+            1408
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3692,
+            1408
+          ],
+          "radius": 30,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3692,
+            1378
+          ],
+          "end": [
+            3208,
+            1378
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3208,
+            1408
+          ],
+          "radius": 30,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s2_outer_taxi",
+      "vehicle": "car",
+      "sprite": "yellow_taxi",
+      "loop": true,
+      "speed_initial": 90,
+      "start_fraction": 0.3,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            600,
+            422
+          ],
+          "end": [
+            3600,
+            422
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            600
+          ],
+          "radius": 178,
+          "start_degrees": 270,
+          "end_degrees": 360
+        },
+        {
+          "kind": "line",
+          "start": [
+            3778,
+            600
+          ],
+          "end": [
+            3778,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            2400
+          ],
+          "radius": 178,
+          "start_degrees": 0,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2578
+          ],
+          "end": [
+            600,
+            2578
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            2400
+          ],
+          "radius": 178,
+          "start_degrees": 90,
+          "end_degrees": 180
+        },
+        {
+          "kind": "line",
+          "start": [
+            422,
+            2400
+          ],
+          "end": [
+            422,
+            600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            600
+          ],
+          "radius": 178,
+          "start_degrees": 180,
+          "end_degrees": 270
+        }
+      ]
+    },
+    {
+      "id": "s2_cargo_truck",
+      "vehicle": "car",
+      "sprite": "light_truck",
+      "loop": true,
+      "speed_initial": 80,
+      "start_fraction": 0.72,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            478,
+            600
+          ],
+          "end": [
+            478,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            2400
+          ],
+          "radius": 122,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            600,
+            2522
+          ],
+          "end": [
+            3600,
+            2522
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            2400
+          ],
+          "radius": 122,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3722,
+            2400
+          ],
+          "end": [
+            3722,
+            600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            600
+          ],
+          "radius": 122,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            478
+          ],
+          "end": [
+            600,
+            478
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            600
+          ],
+          "radius": 122,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s2_south_bike",
+      "vehicle": "motorcycle",
+      "sprite": "motorcycle",
+      "loop": true,
+      "speed_initial": 100,
+      "start_fraction": 0.57,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            1078,
+            508
+          ],
+          "end": [
+            1078,
+            1292
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1108,
+            1292
+          ],
+          "radius": 30,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1108,
+            1322
+          ],
+          "end": [
+            2492,
+            1322
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2492,
+            1292
+          ],
+          "radius": 30,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2522,
+            1292
+          ],
+          "end": [
+            2522,
+            508
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2492,
+            508
+          ],
+          "radius": 30,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2492,
+            478
+          ],
+          "end": [
+            1108,
+            478
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1108,
+            508
+          ],
+          "radius": 30,
+          "start_degrees": 270,
+          "end_degrees": 180
         }
       ]
     }
@@ -517,97 +893,157 @@
       "id": "station_w1",
       "points": [
         [
-          1230,
-          2040
+          1150,
+          2024
         ],
         [
-          1330,
-          2040
+          1350,
+          2024
+        ],
+        [
+          1350,
+          2100
+        ],
+        [
+          1150,
+          2100
         ]
       ],
       "variant": 0,
       "phase": 0.0,
-      "speed": 22
+      "speed": 22,
+      "loop": true,
+      "rest_seconds": 0.4
     },
     {
       "id": "station_w2",
       "points": [
         [
-          1260,
-          2012
+          2160,
+          1770
         ],
         [
-          1350,
-          2012
+          2390,
+          1770
+        ],
+        [
+          2390,
+          1870
+        ],
+        [
+          2160,
+          1870
         ]
       ],
       "variant": 1,
       "phase": 0.5,
-      "speed": 20
+      "speed": 20,
+      "loop": true,
+      "rest_seconds": 0.53
     },
     {
       "id": "station_e",
       "points": [
         [
-          1850,
-          2130
+          1790,
+          2150
         ],
         [
-          1850,
+          1870,
+          2150
+        ],
+        [
+          1870,
+          2280
+        ],
+        [
+          1790,
           2280
         ]
       ],
       "variant": 1,
       "phase": 0.2,
-      "speed": 24
+      "speed": 24,
+      "loop": true,
+      "rest_seconds": 0.66
     },
     {
       "id": "north",
       "points": [
         [
-          1110,
-          2695
+          1040,
+          2654
         ],
         [
           1200,
-          2695
+          2654
+        ],
+        [
+          1200,
+          2710
+        ],
+        [
+          1040,
+          2710
         ]
       ],
       "variant": 0,
       "phase": 0.4,
-      "speed": 25
+      "speed": 25,
+      "loop": true,
+      "rest_seconds": 0.79
     },
     {
       "id": "market_s",
       "points": [
         [
-          1420,
-          1210
+          1410,
+          1190
         ],
         [
-          1580,
-          1210
+          1610,
+          1190
+        ],
+        [
+          1610,
+          1250
+        ],
+        [
+          1410,
+          1250
         ]
       ],
       "variant": 1,
       "phase": 0.7,
-      "speed": 24
+      "speed": 24,
+      "loop": true,
+      "rest_seconds": 0.92
     },
     {
       "id": "market_c",
       "points": [
         [
-          2640,
-          1780
+          2630,
+          1760
         ],
         [
-          2700,
-          1780
+          2720,
+          1760
+        ],
+        [
+          2720,
+          1870
+        ],
+        [
+          2630,
+          1870
         ]
       ],
       "variant": 0,
       "phase": 0.1,
-      "speed": 22
+      "speed": 22,
+      "loop": true,
+      "rest_seconds": 1.05
     }
   ]
 }
