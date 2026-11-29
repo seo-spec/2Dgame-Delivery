@@ -4,3 +4,12 @@
 # 실행 중 생성되는 개인 화면 설정
 /data/user_settings.json
 /data/.user_settings-*.tmp
+
+# Python 실행 부산물 (로컬 파일은 보존)
+__pycache__/
+*.pyc
+*.pyo
+
+# 지면 캐시와 manifest는 오프라인 생성물이며 배포 준비 때 포함한다.
+/assets/ground/title_match_v2/*.rgba.z
+/assets/ground/title_match_v2/manifest.json

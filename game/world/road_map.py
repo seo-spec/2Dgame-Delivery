@@ -9,6 +9,7 @@ from pico2d import draw_rectangle, load_image
 
 from game.config import settings
 from game.core import debug_view
+from game.core import loading_feedback
 from game.world.traffic_signal import TrafficSignal
 from game.world.road_geometry import ASPHALT_COLOR, GRASS_COLOR, SIDEWALK_COLOR, RoadGeometry
 from game.world.road_surface import RoadSurface
@@ -68,6 +69,7 @@ class RoadMap:
                            max(bounds[2] for bounds in regions),
                            max(bounds[3] for bounds in regions)]
             for index, bounds in enumerate(regions):
+                loading_feedback.checkpoint(f'지면 구역 준비 · {index + 1}/{len(regions)}')
                 try:
                     finish = RoadFinish(self, {**finish_config, 'bounds': bounds,
                                               'fade_bounds': fade_bounds})
@@ -80,6 +82,7 @@ class RoadMap:
             for path in finish_config.get('entry_paths', []):
                 if not path.get('standalone', False):
                     continue
+                loading_feedback.checkpoint('건물 진입부 준비')
                 try:
                     self.entrance_finishes.append(RoadFinish(self, {
                         'bounds': path['bounds'], 'entrance_only': True,
@@ -365,14 +368,17 @@ def create_decorations(camera, config, roads):
                                                               or is_building and asset in common_buildings)))
 
     for item in config['buildings']:
+        loading_feedback.checkpoint()
         add_decoration(item, item.get('asset', 'building'), is_building=True)
     for item in [*config.get('props', []), *config.get('density_props', [])]:
+        loading_feedback.checkpoint()
         add_decoration(item, item['asset'])
     # 북·동·남·서가 모두 연결된 타일의 네 모서리에만 배치한다.
     intersections = [(x, y) for (x, y), mask in roads.items() if mask == 15]
     tile = config['tile_size']
     geometry = RoadGeometry(tile)
     for x, y in intersections:
+        loading_feedback.checkpoint()
         center = ((x + 0.5) * tile, (y + 0.5) * tile)
         for direction in ((1, 0), (0, 1), (-1, 0), (0, -1)):
             decorations.append(TrafficSignal(

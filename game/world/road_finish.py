@@ -7,7 +7,8 @@ from time import perf_counter
 from game.world.road_geometry import GRASS_COLOR, MARKING_COLOR, SIDEWALK_COLOR
 from game.world.ground_materials import asphalt_shade, grass_color
 from game.world.start_scene_art import ground_strength, ground_tint
-from game.world.ground_cache import cache_path, read_pixels, write_pixels
+from game.world import ground_cache
+from game.core import loading_feedback
 from game.world.neighborhood_finish import paint_neighborhood
 
 
@@ -18,16 +19,17 @@ _last_event_pump = 0.0
 
 
 def _pump_loading_events():
-    """최초 합성 중에도 창 메시지를 처리한다. 입력 이벤트는 소비하지 않는다."""
+    """창 메시지를 처리하고, 로딩 화면이 연결되어 있으면 입력/표시도 갱신한다."""
     global _last_event_pump
     now = perf_counter()
     if now - _last_event_pump >= 0.05:
         _pico.SDL_PumpEvents()
+        loading_feedback.checkpoint()
         _last_event_pump = now
 
 
 class RoadFinish:
-    def __init__(self, road_map, config):
+    def __init__(self, road_map, config, *, prepare_texture=True):
         self.camera = road_map.camera
         self.left, self.bottom, right, top = config['bounds']
         # 합성 시 이웃 2px도 읽고 출력 시에는 잘라 내부 경계의 연석/음영을 일치시킨다.
@@ -46,23 +48,30 @@ class RoadFinish:
         self.image = None
         _pump_loading_events()
         try:
-            path = cache_path(road_map, config)
+            entry = ground_cache.cache_entry(road_map, config)
+            path = ground_cache.CACHE_DIR / entry['name']
         except OSError:
             path = None
-        cached = read_pixels(path, self.width * self.height * 4) if path else None
+        cached = ground_cache.read_pixels(path, self.width * self.height * 4, entry) if path else None
         self.cache_hit = cached is not None
         self.cache_saved = None
         if self.cache_hit:
-            self.image = self._upload(cached)
+            if prepare_texture:
+                self.image = self._upload(cached)
             return
+        pixels = self._compose(road_map, config)
+        if prepare_texture:
+            self.image = self._upload(pixels)
+        self.cache_saved = ground_cache.write_pixels(path, pixels, entry) if path else False
+
+    def _compose(self, road_map, config):
+        """실행 시 누락 복구와 오프라인 준비가 공유하는 기존 픽셀 합성."""
         mask = self._road_mask(road_map.road_surface.rectangles)
         if config.get('entrance_only'):
             # 기존 재질 구역 밖에서는 진입부만 작은 투명 텍스처에 합성한다.
             pixels = bytearray(bytes((*GRASS_COLOR, 0)) * (self.width * self.height))
             self._paint_entrances(pixels, mask, road_map, config)
-            self.image = self._upload(pixels)
-            self.cache_saved = write_pixels(path, pixels) if path else False
-            return
+            return pixels
         quiet = self._quiet_mask(road_map)
         pixels = self._material_pixels(mask, quiet, config['fade_width'])
         sidewalk = self._paint_paving(pixels, mask, quiet, road_map, config)
@@ -72,8 +81,7 @@ class RoadFinish:
                                layout, _pump_loading_events)
         self._paint_entrances(pixels, mask, road_map, config)
         self._paint_markings(pixels, mask, quiet, road_map)
-        self.image = self._upload(pixels)
-        self.cache_saved = write_pixels(path, pixels) if path else False
+        return pixels
 
     def _road_mask(self, rectangles):
         """반열린 월드 사각형을 표시용 마스크로 변환한다. 판정 데이터는 수정하지 않는다."""

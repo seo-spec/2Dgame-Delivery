@@ -29,6 +29,7 @@ from pico2d import (
 from game.core import game_framework
 from game.core import debug_view
 from game.core import game_world
+from game.core import loading_feedback
 from game.world.camera import Camera
 from game.objects.cargo import Cargo
 from game.config.cargo_types import CARGO_TYPES
@@ -72,9 +73,21 @@ blocked_keys = set()
 restart_frame = False
 paused = False
 pause_selection = 0
+_prepared_for_entry = False
+
+
+def prepare_for_entry():
+    """로딩 화면에서 준비한 월드는 다음 init에서 재생성하지 않는다."""
+    global _prepared_for_entry
+    init()
+    _prepared_for_entry = True
 
 
 def init():
+    global _prepared_for_entry
+    if _prepared_for_entry:
+        _prepared_for_entry = False
+        return
     global traffic_penalties
     global meteor_system, meteor_notices
     global minimap
@@ -97,12 +110,15 @@ def init():
     static_colliders.clear()
     contact_obstacles.clear()
     delivery_houses.clear()
+    loading_feedback.checkpoint('도로와 지면 준비')
     camera = Camera()
     road_map = RoadMap(camera)
+    loading_feedback.checkpoint('도시 환경 준비')
     meteor_system = MeteorSystem(road_map)
     game_world.add_object(road_map, game_world.BACKGROUND)
     signals = []
     for decoration in create_decorations(camera, road_map.config, road_map.roads):
+        loading_feedback.checkpoint()
         if isinstance(decoration, TrafficSignal):
             signals.append(decoration)
         layer = game_world.FOREGROUND if isinstance(decoration, TrafficSignal) else game_world.BACKGROUND
@@ -112,8 +128,10 @@ def init():
             solid_obstacles.append(decoration)
             static_colliders.append(RectObstacle(decoration.get_collision_bounds()))
     traffic_penalties = TrafficPenalties(signals)
+    loading_feedback.checkpoint('오토바이와 주행 경로 준비')
     motorcycle = Motorcycle(*road_map.spawn, camera)
     meteor_system.waves.prepare_navigation(motorcycle, static_colliders)
+    loading_feedback.checkpoint('배송지와 화물 준비')
     # 기존 건물 위치·구역은 맵에서, 화물·요금·마감은 배송 설정에서 읽는다.
     buildings_by_id = {
         building['id']: building for building in road_map.config['buildings']
@@ -138,12 +156,14 @@ def init():
             base_fee=base_fee, deadline=deadline, label=label,
         )
         delivery_houses.append(house)
+        loading_feedback.checkpoint()
         print(
             f'[배송지 연결] PRD={label}, ID={house.house_id}, '
             f'월드 위치=({house.x}, {house.y}), 지정 화물={house.cargo_id}, '
             f'기본비={house.base_fee}원, 마감={house.deadline}초'
         )
     # 건물·바닥 다음, 오토바이보다 먼저 그려 실제 바닥 표시처럼 보이게 한다.
+    loading_feedback.checkpoint('안내 표시와 화면 준비')
     game_world.add_object(ZoneMarkers(camera, motorcycle, controller, delivery_houses, pickup_bounds),
                           game_world.BACKGROUND)
     game_world.add_object(motorcycle, game_world.ACTORS)
@@ -154,6 +174,8 @@ def init():
 
 
 def finish():
+    global _prepared_for_entry
+    _prepared_for_entry = False
     global traffic_penalties
     traffic_penalties = None
     global meteor_system, meteor_notices
