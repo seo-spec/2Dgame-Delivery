@@ -23,7 +23,7 @@ def _rules(road_map):
         return cached
     selected = {
         'road_finish.py': {'ASPHALT_TINT', 'PAINT_TINT', '_compose', '_road_mask', '_fade_alpha',
-                           '_quiet_mask', '_grass_color', '_material_pixels', '_fade_axes',
+                           '_quiet_mask', '_grass_color', '_tint', '_strength', '_material_pixels', '_fade_axes',
                            '_paint_paving', '_paint_entrances', '_paint_markings'},
         'start_scene_art.py': {'GROUND_BOUNDS', 'TINTS', 'ground_strength', 'ground_tint',
                                '_solid_ground_tint'},
@@ -153,6 +153,9 @@ def cache_entry(road_map, config):
         name = 'entrance_' + re.sub(r'[^a-zA-Z0-9_-]', '_', identifier) + '.rgba.z'
     else:
         name = f'ground_x{left}_y{bottom}.rgba.z'
+    stage_config = getattr(road_map, 'stage_config', None)
+    if stage_config is not None and stage_config.stage_id != 1:
+        name = f'stage{stage_config.stage_id}_' + name
     return {'name': name, 'inputs_sha256': _digest(inputs), 'bounds': list(config['bounds']),
             'size': [width, height], 'raw_bytes': width * height * 4}
 

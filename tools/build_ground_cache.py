@@ -8,17 +8,18 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 
-def ground_inputs():
+def ground_inputs(stage_id=1):
     # 생성자(이미지 로드/SDL 전송/게임 객체 생성)는 호출하지 않는다.
-    from game.config import settings
+    from game.config.stages import get_stage
     from game.world.road_map import RoadMap
     from game.world.road_geometry import RoadGeometry
     from game.world.road_surface import RoadSurface
 
     model = RoadMap.__new__(RoadMap)
+    model.stage_config = get_stage(stage_id).require_ready()
     model.camera = None
-    model.config = json.loads((ROOT / 'data/maps/sample_map.json').read_text(encoding='utf-8'))
-    model.width, model.height = settings.WORLD_WIDTH, settings.WORLD_HEIGHT
+    model.config = json.loads((ROOT / model.stage_config.map_path).read_text(encoding='utf-8'))
+    model.width, model.height = model.stage_config.world_size
     model.tile_size = model.config['tile_size']
     model.columns, model.rows = model.width // model.tile_size, model.height // model.tile_size
     model.spawn, model.roads = model.config['spawn'], {}
@@ -54,9 +55,9 @@ def verify_cache(directory, entries):
             raise OSError('캐시 누락/오래됨/손상: ' + str(directory / entry['name']))
 
 
-def build_cache(target='local'):
+def build_cache(target='local', stage_id=1):
     from game.world import ground_cache, road_finish
-    model, configs = ground_inputs()
+    model, configs = ground_inputs(stage_id)
     local, bundled = ground_cache.CACHE_DIR, ground_cache.BUNDLED_CACHE_DIR
     directory = local if target == 'local' else bundled
     other = bundled if target == 'local' else local
@@ -101,8 +102,9 @@ def build_cache(target='local'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--target', choices=('local', 'bundled'), default='local')
+    parser.add_argument('--stage', type=int, default=1)
     args = parser.parse_args()
-    build_cache(args.target)
+    build_cache(args.target, args.stage)
 
 
 if __name__ == '__main__':

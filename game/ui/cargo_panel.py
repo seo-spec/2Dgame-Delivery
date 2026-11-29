@@ -1,4 +1,4 @@
-"""기존 하단 영역에 화물5개의 상태를 보여 주는 도트풍 카드."""
+"""공유 페이지의 화물을 기존 하단 영역에 보여 주는 도트풍 카드."""
 
 from pico2d import draw_rectangle
 
@@ -28,10 +28,10 @@ class CargoPanel:
             return '파손', ratio, value, RED
         return '적재', ratio, value, MINT if ratio >= 0.5 else RED
 
-    def draw(self, width, houses, cargo_by_id):
+    def draw(self, width, houses, cargo_by_id, page_capacity=None):
         left, right = 12, width - 12
         bottom, top = 12, 120
-        count = max(1, len(houses))
+        count = max(1, page_capacity or len(houses))
         gap = 8
         card_width = (right - left - gap * (count - 1)) / count
         # 기존 하단 예약 영역 전체를 덮고 그 안에 동일 폭 카드를 배치한다.

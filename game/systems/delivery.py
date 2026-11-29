@@ -2,33 +2,28 @@
 
 from math import floor
 from random import sample
+from game.config.stages import STAGE_1
 
 
-INITIAL_A_BASE_FEE = 500  # PRD 6.2 A집 초기 배달비. 단위: 원.
-INITIAL_A_DEADLINE = 45.0  # 스테이지 출발 기준 마감. 단위: 초.
-INITIAL_B_BASE_FEE = 550
-INITIAL_B_DEADLINE = 65.0
+INITIAL_A_BASE_FEE, INITIAL_A_DEADLINE = STAGE_1.deliveries[0][2:]
+INITIAL_B_BASE_FEE, INITIAL_B_DEADLINE = STAGE_1.deliveries[1][2:]
 # (표시 이름, 지정 화물 ID, 기본비, 출발 기준 마감). 건물은 시작 시 별도 추첨한다.
-INITIAL_DELIVERY_SETTINGS = (
-    ('A집', 'sample_cargo_01', INITIAL_A_BASE_FEE, INITIAL_A_DEADLINE),
-    ('B집', 'sample_cargo_02', INITIAL_B_BASE_FEE, INITIAL_B_DEADLINE),
-    ('C집', 'sample_cargo_03', 600, 90.0),
-    ('D집', 'sample_cargo_04', 650, 115.0),
-    ('E집', 'sample_cargo_05', 700, 140.0),
-)
+INITIAL_DELIVERY_SETTINGS = STAGE_1.deliveries
 SATISFIED_DEADLINE_RATIO = 0.7
 SATISFIED_REWARD_MULTIPLIER = 1.2
 NORMAL_REWARD_MULTIPLIER = 1.0
 DISSATISFIED_REWARD_MULTIPLIER = 0.7
 
 
-def sample_delivery_settings():
+def sample_delivery_settings(stage_config=STAGE_1):
     """기존 다섯 마감시간을 섞어 A~E의 고정 마감 순서를 없앤다."""
-    deadlines = sample([deadline for _, _, _, deadline in INITIAL_DELIVERY_SETTINGS],
-                       len(INITIAL_DELIVERY_SETTINGS))
+    deliveries = stage_config.deliveries
+    if not stage_config.shuffle_deadlines:
+        return deliveries
+    deadlines = sample([deadline for _, _, _, deadline in deliveries], len(deliveries))
     return tuple((label, cargo_id, base_fee, deadline)
                  for (label, cargo_id, base_fee, _), deadline
-                 in zip(INITIAL_DELIVERY_SETTINGS, deadlines))
+                 in zip(deliveries, deadlines))
 
 
 def select_delivery_buildings(buildings, count):

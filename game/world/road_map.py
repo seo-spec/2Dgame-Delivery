@@ -8,6 +8,7 @@ from pathlib import Path
 from pico2d import draw_rectangle, load_image
 
 from game.config import settings
+from game.config.stages import STAGE_1
 from game.core import debug_view
 from game.core import loading_feedback
 from game.world.traffic_signal import TrafficSignal
@@ -25,11 +26,11 @@ DIRECTIONS = ((0, 1, 1), (1, 0, 2), (0, -1, 4), (-1, 0, 8))
 
 
 class RoadMap:
-    def __init__(self, camera):
+    def __init__(self, camera, stage_config=STAGE_1):
+        self.stage_config = stage_config.require_ready()
         self.camera = camera
-        self.width = settings.WORLD_WIDTH
-        self.height = settings.WORLD_HEIGHT
-        self.config = json.loads((ROOT / 'data/maps/sample_map.json').read_text(encoding='utf-8'))
+        self.width, self.height = stage_config.world_size
+        self.config = json.loads((ROOT / stage_config.map_path).read_text(encoding='utf-8'))
         self.tile_size = self.config['tile_size']
         if self.width % self.tile_size or self.height % self.tile_size:
             raise ValueError('World dimensions must be multiples of sample tile_size')

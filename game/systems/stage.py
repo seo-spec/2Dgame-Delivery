@@ -16,9 +16,11 @@ class StageState(Enum):
 
 
 class GameController:
-    def __init__(self, time_limit=STAGE_1_TIME_LIMIT, target_revenue=STAGE_1_TARGET_REVENUE):
-        self.time_limit = time_limit
-        self.target_revenue = target_revenue
+    def __init__(self, time_limit=STAGE_1_TIME_LIMIT, target_revenue=STAGE_1_TARGET_REVENUE,
+                 stage_config=None):
+        self.stage_config = stage_config
+        self.time_limit = stage_config.time_limit if stage_config is not None else time_limit
+        self.target_revenue = stage_config.target_revenue if stage_config is not None else target_revenue
         self.state = StageState.WAITING
         self.elapsed_time = 0.0
         self.failure_reason = ''

@@ -31,6 +31,7 @@ def _pump_loading_events():
 class RoadFinish:
     def __init__(self, road_map, config, *, prepare_texture=True):
         self.camera = road_map.camera
+        self.ground_bounds = (0, 0, road_map.width, road_map.height)
         self.left, self.bottom, right, top = config['bounds']
         # 합성 시 이웃 2px도 읽고 출력 시에는 잘라 내부 경계의 연석/음영을 일치시킨다.
         self.padding = 0 if config.get('entrance_only') else 2
@@ -122,9 +123,14 @@ class RoadFinish:
                 rectangles.append((x - half_w, y - half_h, x + half_w, y + half_h))
         return self._road_mask(rectangles)
 
-    @staticmethod
-    def _grass_color(wx, wy, quiet):
-        return ground_tint(wx, wy, grass_color(wx, wy, quiet), 'grass', GRASS_COLOR)
+    def _tint(self, wx, wy, color, material, base=None):
+        return ground_tint(wx, wy, color, material, base, bounds=self.ground_bounds)
+
+    def _strength(self, wx, wy):
+        return ground_strength(wx, wy, self.ground_bounds)
+
+    def _grass_color(self, wx, wy, quiet):
+        return self._tint(wx, wy, grass_color(wx, wy, quiet), 'grass', GRASS_COLOR)
 
     def _material_pixels(self, mask, quiet, fade_width):
         pixels = bytearray(self.width * self.height * 4)
@@ -144,7 +150,7 @@ class RoadFinish:
                 index = row * self.width + x
                 wx = self.left + x
                 alpha = min(fade_x[x], fade_y[row])
-                alpha = max(alpha, round(255 * ground_strength(wx, world_y)))
+                alpha = max(alpha, round(255 * self._strength(wx, world_y)))
                 edge = (mask[index] and 2 <= x < self.width - 2
                         and 2 <= row < self.height - 2
                         and not (mask[index - 2] and mask[index + 2]
@@ -158,7 +164,7 @@ class RoadFinish:
                         color = self._grass_color(wx, world_y, quiet[index])
                     else:
                         shade = asphalt_shade(wx, world_y, quiet[index]) - (2 if edge else 0)
-                        color = ground_tint(wx, world_y,
+                        color = self._tint(wx, world_y,
                                             (red + shade, green + shade, blue + shade),
                                             'asphalt', ASPHALT_TINT)
                     rgba = bytes((*color, alpha))
@@ -218,9 +224,9 @@ class RoadFinish:
                 if quiet[index]:
                     shade //= 3
                 tint = (200, 189, 164) if is_walk else (166, 166, 151)
-                tint = ground_tint(wx, wy, tint, 'sidewalk' if is_walk else 'yard')
+                tint = self._tint(wx, wy, tint, 'sidewalk' if is_walk else 'yard')
                 alpha = min(fade_x[x], fade_y[row])
-                alpha = max(alpha, round(255 * ground_strength(wx, wy)))
+                alpha = max(alpha, round(255 * self._strength(wx, wy)))
                 if is_walk:
                     # 차도 쪽 2px 면은 연석으로 표현한다. 모서리에서도 같은 마스크를 쓴다.
                     neighbors = (
@@ -288,7 +294,7 @@ class RoadFinish:
                             shade = 3
                         offset = index * 4
                         # 독립 진입부도 기본 작업 마당과 같은 v2 재료를 쓴다.
-                        base = tint if is_step else ground_tint(wx, wy, tint, 'yard')
+                        base = tint if is_step else self._tint(wx, wy, tint, 'yard')
                         color = tuple(channel + shade for channel in base)
                         # 진입부 바깥2px은 기존 지면과 섞어 잔디 위에 얹힌 느낌을 줄인다.
                         if not is_step and min(local_x, right - wx - 1) < 2:
@@ -326,7 +332,7 @@ class RoadFinish:
                         if mask[index]:
                             wx, wy = self.left + x, self.bottom + y
                             pixels[index * 4:index * 4 + 3] = bytes(
-                                ground_tint(wx, wy, PAINT_TINT, 'marking'))
+                                self._tint(wx, wy, PAINT_TINT, 'marking'))
 
     def _upload(self, pixels):
         renderer = getattr(_pico, 'renderer', None)

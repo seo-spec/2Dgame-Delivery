@@ -10,7 +10,14 @@ from build_ground_cache import build_cache, verify_cache
 
 
 def main():
-    cache_dir, entries = build_cache('bundled')
+    from game.config.stages import STAGES
+    ready_stages = [stage for stage in STAGES.values() if stage.ready]
+    entries = []
+    for stage in ready_stages:
+        cache_dir, stage_entries = build_cache('bundled', stage.stage_id)
+        entries.extend(stage_entries)
+    if not ready_stages:
+        raise ValueError('배포 가능한 스테이지가 없습니다.')
     destination = ROOT / '.tmp/release/AlleyDeliveryDemo-source.zip'
     destination.parent.mkdir(parents=True, exist_ok=True)
     files = {ROOT / 'main.py'}
@@ -38,8 +45,11 @@ def main():
         with ZipFile(temporary) as archive:
             from game.world.ground_cache import cache_entry
             from build_ground_cache import ground_inputs
-            model, configs = ground_inputs()
-            if [cache_entry(model, config) for config in configs] != entries:
+            current_entries = []
+            for stage in ready_stages:
+                model, configs = ground_inputs(stage.stage_id)
+                current_entries.extend(cache_entry(model, config) for config in configs)
+            if current_entries != entries:
                 raise OSError('배포 준비 도중 지면 입력이 변경되었습니다. 다시 준비하세요.')
             for path in cache_files:
                 if archive.read(path.relative_to(ROOT).as_posix()) != path.read_bytes():

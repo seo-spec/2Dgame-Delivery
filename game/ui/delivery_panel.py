@@ -44,7 +44,8 @@ class DeliveryPanel:
         ratio = max(0.0, min(1.0, elapsed / max(house.deadline, 0.001)))
         return status, message, mood, ratio, color
 
-    def draw(self, width, height, houses, cargo_by_id, controller):
+    def draw(self, width, height, houses, cargo_by_id, controller,
+             page=0, page_size=5, target=None):
         panel_x = settings.VIEWPORT_LEFT + width
         right_edge = panel_x + settings.DELIVERY_PANEL_WIDTH
         self._box(panel_x, 0, right_edge, height, (25, 39, 48))
@@ -59,7 +60,8 @@ class DeliveryPanel:
 
         # 720px 기준: 카드 상단630, 간격114, 높이104. 다섯 번째 하단70.
         left, right = panel_x + 12, right_edge - 12
-        for index, house in enumerate(houses):
+        start = page * page_size
+        for index, house in enumerate(houses[start:start + page_size]):
             top = height - 90 - index * 114
             bottom = top - 104
             status, message, mood, ratio, color = self._status(house, controller)
@@ -84,6 +86,19 @@ class DeliveryPanel:
             if ratio > 0:
                 self._box(x, bottom + 6, x + (right - 12 - x) * ratio, bottom + 10, color)
 
-        self.label_font.draw(panel_x + 24, 42, '! 마감 임박: 남은 시간 10초 이내',
-                             AMBER, max_width=232)
-        self.label_font.draw(panel_x + 24, 22, '! 지각: 초과시간 표시', RED, max_width=232)
+        pages = max(1, ceil(len(houses) / page_size))
+        if pages > 1:
+            action = (f'조작 가능: {target.label} · Space 배송' if target is not None else
+                      '배달소로 복귀 · 구역 진입 시 완료' if controller.state == StageState.RETURNING else
+                      '수령: 배달소 구역에서 Space' if controller.state == StageState.WAITING else
+                      '현재 배송 조작 대상 없음')
+            self.label_font.draw(panel_x + 16, 58, action, MINT, max_width=248)
+            self.label_font.draw(panel_x + 16, 38, f'PgUp/PgDn · {page + 1}/{pages}쪽 (화물 함께)',
+                                 MUTED, max_width=248)
+            completed = sum(house.delivered for house in houses)
+            self.label_font.draw(panel_x + 16, 18, f'전체 완료 {completed}/{len(houses)} · ! 임박/지각',
+                                 CREAM, max_width=248)
+        else:
+            self.label_font.draw(panel_x + 24, 42, '! 마감 임박: 남은 시간 10초 이내',
+                                 AMBER, max_width=232)
+            self.label_font.draw(panel_x + 24, 22, '! 지각: 초과시간 표시', RED, max_width=232)

@@ -1,0 +1,59 @@
+"""공통 스테이지 설정. 미완성 단계는 맵 대체 없이 진입을 차단한다."""
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@dataclass(frozen=True)
+class StageConfig:
+    stage_id: int
+    name: str
+    map_path: str
+    world_size: tuple[int, int] | None
+    time_limit: float
+    target_revenue: int
+    deliveries: tuple[tuple[str, str, int, float], ...]
+    ready: bool = False
+    shuffle_deadlines: bool = True
+
+    def require_ready(self):
+        if not self.ready or self.world_size is None:
+            raise ValueError(f'{self.stage_id}스테이지는 제작 중입니다: {self.map_path}')
+        if not (ROOT / self.map_path).is_file():
+            raise FileNotFoundError(f'스테이지 맵이 없습니다: {self.map_path}')
+        return self
+
+
+STAGE_1 = StageConfig(
+    1, '초보 배달원', 'data/maps/sample_map.json', (3600, 2700), 150.0, 2500,
+    (('A집', 'sample_cargo_01', 500, 45.0), ('B집', 'sample_cargo_02', 550, 65.0),
+     ('C집', 'sample_cargo_03', 600, 90.0), ('D집', 'sample_cargo_04', 650, 115.0),
+     ('E집', 'sample_cargo_05', 700, 140.0)), ready=True)
+
+# PRD 확정: 7곳/7화물, 3500원, 1단계 완료 후 진입.
+# 초기안: 240초, 아래 기본비/마감. 월드 크기는 별도 골목 맵 설계에서 확정한다.
+# 자동차/오토바이 경로 AI는 후속 제작. 1단계 맵을 대체 맵으로 사용하지 않는다.
+STAGE_2 = StageConfig(
+    2, '골목길 배달', 'data/maps/stage2_map.json', None, 240.0, 3500,
+    tuple((f'{chr(65 + i)}집', f'stage2_cargo_{i + 1:02d}', fee, deadline)
+          for i, (fee, deadline) in enumerate(((450, 55.0), (500, 80.0), (550, 105.0),
+                                               (600, 130.0), (650, 155.0), (700, 185.0),
+                                               (750, 220.0)))), shuffle_deadlines=False)
+STAGES = {1: STAGE_1, 2: STAGE_2}
+_selected_stage_id = 1
+
+
+def get_stage(stage_id=1):
+    return STAGES[stage_id]
+
+
+def get_selected_stage():
+    return get_stage(_selected_stage_id)
+
+
+def select_stage(stage_id):
+    global _selected_stage_id
+    stage = get_stage(stage_id).require_ready()
+    _selected_stage_id = stage.stage_id
+    return stage

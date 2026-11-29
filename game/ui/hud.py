@@ -28,7 +28,11 @@ YELLOW = (255, 205, 104)
 
 
 class CargoDebugText:
-    def __init__(self):
+    def __init__(self, delivery_count=5):
+        self.delivery_count = delivery_count
+        self.delivery_page = 0
+        self.delivery_page_size = 5
+        self.delivery_target = None
         self.font = CachedFont(FONT_PATH, FONT_SIZE)
         self.menu_font = CachedFont(FONT_PATH, 30)
         self.progress_hud = ProgressHUD()
@@ -37,7 +41,7 @@ class CargoDebugText:
                                             self.progress_hud.value_font, self.cargo_icons)
         self.cargo_panel = CargoPanel(self.font, self.progress_hud.label_font, self.cargo_icons)
         self.notices = NoticeStack(self.font, self.progress_hud.label_font)
-        # 1스테이지 배송지는 5곳. 성공 기록을 덮어쓰지 않고 한 건씩 표시한다.
+        # 현재 스테이지 배송 수만큼 보관하고 한 건씩 표시한다.
         self.delivery_feedback = deque()
         self.feedback_seen = set()
         self.feedback_remaining = 3.0
@@ -58,12 +62,19 @@ class CargoDebugText:
         """정산이 끝난 성공 데이터만 복사한다. UI에서 보상을 다시 계산하지 않는다."""
         if not house.delivered or house.house_id in self.feedback_seen:
             return
-        # 이번 단계는 5개 배송지의 피드백만 다룬다. 기존 대기 기록은 버리지 않는다.
-        if len(self.feedback_seen) >= 5:
+        if len(self.feedback_seen) >= self.delivery_count:
             return
         self.feedback_seen.add(house.house_id)
         self.delivery_feedback.append(
             f'{house.label} 배송 완료 · +{house.reward:,}원 · 고객 {house.delivered_mood or "보통"}')
+
+    def change_delivery_page(self, direction):
+        pages = max(1, ceil(self.delivery_count / self.delivery_page_size))
+        self.delivery_page = (self.delivery_page + direction) % pages
+
+    def set_delivery_target(self, target):
+        # 실제 입력과 같은 current_delivery_target 결과만 표시한다. 자동 목적지 선택 아님.
+        self.delivery_target = target
 
     def update_delivery_feedback(self, dt):
         # 실제 배치된 시간만 소비해 경고/조작에 밀린 알림이 보이기 전에 사라지지 않는다.
@@ -110,9 +121,16 @@ class CargoDebugText:
                                total_revenue, controller)
 
         cargo_by_id = {cargo.cargo_id: cargo for cargo in cargo_list}
-        self.cargo_panel.draw(width, delivery_houses, cargo_by_id)
+        pages = max(1, ceil(len(delivery_houses) / self.delivery_page_size))
+        self.delivery_page %= pages
+        start = self.delivery_page * self.delivery_page_size
+        shown_houses = delivery_houses[start:start + self.delivery_page_size]
+        self.cargo_panel.draw(width, shown_houses, cargo_by_id,
+                              page_capacity=self.delivery_page_size if pages > 1 else None)
 
-        self.delivery_panel.draw(width, height, delivery_houses, cargo_by_id, controller)
+        self.delivery_panel.draw(width, height, delivery_houses, cargo_by_id, controller,
+                                 page=self.delivery_page, page_size=self.delivery_page_size,
+                                 target=self.delivery_target)
 
         if controller.state == StageState.RETURNING:
             self._notice('배송 완료! 미니맵의 복귀 지점으로 이동하세요. 배달소 구역에 들어가면 완료됩니다.')

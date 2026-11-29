@@ -53,14 +53,14 @@ TINTS = {
 }
 
 
-def ground_strength(wx, wy):
-    left, bottom, right, top = GROUND_BOUNDS
+def ground_strength(wx, wy, bounds=None):
+    left, bottom, right, top = GROUND_BOUNDS if bounds is None else bounds
     return 1.0 if left <= wx < right and bottom <= wy < top else 0.0
 
 
-def ground_tint(wx, wy, color, material, base=None):
+def ground_tint(wx, wy, color, material, base=None, bounds=None):
     """기존 색의 작은 재질 차이를 남겨 지정 범위 안에서만 섞는다."""
-    strength = ground_strength(wx, wy)
+    strength = ground_strength(wx, wy, bounds)
     if strength <= 0:
         return color
     base = color if base is None else base

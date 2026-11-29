@@ -2,7 +2,8 @@
 
 from game.config import settings
 class Camera:
-    def __init__(self, x=0.0, y=0.0):
+    def __init__(self, x=0.0, y=0.0, world_size=None):
+        self.world_width, self.world_height = world_size or (settings.WORLD_WIDTH, settings.WORLD_HEIGHT)
         # 보이는 월드 영역의 왼쪽 아래 위치.
         self.x = x
         self.y = y
@@ -14,9 +15,9 @@ class Camera:
     def follow(self, target_x, target_y):
         # 가장자리에서는 카메라만 멈춘다. 월드보다 큰 뷰포트의 축은 0에 고정한다.
         self.x = max(0.0, min(target_x - self.viewport_width / 2,
-                             max(0.0, settings.WORLD_WIDTH - self.viewport_width)))
+                             max(0.0, self.world_width - self.viewport_width)))
         self.y = max(0.0, min(target_y - self.viewport_height / 2,
-                             max(0.0, settings.WORLD_HEIGHT - self.viewport_height)))
+                             max(0.0, self.world_height - self.viewport_height)))
 
     def world_to_screen(self, world_x, world_y):
         return (

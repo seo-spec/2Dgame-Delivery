@@ -3,11 +3,11 @@
 
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
-STAGE_1_TIME_LIMIT = 150.0  # 화물 수령부터의 전체 배송 제한시간. 단위: 초.
-STAGE_1_TARGET_REVENUE = 2500  # 1단계 전량 배송 시 필요한 수익. 단위: 원.
+from game.config.stages import STAGE_1
+STAGE_1_TIME_LIMIT = STAGE_1.time_limit
+STAGE_1_TARGET_REVENUE = STAGE_1.target_revenue
 
-WORLD_WIDTH = 3600
-WORLD_HEIGHT = 2700
+WORLD_WIDTH, WORLD_HEIGHT = STAGE_1.world_size  # 기존 도구용 호환 기본값
 
 # 오른쪽 배송 패널은 플레이 뷰포트와 분리한다.
 DELIVERY_PANEL_WIDTH = 280

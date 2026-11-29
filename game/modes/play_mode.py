@@ -20,6 +20,8 @@ from pico2d import (
     SDLK_UP,
     SDLK_DOWN,
     SDLK_RETURN,
+    SDLK_PAGEUP,
+    SDLK_PAGEDOWN,
     clear_canvas,
     get_events,
     get_canvas_height,
@@ -43,7 +45,7 @@ from game.ui.minimap import MiniMap
 from game.world.road_map import RoadMap, create_decorations
 from game.world.traffic_signal import TrafficSignal
 from game.systems.traffic_penalties import TrafficPenalties
-from game.config.settings import WORLD_WIDTH, WORLD_HEIGHT
+from game.config.stages import get_selected_stage
 from game.config.simulation import MAX_FRAME_TIME, MAX_STEP_TIME
 from game.systems.stage import GameController, StageState
 from game.ui.hud import CargoDebugText
@@ -74,20 +76,23 @@ restart_frame = False
 paused = False
 pause_selection = 0
 _prepared_for_entry = False
+current_stage = None
 
 
 def prepare_for_entry():
     """로딩 화면에서 준비한 월드는 다음 init에서 재생성하지 않는다."""
     global _prepared_for_entry
-    init()
+    init(get_selected_stage())
     _prepared_for_entry = True
 
 
-def init():
+def init(stage_config=None):
+    global current_stage
     global _prepared_for_entry
     if _prepared_for_entry:
         _prepared_for_entry = False
         return
+    current_stage = (stage_config or current_stage or get_selected_stage()).require_ready()
     global traffic_penalties
     global meteor_system, meteor_notices
     global minimap
@@ -100,7 +105,7 @@ def init():
     held_keys.clear()
     blocked_keys.clear()
     restart_frame = False
-    controller = GameController()
+    controller = GameController(stage_config=current_stage)
     debug_view.enabled = False
     total_revenue = 0
     space_pressed = False
@@ -111,8 +116,8 @@ def init():
     contact_obstacles.clear()
     delivery_houses.clear()
     loading_feedback.checkpoint('도로와 지면 준비')
-    camera = Camera()
-    road_map = RoadMap(camera)
+    camera = Camera(world_size=current_stage.world_size)
+    road_map = RoadMap(camera, current_stage)
     loading_feedback.checkpoint('도시 환경 준비')
     meteor_system = MeteorSystem(road_map)
     game_world.add_object(road_map, game_world.BACKGROUND)
@@ -143,7 +148,7 @@ def init():
     center_x, center_y = depot['position'][0] + offset_x, depot['position'][1] + offset_y
     pickup_bounds = (center_x - width / 2, center_y - height / 2,
                      center_x + width / 2, center_y + height / 2)
-    delivery_settings = sample_delivery_settings()
+    delivery_settings = sample_delivery_settings(current_stage)
     selected_buildings = select_delivery_buildings(
         road_map.config['buildings'], len(delivery_settings),
     )
@@ -168,7 +173,7 @@ def init():
                           game_world.BACKGROUND)
     game_world.add_object(motorcycle, game_world.ACTORS)
     camera.follow(motorcycle.x, motorcycle.y)
-    cargo_debug_text = CargoDebugText()
+    cargo_debug_text = CargoDebugText(delivery_count=len(delivery_houses))
     minimap = MiniMap(road_map, cargo_debug_text.font)
     meteor_notices = MeteorNotices(cargo_debug_text.font)
 
@@ -280,6 +285,10 @@ def handle_events():
             if (event.type == SDL_KEYDOWN and fresh_press
                     and controller.state in (StageState.FAILED, StageState.CLEAR)):
                 restart_requested = True
+            continue
+        if event.key in (SDLK_PAGEUP, SDLK_PAGEDOWN):
+            if event.type == SDL_KEYDOWN and fresh_press:
+                cargo_debug_text.change_delivery_page(-1 if event.key == SDLK_PAGEUP else 1)
             continue
         if controller.state in (StageState.FAILED, StageState.CLEAR):
             continue
@@ -412,7 +421,7 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
         previous_x, previous_y, motorcycle.x, motorcycle.y,
         motorcycle.collision_radius,
         (*static_colliders, *meteor_system.obstacles),
-        world_size=(WORLD_WIDTH, WORLD_HEIGHT),
+        world_size=current_stage.world_size,
     )
     collided = bool(hits) or meteor_system.landed_on_player
     fresh_contacts = meteor_system.suppress_crater_contacts(hits - contact_obstacles)
@@ -532,6 +541,7 @@ def draw():
     if controller.state == StageState.CLEAR:
         notice_obstacles.append((270, 264, camera.viewport_width - 270, 442))
     cargo_debug_text.begin_notices(notice_obstacles)
+    cargo_debug_text.set_delivery_target(target)
     diagnostics = traffic_penalties.diagnostics(motorcycle) if debug_view.enabled else ()
     cargo_debug_text.draw(motorcycle.cargo_list, total_revenue, delivery_houses, controller,
                           traffic_diagnostics=diagnostics)
