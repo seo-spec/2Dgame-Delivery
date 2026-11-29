@@ -1,7 +1,8 @@
 {
   "stage_id": 2,
-  "enabled": false,
-  "status": "계획 데이터, 주행·신호·충돌 미구현",
+  "enabled": true,
+  "status": "2단계 교통 AI 연결, 실행 검증 미완료",
+  "signal_nodes": [{"tile": [6, 1]}, {"tile": [10, 8]}],
   "road_width": 96,
   "lane_offset": 24,
   "driving_side": "right",

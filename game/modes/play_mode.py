@@ -45,6 +45,7 @@ from game.ui.minimap import MiniMap
 from game.world.road_map import RoadMap, create_decorations
 from game.world.traffic_signal import TrafficSignal
 from game.systems.traffic_penalties import TrafficPenalties
+from game.systems.traffic_ai import TrafficAI
 from game.config.stages import get_selected_stage
 from game.config.simulation import MAX_FRAME_TIME, MAX_STEP_TIME
 from game.systems.stage import GameController, StageState
@@ -62,6 +63,7 @@ static_colliders = []
 meteor_system = None
 meteor_notices = None
 traffic_penalties = None
+traffic_ai = None
 contact_obstacles = set()
 delivery_houses = []
 space_pressed = False
@@ -93,7 +95,7 @@ def init(stage_config=None):
         _prepared_for_entry = False
         return
     current_stage = (stage_config or current_stage or get_selected_stage()).require_ready()
-    global traffic_penalties
+    global traffic_penalties, traffic_ai
     global meteor_system, meteor_notices
     global minimap
     global motorcycle, camera, cargo_debug_text, space_pressed, delivery_requested
@@ -132,6 +134,14 @@ def init(stage_config=None):
         if decoration.get_collision_bounds() is not None:
             solid_obstacles.append(decoration)
             static_colliders.append(RectObstacle(decoration.get_collision_bounds()))
+    traffic_ai = None
+    if current_stage.stage_id == 2:
+        loading_feedback.checkpoint('도시 교통 준비')
+        traffic_ai = TrafficAI(road_map, signals)
+        game_world.add_object(traffic_ai, game_world.ACTORS)
+        for signal in traffic_ai.signals:
+            signals.append(signal)
+            game_world.add_object(signal, game_world.FOREGROUND)
     traffic_penalties = TrafficPenalties(signals)
     loading_feedback.checkpoint('오토바이와 주행 경로 준비')
     motorcycle = Motorcycle(*road_map.spawn, camera)
@@ -181,7 +191,10 @@ def init(stage_config=None):
 def finish():
     global _prepared_for_entry
     _prepared_for_entry = False
-    global traffic_penalties
+    global traffic_penalties, traffic_ai
+    if traffic_ai is not None:
+        traffic_ai.close()
+    traffic_ai = None
     traffic_penalties = None
     global meteor_system, meteor_notices
     if meteor_notices is not None:
@@ -244,7 +257,7 @@ def handle_events():
                 x = event.x - camera.viewport_left + camera.x
                 y = screen_y - camera.viewport_bottom + camera.y
                 if event.button == 1:
-                    meteor_system.create(x, y, motorcycle, static_colliders)
+                    meteor_system.create(x, y, motorcycle, meteor_buildings())
                 elif event.button == 3:
                     contact_obstacles.difference_update(meteor_system.remove_at(x, y))
             continue
@@ -393,8 +406,13 @@ def update():
     # 이번에 생성된 예고에는 이미 소비한 프레임 시간을 다시 적용하지 않는다.
     camera.follow(motorcycle.x, motorcycle.y)
     meteor_system.spawn_due_wave(
-        motorcycle, static_colliders, delivery_available=controller.can_deliver())
+        motorcycle, meteor_buildings(), delivery_available=controller.can_deliver())
     meteor_notices.sync(meteor_system, controller.state)
+
+
+def meteor_buildings():
+    """운석 배치/착지에는 교통의 현재 외접 영역도 포함한다. 정적 경로 캐시는 유지한다."""
+    return (*static_colliders, *(traffic_ai.meteor_obstacles if traffic_ai is not None else ()))
 
 
 def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
@@ -407,7 +425,7 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
     meteor_system.sync_stage(controller.state)
     # 자동·수동 운석 모두 시뮬레이션 시간을 따르며 정지·결과에서는 갱신하지 않는다.
     expired_craters = meteor_system.update(
-        game_framework.frame_time, motorcycle, static_colliders,
+        game_framework.frame_time, motorcycle, meteor_buildings(),
         apply_damage=controller.state == StageState.DELIVERING)
     contact_obstacles.difference_update(expired_craters)
     # 착지 접촉을 미리 소비하여 일반 충돌 피해와 중복되지 않게 한다.
@@ -417,17 +435,31 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
     game_world.update()
     # 충돌 감속을 제외한 조작·자연 감속에 의한 빠르기 감소만 판단한다.
     is_decelerating = abs(motorcycle.speed) < abs(previous_speed)
+    dynamic_hits, dynamic_impact = set(), 0.0
+    if traffic_ai is not None:
+        traffic_ai.advance(step_dt, static_colliders, (*meteor_system.obstacles, *meteor_system.meteors),
+                           (previous_x, previous_y), (motorcycle.x, motorcycle.y),
+                           motorcycle.collision_radius)
+        motorcycle.x, motorcycle.y, dynamic_hits, dynamic_impact = traffic_ai.clip_player_motion(
+            (previous_x, previous_y), (motorcycle.x, motorcycle.y), motorcycle.collision_radius)
+    clipped_target = (motorcycle.x, motorcycle.y)
     motorcycle.x, motorcycle.y, hits, contacts = move_circle(
         previous_x, previous_y, motorcycle.x, motorcycle.y,
         motorcycle.collision_radius,
-        (*static_colliders, *meteor_system.obstacles),
+        (*static_colliders, *meteor_system.obstacles,
+         *(traffic_ai.obstacles if traffic_ai is not None else ())),
         world_size=current_stage.world_size,
     )
+    # 정적 벽이 먼저 가로막은 경우 먼 NPC와의 예상 접촉을 피해로 세지 않는다.
+    if abs(motorcycle.x-clipped_target[0]) + abs(motorcycle.y-clipped_target[1]) < 0.01:
+        hits.update(dynamic_hits)
     collided = bool(hits) or meteor_system.landed_on_player
     fresh_contacts = meteor_system.suppress_crater_contacts(hits - contact_obstacles)
     if fresh_contacts and not collision_applied:
         # 직접 피해는 충돌 감속 전 속도로 화물마다 한 번만 계산한다.
         impact_speed = motorcycle.speed
+        if traffic_ai is not None and fresh_contacts.intersection(v.obstacle_id for v in traffic_ai.vehicles):
+            impact_speed = max(abs(impact_speed), dynamic_impact)
         if controller.state == StageState.DELIVERING:
             for cargo in motorcycle.cargo_list:
                 cargo.apply_collision_damage(impact_speed)
