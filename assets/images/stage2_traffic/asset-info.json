@@ -1,0 +1,36 @@
+{
+    "cream_van_v1.png":  {
+                             "source_size":  [
+                                                 905,
+                                                 1738
+                                             ],
+                             "alpha_bounds":  [
+                                                  73,
+                                                  79,
+                                                  830,
+                                                  1665
+                                              ],
+                             "source_bytes":  959522,
+                             "gpu_size":  [
+                                              32,
+                                              64
+                                          ]
+                         },
+    "teal_sedan_v1.png":  {
+                              "source_size":  [
+                                                  928,
+                                                  1695
+                                              ],
+                              "alpha_bounds":  [
+                                                   67,
+                                                   53,
+                                                   861,
+                                                   1643
+                                               ],
+                              "source_bytes":  990894,
+                              "gpu_size":  [
+                                               32,
+                                               64
+                                           ]
+                          }
+}

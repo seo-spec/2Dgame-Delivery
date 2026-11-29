@@ -2,7 +2,26 @@
   "stage_id": 2,
   "enabled": true,
   "status": "2단계 교통 AI 연결, 실행 검증 미완료",
-  "signal_nodes": [{"tile": [6, 1]}, {"tile": [10, 8]}],
+  "signal_nodes": [
+    {
+      "tile": [
+        6,
+        1
+      ]
+    },
+    {
+      "tile": [
+        10,
+        8
+      ]
+    },
+    {
+      "tile": [
+        10,
+        4
+      ]
+    }
+  ],
   "road_width": 96,
   "lane_offset": 24,
   "driving_side": "right",
@@ -97,7 +116,8 @@
           "start_degrees": 270,
           "end_degrees": 180
         }
-      ]
+      ],
+      "sprite": "orange_car"
     },
     {
       "id": "s2_bike_counterclockwise",
@@ -188,6 +208,195 @@
           "radius": 174,
           "start_degrees": 180,
           "end_degrees": 270
+        }
+      ],
+      "sprite": "motorcycle"
+    },
+    {
+      "id": "s2_van_outer",
+      "vehicle": "car",
+      "loop": true,
+      "speed_initial": 85,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            474,
+            600
+          ],
+          "end": [
+            474,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            2400
+          ],
+          "radius": 126,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            600,
+            2526
+          ],
+          "end": [
+            3600,
+            2526
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            2400
+          ],
+          "radius": 126,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3726,
+            2400
+          ],
+          "end": [
+            3726,
+            600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            600
+          ],
+          "radius": 126,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            474
+          ],
+          "end": [
+            600,
+            474
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            600
+          ],
+          "radius": 126,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ],
+      "sprite": "cream_van",
+      "start_fraction": 0.45
+    },
+    {
+      "id": "s2_sedan_market",
+      "vehicle": "car",
+      "sprite": "teal_sedan",
+      "speed_initial": 75,
+      "start_fraction": 0.15,
+      "loop": true,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            1974,
+            1410
+          ],
+          "end": [
+            1974,
+            1890
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2010,
+            1890
+          ],
+          "radius": 36,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2010,
+            1926
+          ],
+          "end": [
+            3090,
+            1926
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3090,
+            1890
+          ],
+          "radius": 36,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3126,
+            1890
+          ],
+          "end": [
+            3126,
+            1410
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3090,
+            1410
+          ],
+          "radius": 36,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3090,
+            1374
+          ],
+          "end": [
+            2010,
+            1374
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2010,
+            1410
+          ],
+          "radius": 36,
+          "start_degrees": 270,
+          "end_degrees": 180
         }
       ]
     }

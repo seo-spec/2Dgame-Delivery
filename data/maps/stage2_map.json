@@ -107,6 +107,46 @@
         8,
         6
       ]
+    ],
+    [
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    [
+      [
+        10,
+        4
+      ],
+      [
+        12,
+        4
+      ]
+    ],
+    [
+      [
+        1,
+        6
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    [
+      [
+        8,
+        6
+      ],
+      [
+        12,
+        6
+      ]
     ]
   ],
   "ground_palette": {
@@ -552,39 +592,39 @@
         {
           "bounds": [
             606,
-            1750,
+            950,
             894,
-            2064
+            1264
           ],
           "material": "brick",
           "radius": 4
         },
         {
           "bounds": [
-            906,
-            1750,
-            1194,
-            2064
-          ],
-          "material": "service",
-          "radius": 4
-        },
-        {
-          "bounds": [
             1206,
-            1750,
+            2650,
             1494,
-            2064
+            2964
           ],
           "material": "service",
           "radius": 4
         },
         {
           "bounds": [
-            3306,
-            1750,
-            3594,
-            2064
+            2556,
+            2650,
+            2844,
+            2964
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3906,
+            2050,
+            4194,
+            2364
           ],
           "material": "brick",
           "radius": 4
@@ -1371,7 +1411,7 @@
       "asset": "shop",
       "position": [
         750,
-        1920
+        1120
       ],
       "size": [
         256,
@@ -1393,8 +1433,8 @@
       "id": "s2_block_07",
       "asset": "apartment",
       "position": [
-        1050,
-        1920
+        1350,
+        2820
       ],
       "size": [
         256,
@@ -1416,8 +1456,8 @@
       "id": "s2_block_08",
       "asset": "apartment",
       "position": [
-        1350,
-        1920
+        2700,
+        2820
       ],
       "size": [
         256,
@@ -1439,8 +1479,8 @@
       "id": "s2_block_09",
       "asset": "shop",
       "position": [
-        3450,
-        1920
+        4050,
+        2220
       ],
       "size": [
         256,
@@ -1894,6 +1934,558 @@
           38
         ]
       }
+    },
+    {
+      "id": "s2_depot_work_0",
+      "asset": "cargo_pallet",
+      "position": [
+        550,
+        600
+      ],
+      "size": [
+        88,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          76,
+          44
+        ]
+      },
+      "group": "depot_work"
+    },
+    {
+      "id": "s2_depot_work_1",
+      "asset": "cargo_pallet",
+      "position": [
+        550,
+        940
+      ],
+      "size": [
+        88,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          76,
+          44
+        ]
+      },
+      "group": "depot_work"
+    },
+    {
+      "id": "s2_depot_work_2",
+      "asset": "recycling_bin",
+      "position": [
+        920,
+        850
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          24,
+          24
+        ]
+      },
+      "group": "depot_work"
+    },
+    {
+      "id": "s2_depot_work_3",
+      "asset": "utility_cabinet",
+      "position": [
+        920,
+        940
+      ],
+      "size": [
+        64,
+        48
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          54,
+          38
+        ]
+      },
+      "group": "depot_work"
+    },
+    {
+      "id": "s2_market_south_0",
+      "asset": "cargo_pallet",
+      "position": [
+        1290,
+        875
+      ],
+      "size": [
+        88,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          76,
+          44
+        ]
+      },
+      "group": "market_south"
+    },
+    {
+      "id": "s2_market_south_1",
+      "asset": "recycling_bin",
+      "position": [
+        1410,
+        875
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          24,
+          24
+        ]
+      },
+      "group": "market_south"
+    },
+    {
+      "id": "s2_market_south_2",
+      "asset": "cargo_pallet",
+      "position": [
+        2190,
+        875
+      ],
+      "size": [
+        88,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          76,
+          44
+        ]
+      },
+      "group": "market_south"
+    },
+    {
+      "id": "s2_market_south_3",
+      "asset": "utility_cabinet",
+      "position": [
+        2350,
+        875
+      ],
+      "size": [
+        64,
+        48
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          54,
+          38
+        ]
+      },
+      "group": "market_south"
+    },
+    {
+      "id": "s2_market_south_4",
+      "asset": "cargo_pallet",
+      "position": [
+        3090,
+        875
+      ],
+      "size": [
+        88,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          76,
+          44
+        ]
+      },
+      "group": "market_south"
+    },
+    {
+      "id": "s2_market_south_5",
+      "asset": "recycling_bin",
+      "position": [
+        3230,
+        875
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          24,
+          24
+        ]
+      },
+      "group": "market_south"
+    },
+    {
+      "id": "s2_market_rest_0",
+      "asset": "bench",
+      "position": [
+        1300,
+        1810
+      ],
+      "size": [
+        110,
+        80
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          90,
+          22
+        ]
+      },
+      "group": "market_rest"
+    },
+    {
+      "id": "s2_market_rest_1",
+      "asset": "utility_cabinet",
+      "position": [
+        1450,
+        1820
+      ],
+      "size": [
+        64,
+        48
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          54,
+          38
+        ]
+      },
+      "group": "market_rest"
+    },
+    {
+      "id": "s2_market_rest_2",
+      "asset": "bench",
+      "position": [
+        2250,
+        1830
+      ],
+      "size": [
+        110,
+        80
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          90,
+          22
+        ]
+      },
+      "group": "market_rest"
+    },
+    {
+      "id": "s2_market_rest_3",
+      "asset": "recycling_bin",
+      "position": [
+        2350,
+        1830
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          24,
+          24
+        ]
+      },
+      "group": "market_rest"
+    },
+    {
+      "id": "s2_market_rest_4",
+      "asset": "cargo_pallet",
+      "position": [
+        2790,
+        1820
+      ],
+      "size": [
+        88,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          76,
+          44
+        ]
+      },
+      "group": "market_rest"
+    },
+    {
+      "id": "s2_market_rest_5",
+      "asset": "recycling_bin",
+      "position": [
+        2920,
+        1820
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          24,
+          24
+        ]
+      },
+      "group": "market_rest"
+    },
+    {
+      "id": "s2_north_services_0",
+      "asset": "mailbox",
+      "position": [
+        1100,
+        2750
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          32,
+          30
+        ]
+      },
+      "group": "north_services"
+    },
+    {
+      "id": "s2_north_services_1",
+      "asset": "parcel_locker",
+      "position": [
+        1650,
+        2750
+      ],
+      "size": [
+        96,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          84,
+          44
+        ]
+      },
+      "group": "north_services"
+    },
+    {
+      "id": "s2_north_services_2",
+      "asset": "utility_cabinet",
+      "position": [
+        2350,
+        2740
+      ],
+      "size": [
+        64,
+        48
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          54,
+          38
+        ]
+      },
+      "group": "north_services"
+    },
+    {
+      "id": "s2_north_services_3",
+      "asset": "bench",
+      "position": [
+        2450,
+        2760
+      ],
+      "size": [
+        110,
+        80
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          90,
+          22
+        ]
+      },
+      "group": "north_services"
+    },
+    {
+      "id": "s2_north_services_4",
+      "asset": "cargo_pallet",
+      "position": [
+        2970,
+        2760
+      ],
+      "size": [
+        88,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          76,
+          44
+        ]
+      },
+      "group": "north_services"
+    },
+    {
+      "id": "s2_north_services_5",
+      "asset": "bus_stop",
+      "position": [
+        3600,
+        2720
+      ],
+      "size": [
+        160,
+        106
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          140,
+          68
+        ]
+      },
+      "group": "north_services"
+    },
+    {
+      "id": "s2_north_services_6",
+      "asset": "bench",
+      "position": [
+        3600,
+        2860
+      ],
+      "size": [
+        110,
+        80
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          90,
+          22
+        ]
+      },
+      "group": "north_services"
+    },
+    {
+      "id": "s2_west_service_0",
+      "asset": "recycling_bin",
+      "position": [
+        920,
+        1220
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          24,
+          24
+        ]
+      },
+      "group": "west_service"
     }
   ],
   "traffic_routes_file": "data/maps/stage2_traffic_routes.json"

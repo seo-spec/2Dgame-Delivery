@@ -1,5 +1,8 @@
 # 2스테이지 자동차·오토바이 교통 AI
 
+이 문서는 최초 2대 연결 기록이다. 이후 자동차 3종·교차로/소품을 확장한 현재 구성은
+[stage2-density-improvement.md](stage2-density-improvement.md)를 참고한다.
+
 ## 연결
 
 - game/systems/traffic_ai.py에 로컬 경로/상태 기반 AI를 추가했다. 학습 모델·외부 API는 없다.

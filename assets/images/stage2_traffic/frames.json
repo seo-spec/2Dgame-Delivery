@@ -1,0 +1,38 @@
+{
+    "cream_van_v1.png":  {
+                             "reference_rect":  [
+                                                    0,
+                                                    0,
+                                                    31,
+                                                    64
+                                                ],
+                             "source_rect":  [
+                                                 73,
+                                                 79,
+                                                 757,
+                                                 1586
+                                             ],
+                             "reference_size":  [
+                                                    32,
+                                                    64
+                                                ]
+                         },
+    "teal_sedan_v1.png":  {
+                              "reference_rect":  [
+                                                     0,
+                                                     0,
+                                                     32,
+                                                     64
+                                                 ],
+                              "source_rect":  [
+                                                  67,
+                                                  53,
+                                                  794,
+                                                  1590
+                                              ],
+                              "reference_size":  [
+                                                     32,
+                                                     64
+                                                 ]
+                          }
+}

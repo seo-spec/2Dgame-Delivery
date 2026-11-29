@@ -6,7 +6,8 @@ from pathlib import Path
 from importlib import import_module
 
 from pico2d import load_image, draw_line
-from game.config.title_animation import SPRITES
+from game.config.traffic import TRAFFIC_SPRITES
+from game.world.start_scene_art import load_compact_image
 from game.systems.static_collision import (CircleObstacle, RectObstacle, circle_touches_bounds,
                                            _sweep_round)
 from game.world.traffic_signal import TrafficSignal
@@ -76,6 +77,18 @@ class Route:
                 return offset + along
         return None
 
+    def speed_ceiling(self, distance, maximum):
+        """작은 골목 원호는 미리 감속하고 큰 외곽 원호는 기존 속도를 유지한다."""
+        distance %= self.length
+        ceiling = maximum
+        for offset, length, item in self.parts:
+            if item['kind'] != 'arc':
+                continue
+            corner_speed = (90.0 * item['radius']) ** .5
+            ahead = 0.0 if offset <= distance < offset+length else (offset-distance) % self.length
+            ceiling = min(ceiling, (corner_speed**2 + 2*BRAKING*ahead)**.5)
+        return ceiling
+
 
 @dataclass
 class Vehicle:
@@ -86,6 +99,7 @@ class Vehicle:
     width: float
     length: float
     obstacle_id: int
+    sprite_spec: dict
     distance: float = 0.0
     speed: float = 0.0
     state: str = '주행'
@@ -142,15 +156,24 @@ class TrafficAI:
             kind = spec['vehicle']
             if kind not in ('car', 'motorcycle'):
                 raise ValueError('지원하지 않는 교통 차량 종류')
-            if kind not in self.images:
-                image = load_image(str(SPRITES[kind]['path']))
+            sprite_name = spec.get('sprite', 'orange_car' if kind == 'car' else 'motorcycle')
+            sprite = TRAFFIC_SPRITES[sprite_name]
+            if sprite_name not in self.images:
+                if sprite.get('compact'):
+                    image = load_compact_image(sprite['path'].name, (32,64), sprite['path'].parent)
+                else:
+                    image = load_image(str(sprite['path']))
                 import_module('pico2d.pico2d').SDL_SetTextureScaleMode(image.texture, 0)
-                self.images[kind] = image
-            width, length = (26.0, 50.0) if kind == 'car' else (18.0, 36.0)
+                self.images[sprite_name] = image
+            width, length = sprite['width'], sprite['length']
             # 기존 장애물과 같은 ID 공급원을 사용한다. 세 원은 한 차량의 ID를 공유한다.
             obstacle_id = CircleObstacle(0,0,1).obstacle_id
-            vehicle = Vehicle(Route(spec['segments']), kind, self.images[kind],
-                              float(spec['speed_initial']), width, length, obstacle_id)
+            vehicle = Vehicle(Route(spec['segments']), kind, self.images[sprite_name],
+                              float(spec['speed_initial']), width, length, obstacle_id, sprite)
+            phase = float(spec.get('start_fraction', 0.0))
+            if not isfinite(phase) or not 0 <= phase < 1:
+                raise ValueError('교통 시작 위상은 0 이상 1 미만이어야 합니다.')
+            vehicle.distance = vehicle.route.length * phase
             if not isfinite(vehicle.max_speed) or vehicle.max_speed <= 0:
                 raise ValueError('교통 차량 속도는 양수여야 합니다.')
             self.vehicles.append(vehicle)
@@ -218,7 +241,8 @@ class TrafficAI:
                 if signal.state == 'red' and ahead <= gap:
                     gap, reason = ahead, '신호 대기'
             # 제동 거리로 속도 상한을 정하고 이동량도 남은 거리로 제한한다.
-            limit = min(vehicle.max_speed, (2*BRAKING*max(0.0,gap))**.5)
+            limit = min(vehicle.route.speed_ceiling(vehicle.distance, vehicle.max_speed),
+                        (2*BRAKING*max(0.0,gap))**.5)
             if limit < vehicle.speed:
                 speed = max(limit, vehicle.speed-BRAKING*dt)
             else:
@@ -282,7 +306,7 @@ class TrafficAI:
             if (sx+margin < camera.viewport_left or sx-margin > camera.viewport_left+camera.viewport_width
                     or sy+margin < camera.viewport_bottom or sy-margin > camera.viewport_bottom+camera.viewport_height):
                 continue
-            spec = SPRITES[vehicle.kind]
+            spec = vehicle.sprite_spec
             vehicle.image.clip_composite_draw(*spec['clip'],angle-pi/2,'',round(sx),round(sy),
                                                vehicle.width,vehicle.length)
 
