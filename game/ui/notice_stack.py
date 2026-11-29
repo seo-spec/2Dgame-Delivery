@@ -44,6 +44,7 @@ class NoticeStack:
         return lines or ['']
 
     def draw(self):
+        visible = set()
         occupied = list(self.obstacles)
         has_action = any(priority == 70 and kind == '조작' for priority, kind, _ in self.items)
         for _, kind, text in sorted(self.items, key=lambda item: -item[0]):
@@ -62,6 +63,7 @@ class NoticeStack:
                         if any(self._overlaps(bounds, obstacle) for obstacle in occupied):
                             continue
                         self._draw_banner(bounds, kind, lines)
+                        visible.add((kind, text))
                         occupied.append(bounds)
                         placed = True
                         break
@@ -70,10 +72,11 @@ class NoticeStack:
                 if placed:
                     break
             # 빈자리가 없는 낮은 우선순위 안내는 주요 화면 위에 억지로 겹쳐 그리지 않는다.
+        return visible
 
     def _draw_banner(self, bounds, kind, lines):
         left, bottom, right, top = bounds
-        color = RED if kind in ('경고', '실패') else MINT if kind == '조작' else AMBER
+        color = RED if kind in ('경고', '실패') else MINT if kind in ('조작', '배송') else AMBER
         def box(x1, y1, x2, y2, tint):
             draw_rectangle(round(x1), round(y1), round(x2), round(y2), *tint, filled=True)
         box(left + 2, bottom, right - 2, top, EDGE)

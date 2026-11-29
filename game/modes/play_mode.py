@@ -329,6 +329,7 @@ def complete_all_deliveries():
         if house.try_deliver((left + right) / 2, (bottom + top) / 2,
                              motorcycle.cargo_list, controller.elapsed_time):
             total_revenue += house.reward
+            cargo_debug_text.record_delivery_success(house)
             completed += 1
     controller.evaluate(delivery_houses, total_revenue, motorcycle.cargo_list)
     meteor_system.sync_stage(controller.state)
@@ -345,6 +346,9 @@ def update():
     if paused:
         delivery_requested = False
         return
+    feedback_dt = game_framework.frame_time
+    cargo_debug_text.update_delivery_feedback(
+        max(0.0, feedback_dt) if isfinite(feedback_dt) else 0.0)
     if controller.state in (StageState.FAILED, StageState.CLEAR):
         delivery_requested = False
         meteor_system.sync_stage(controller.state)
@@ -459,6 +463,7 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
                 motorcycle.x, motorcycle.y, motorcycle.cargo_list, controller.elapsed_time):
             # 선택한 한 집만 완료·정산한다. 완료된 집은 다음 선택에서 제외한다.
             total_revenue += house.reward
+            cargo_debug_text.record_delivery_success(house)
             print(
                 f'[배송 완료] 배송지={house.house_id}, 화물={house.cargo_id}, '
                 f'경과시간={controller.elapsed_time:.3f}초, '

@@ -1,6 +1,7 @@
 """상단 진행 정보·하단 화물 상태·오른쪽 배송 마감 HUD."""
 
 from math import ceil
+from collections import deque
 
 from pico2d import get_canvas_height, load_image, draw_rectangle
 from game.ui.cached_font import CachedFont
@@ -36,12 +37,41 @@ class CargoDebugText:
                                             self.progress_hud.value_font, self.cargo_icons)
         self.cargo_panel = CargoPanel(self.font, self.progress_hud.label_font, self.cargo_icons)
         self.notices = NoticeStack(self.font, self.progress_hud.label_font)
+        # 1스테이지 배송지는 5곳. 성공 기록을 덮어쓰지 않고 한 건씩 표시한다.
+        self.delivery_feedback = deque()
+        self.feedback_seen = set()
+        self.feedback_remaining = 3.0
+        self.feedback_visible = False
 
     def close(self):
+        self.delivery_feedback.clear()
+        self.feedback_seen.clear()
+        self.feedback_visible = False
         self.font.close()
         self.menu_font.close()
         self.progress_hud.close()
         self.cargo_icons.clear()
+
+    def record_delivery_success(self, house):
+        """정산이 끝난 성공 데이터만 복사한다. UI에서 보상을 다시 계산하지 않는다."""
+        if not house.delivered or house.house_id in self.feedback_seen:
+            return
+        # 이번 단계는 5개 배송지의 피드백만 다룬다. 기존 대기 기록은 버리지 않는다.
+        if len(self.feedback_seen) >= 5:
+            return
+        self.feedback_seen.add(house.house_id)
+        self.delivery_feedback.append(
+            f'{house.label} 배송 완료 · +{house.reward:,}원 · 고객 {house.delivered_mood or "보통"}')
+
+    def update_delivery_feedback(self, dt):
+        # 실제 배치된 시간만 소비해 경고/조작에 밀린 알림이 보이기 전에 사라지지 않는다.
+        if not self.delivery_feedback or not self.feedback_visible:
+            return
+        self.feedback_remaining -= dt
+        if self.feedback_remaining <= 0:
+            self.delivery_feedback.popleft()
+            self.feedback_remaining = 3.0
+            self.feedback_visible = False
 
     def prepare_cargo_icons(self, cargo_list):
         # 수령 시 한 번 불러오고 draw에서는 캐시만 사용한다. 수령 전에는 읽지 않는다.
@@ -89,9 +119,12 @@ class CargoDebugText:
             self._notice(reason, kind='실패', priority=100)
         elif waiting:
             self._notice('먼저 미니맵의 배달소로 이동하세요. 화물 수령 → 고객 배송 → 배달소 복귀')
-        elif controller.state == StageState.DELIVERING:
+        elif controller.state == StageState.DELIVERING and not self.delivery_feedback:
             self._notice(f'남은 배송 {len(delivery_houses) - completed}곳 · '
                          '우측 배송지 이름을 미니맵과 고객 이름표에서 찾으세요. 배송 후 배달소 복귀')
+        if self.delivery_feedback:
+            # 경고(90)/실패(100)/조작(70)보다 뒤, 일반 상태(20)보다 먼저 놓는다.
+            self._notice(self.delivery_feedback[0], kind='배송', priority=60)
 
         if debug_view.enabled:
             lines = [f'FPS {game_framework.fps:.1f} | 계산 {game_framework.update_ms:.1f}ms',
@@ -120,7 +153,9 @@ class CargoDebugText:
         self.notices.begin(settings.VIEWPORT_WIDTH, get_canvas_height(), obstacles)
 
     def draw_notices(self):
-        self.notices.draw()
+        visible = self.notices.draw()
+        self.feedback_visible = bool(self.delivery_feedback and
+                                     ('배송', self.delivery_feedback[0]) in visible)
 
     def _notice(self, text, kind='상태', priority=20):
         self.notices.add(text, kind, priority)
