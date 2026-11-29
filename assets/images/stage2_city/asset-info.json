@@ -66,5 +66,31 @@
                                                    560,
                                                    320
                                                ]
-                              }
+                              },
+    "pedestrian_male_4dir_v2.png":  {
+                                        "frame_scale":  0.1891891891891892,
+                                        "source_size":  [
+                                                            1254,
+                                                            1254
+                                                        ],
+                                        "baseline":  60,
+                                        "source_bytes":  1024717,
+                                        "gpu_size":  [
+                                                         256,
+                                                         256
+                                                     ]
+                                    },
+    "pedestrian_female_4dir_v2.png":  {
+                                          "frame_scale":  0.20437956204379562,
+                                          "source_size":  [
+                                                              1254,
+                                                              1254
+                                                          ],
+                                          "baseline":  60,
+                                          "source_bytes":  684959,
+                                          "gpu_size":  [
+                                                           256,
+                                                           256
+                                                       ]
+                                      }
 }

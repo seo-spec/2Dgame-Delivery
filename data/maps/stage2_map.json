@@ -2211,299 +2211,1168 @@
       "curb_width": 8
     },
     {
-      "id": "boulevard_450_in_0",
+      "id": "boulevard_smooth_450_0",
       "orientation": "horizontal",
       "bounds": [
         600,
+        388,
+        638,
+        511
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_1",
+      "orientation": "horizontal",
+      "bounds": [
+        638,
+        387,
+        668,
+        512
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_2",
+      "orientation": "horizontal",
+      "bounds": [
+        668,
         386,
-        624,
+        690,
+        513
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_3",
+      "orientation": "horizontal",
+      "bounds": [
+        690,
+        385,
+        708,
         514
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_450_out_0",
+      "id": "boulevard_smooth_450_4",
       "orientation": "horizontal",
       "bounds": [
-        3576,
-        386,
-        3600,
+        708,
+        384,
+        726,
+        515
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_5",
+      "orientation": "horizontal",
+      "bounds": [
+        726,
+        383,
+        742,
+        516
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_6",
+      "orientation": "horizontal",
+      "bounds": [
+        742,
+        382,
+        758,
+        517
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_7",
+      "orientation": "horizontal",
+      "bounds": [
+        758,
+        381,
+        772,
+        518
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_8",
+      "orientation": "horizontal",
+      "bounds": [
+        772,
+        380,
+        788,
+        519
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_9",
+      "orientation": "horizontal",
+      "bounds": [
+        788,
+        379,
+        802,
+        520
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_10",
+      "orientation": "horizontal",
+      "bounds": [
+        802,
+        378,
+        818,
+        521
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_11",
+      "orientation": "horizontal",
+      "bounds": [
+        818,
+        377,
+        834,
+        522
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_12",
+      "orientation": "horizontal",
+      "bounds": [
+        834,
+        376,
+        852,
+        523
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_13",
+      "orientation": "horizontal",
+      "bounds": [
+        852,
+        375,
+        870,
+        524
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_14",
+      "orientation": "horizontal",
+      "bounds": [
+        870,
+        374,
+        892,
+        525
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_15",
+      "orientation": "horizontal",
+      "bounds": [
+        892,
+        373,
+        922,
+        526
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_16",
+      "orientation": "horizontal",
+      "bounds": [
+        922,
+        372,
+        3278,
+        527
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_17",
+      "orientation": "horizontal",
+      "bounds": [
+        3278,
+        373,
+        3308,
+        526
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_18",
+      "orientation": "horizontal",
+      "bounds": [
+        3308,
+        374,
+        3330,
+        525
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_19",
+      "orientation": "horizontal",
+      "bounds": [
+        3330,
+        375,
+        3348,
+        524
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_20",
+      "orientation": "horizontal",
+      "bounds": [
+        3348,
+        376,
+        3366,
+        523
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_21",
+      "orientation": "horizontal",
+      "bounds": [
+        3366,
+        377,
+        3382,
+        522
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_22",
+      "orientation": "horizontal",
+      "bounds": [
+        3382,
+        378,
+        3398,
+        521
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_23",
+      "orientation": "horizontal",
+      "bounds": [
+        3398,
+        379,
+        3412,
+        520
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_24",
+      "orientation": "horizontal",
+      "bounds": [
+        3412,
+        380,
+        3428,
+        519
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_25",
+      "orientation": "horizontal",
+      "bounds": [
+        3428,
+        381,
+        3442,
+        518
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_26",
+      "orientation": "horizontal",
+      "bounds": [
+        3442,
+        382,
+        3458,
+        517
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_27",
+      "orientation": "horizontal",
+      "bounds": [
+        3458,
+        383,
+        3474,
+        516
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_28",
+      "orientation": "horizontal",
+      "bounds": [
+        3474,
+        384,
+        3492,
+        515
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_450_29",
+      "orientation": "horizontal",
+      "bounds": [
+        3492,
+        385,
+        3510,
         514
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_450_in_1",
+      "id": "boulevard_smooth_450_30",
       "orientation": "horizontal",
       "bounds": [
-        624,
-        382,
-        648,
-        518
+        3510,
+        386,
+        3532,
+        513
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_450_out_1",
+      "id": "boulevard_smooth_450_31",
       "orientation": "horizontal",
       "bounds": [
-        3552,
-        382,
-        3576,
-        518
+        3532,
+        387,
+        3562,
+        512
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_450_in_2",
+      "id": "boulevard_smooth_450_32",
       "orientation": "horizontal",
       "bounds": [
-        648,
-        378,
-        672,
-        522
+        3562,
+        388,
+        3600,
+        511
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_450_out_2",
-      "orientation": "horizontal",
-      "bounds": [
-        3528,
-        378,
-        3552,
-        522
-      ],
-      "curb_width": 14
-    },
-    {
-      "id": "boulevard_450_in_3",
-      "orientation": "horizontal",
-      "bounds": [
-        672,
-        374,
-        696,
-        526
-      ],
-      "curb_width": 14
-    },
-    {
-      "id": "boulevard_450_out_3",
-      "orientation": "horizontal",
-      "bounds": [
-        3504,
-        374,
-        3528,
-        526
-      ],
-      "curb_width": 14
-    },
-    {
-      "id": "boulevard_450_in_4",
-      "orientation": "horizontal",
-      "bounds": [
-        696,
-        370,
-        720,
-        530
-      ],
-      "curb_width": 14
-    },
-    {
-      "id": "boulevard_450_out_4",
-      "orientation": "horizontal",
-      "bounds": [
-        3480,
-        370,
-        3504,
-        530
-      ],
-      "curb_width": 14
-    },
-    {
-      "id": "boulevard_450_in_5",
-      "orientation": "horizontal",
-      "bounds": [
-        720,
-        366,
-        744,
-        534
-      ],
-      "curb_width": 14
-    },
-    {
-      "id": "boulevard_450_out_5",
-      "orientation": "horizontal",
-      "bounds": [
-        3456,
-        366,
-        3480,
-        534
-      ],
-      "curb_width": 14
-    },
-    {
-      "id": "boulevard_450_main",
-      "orientation": "horizontal",
-      "bounds": [
-        744,
-        364,
-        3456,
-        536
-      ],
-      "curb_width": 14
-    },
-    {
-      "id": "boulevard_2550_in_0",
+      "id": "boulevard_smooth_2550_0",
       "orientation": "horizontal",
       "bounds": [
         600,
+        2488,
+        638,
+        2611
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_1",
+      "orientation": "horizontal",
+      "bounds": [
+        638,
+        2487,
+        668,
+        2612
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_2",
+      "orientation": "horizontal",
+      "bounds": [
+        668,
         2486,
-        624,
+        690,
+        2613
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_3",
+      "orientation": "horizontal",
+      "bounds": [
+        690,
+        2485,
+        708,
         2614
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_out_0",
+      "id": "boulevard_smooth_2550_4",
       "orientation": "horizontal",
       "bounds": [
-        3576,
+        708,
+        2484,
+        726,
+        2615
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_5",
+      "orientation": "horizontal",
+      "bounds": [
+        726,
+        2483,
+        742,
+        2616
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_6",
+      "orientation": "horizontal",
+      "bounds": [
+        742,
+        2482,
+        758,
+        2617
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_7",
+      "orientation": "horizontal",
+      "bounds": [
+        758,
+        2481,
+        772,
+        2618
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_8",
+      "orientation": "horizontal",
+      "bounds": [
+        772,
+        2480,
+        788,
+        2619
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_9",
+      "orientation": "horizontal",
+      "bounds": [
+        788,
+        2479,
+        802,
+        2620
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_10",
+      "orientation": "horizontal",
+      "bounds": [
+        802,
+        2478,
+        818,
+        2621
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_11",
+      "orientation": "horizontal",
+      "bounds": [
+        818,
+        2477,
+        834,
+        2622
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_12",
+      "orientation": "horizontal",
+      "bounds": [
+        834,
+        2476,
+        852,
+        2623
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_13",
+      "orientation": "horizontal",
+      "bounds": [
+        852,
+        2475,
+        870,
+        2624
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_14",
+      "orientation": "horizontal",
+      "bounds": [
+        870,
+        2474,
+        892,
+        2625
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_15",
+      "orientation": "horizontal",
+      "bounds": [
+        892,
+        2473,
+        922,
+        2626
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_16",
+      "orientation": "horizontal",
+      "bounds": [
+        922,
+        2472,
+        3278,
+        2627
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_17",
+      "orientation": "horizontal",
+      "bounds": [
+        3278,
+        2473,
+        3308,
+        2626
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_18",
+      "orientation": "horizontal",
+      "bounds": [
+        3308,
+        2474,
+        3330,
+        2625
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_19",
+      "orientation": "horizontal",
+      "bounds": [
+        3330,
+        2475,
+        3348,
+        2624
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_20",
+      "orientation": "horizontal",
+      "bounds": [
+        3348,
+        2476,
+        3366,
+        2623
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_21",
+      "orientation": "horizontal",
+      "bounds": [
+        3366,
+        2477,
+        3382,
+        2622
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_22",
+      "orientation": "horizontal",
+      "bounds": [
+        3382,
+        2478,
+        3398,
+        2621
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_23",
+      "orientation": "horizontal",
+      "bounds": [
+        3398,
+        2479,
+        3412,
+        2620
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_24",
+      "orientation": "horizontal",
+      "bounds": [
+        3412,
+        2480,
+        3428,
+        2619
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_25",
+      "orientation": "horizontal",
+      "bounds": [
+        3428,
+        2481,
+        3442,
+        2618
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_26",
+      "orientation": "horizontal",
+      "bounds": [
+        3442,
+        2482,
+        3458,
+        2617
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_27",
+      "orientation": "horizontal",
+      "bounds": [
+        3458,
+        2483,
+        3474,
+        2616
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_28",
+      "orientation": "horizontal",
+      "bounds": [
+        3474,
+        2484,
+        3492,
+        2615
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_29",
+      "orientation": "horizontal",
+      "bounds": [
+        3492,
+        2485,
+        3510,
+        2614
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_30",
+      "orientation": "horizontal",
+      "bounds": [
+        3510,
         2486,
+        3532,
+        2613
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_31",
+      "orientation": "horizontal",
+      "bounds": [
+        3532,
+        2487,
+        3562,
+        2612
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "boulevard_smooth_2550_32",
+      "orientation": "horizontal",
+      "bounds": [
+        3562,
+        2488,
         3600,
-        2614
+        2611
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_in_1",
+      "id": "east_bus_bay_smooth_0",
       "orientation": "horizontal",
       "bounds": [
-        624,
-        2482,
-        648,
-        2618
+        3400,
+        2479,
+        3412,
+        2620
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_out_1",
+      "id": "east_bus_bay_smooth_1",
       "orientation": "horizontal",
       "bounds": [
-        3552,
-        2482,
-        3576,
-        2618
+        3412,
+        2480,
+        3420,
+        2621
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_in_2",
+      "id": "east_bus_bay_smooth_2",
       "orientation": "horizontal",
       "bounds": [
-        648,
-        2478,
-        672,
-        2622
+        3420,
+        2480,
+        3426,
+        2623
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_out_2",
+      "id": "east_bus_bay_smooth_3",
       "orientation": "horizontal",
       "bounds": [
-        3528,
-        2478,
-        3552,
-        2622
+        3426,
+        2480,
+        3428,
+        2625
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_in_3",
+      "id": "east_bus_bay_smooth_4",
       "orientation": "horizontal",
       "bounds": [
-        672,
-        2474,
-        696,
+        3428,
+        2481,
+        3430,
+        2624
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_5",
+      "orientation": "horizontal",
+      "bounds": [
+        3430,
+        2481,
+        3436,
         2626
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_out_3",
+      "id": "east_bus_bay_smooth_6",
       "orientation": "horizontal",
       "bounds": [
-        3504,
-        2474,
-        3528,
-        2626
+        3436,
+        2481,
+        3440,
+        2628
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_in_4",
+      "id": "east_bus_bay_smooth_7",
       "orientation": "horizontal",
       "bounds": [
-        696,
-        2470,
-        720,
+        3440,
+        2481,
+        3442,
         2630
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_out_4",
+      "id": "east_bus_bay_smooth_8",
       "orientation": "horizontal",
       "bounds": [
-        3480,
-        2470,
-        3504,
-        2630
+        3442,
+        2482,
+        3444,
+        2629
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_in_5",
+      "id": "east_bus_bay_smooth_9",
       "orientation": "horizontal",
       "bounds": [
-        720,
-        2466,
-        744,
-        2634
+        3444,
+        2482,
+        3448,
+        2631
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_out_5",
+      "id": "east_bus_bay_smooth_10",
+      "orientation": "horizontal",
+      "bounds": [
+        3448,
+        2482,
+        3452,
+        2633
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_11",
+      "orientation": "horizontal",
+      "bounds": [
+        3452,
+        2482,
+        3456,
+        2635
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_12",
       "orientation": "horizontal",
       "bounds": [
         3456,
-        2466,
-        3480,
-        2634
+        2482,
+        3458,
+        2637
       ],
       "curb_width": 14
     },
     {
-      "id": "boulevard_2550_main",
+      "id": "east_bus_bay_smooth_13",
       "orientation": "horizontal",
       "bounds": [
-        744,
-        2464,
-        3456,
+        3458,
+        2483,
+        3460,
         2636
       ],
       "curb_width": 14
     },
     {
-      "id": "east_bus_bay",
+      "id": "east_bus_bay_smooth_14",
+      "orientation": "horizontal",
+      "bounds": [
+        3460,
+        2483,
+        3464,
+        2638
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_15",
+      "orientation": "horizontal",
+      "bounds": [
+        3464,
+        2483,
+        3470,
+        2640
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_16",
+      "orientation": "horizontal",
+      "bounds": [
+        3470,
+        2483,
+        3474,
+        2642
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_17",
+      "orientation": "horizontal",
+      "bounds": [
+        3474,
+        2484,
+        3480,
+        2643
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_18",
       "orientation": "horizontal",
       "bounds": [
         3480,
-        2550,
-        3660,
-        2674
+        2484,
+        3488,
+        2645
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_19",
+      "orientation": "horizontal",
+      "bounds": [
+        3488,
+        2484,
+        3492,
+        2647
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_20",
+      "orientation": "horizontal",
+      "bounds": [
+        3492,
+        2485,
+        3510,
+        2646
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_21",
+      "orientation": "horizontal",
+      "bounds": [
+        3510,
+        2486,
+        3512,
+        2645
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_22",
+      "orientation": "horizontal",
+      "bounds": [
+        3512,
+        2486,
+        3520,
+        2643
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_23",
+      "orientation": "horizontal",
+      "bounds": [
+        3520,
+        2486,
+        3526,
+        2641
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_24",
+      "orientation": "horizontal",
+      "bounds": [
+        3526,
+        2486,
+        3530,
+        2639
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_25",
+      "orientation": "horizontal",
+      "bounds": [
+        3530,
+        2486,
+        3532,
+        2637
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_26",
+      "orientation": "horizontal",
+      "bounds": [
+        3532,
+        2487,
+        3536,
+        2636
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_27",
+      "orientation": "horizontal",
+      "bounds": [
+        3536,
+        2487,
+        3540,
+        2634
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_28",
+      "orientation": "horizontal",
+      "bounds": [
+        3540,
+        2487,
+        3544,
+        2632
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_29",
+      "orientation": "horizontal",
+      "bounds": [
+        3544,
+        2487,
+        3548,
+        2630
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_30",
+      "orientation": "horizontal",
+      "bounds": [
+        3548,
+        2487,
+        3552,
+        2628
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_31",
+      "orientation": "horizontal",
+      "bounds": [
+        3552,
+        2487,
+        3556,
+        2626
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_32",
+      "orientation": "horizontal",
+      "bounds": [
+        3556,
+        2487,
+        3560,
+        2624
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_33",
+      "orientation": "horizontal",
+      "bounds": [
+        3560,
+        2487,
+        3562,
+        2622
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_34",
+      "orientation": "horizontal",
+      "bounds": [
+        3562,
+        2488,
+        3564,
+        2621
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_35",
+      "orientation": "horizontal",
+      "bounds": [
+        3564,
+        2488,
+        3570,
+        2619
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_36",
+      "orientation": "horizontal",
+      "bounds": [
+        3570,
+        2488,
+        3574,
+        2617
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_37",
+      "orientation": "horizontal",
+      "bounds": [
+        3574,
+        2488,
+        3580,
+        2615
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_38",
+      "orientation": "horizontal",
+      "bounds": [
+        3580,
+        2488,
+        3588,
+        2613
+      ],
+      "curb_width": 14
+    },
+    {
+      "id": "east_bus_bay_smooth_39",
+      "orientation": "horizontal",
+      "bounds": [
+        3588,
+        2488,
+        3600,
+        2611
       ],
       "curb_width": 14
     }
@@ -3622,710 +4491,6 @@
   "road_markings": [
     {
       "bounds": [
-        780,
-        386,
-        850,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        780,
-        514,
-        850,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        900,
-        386,
-        970,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        900,
-        514,
-        970,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1020,
-        386,
-        1090,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1020,
-        514,
-        1090,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1140,
-        386,
-        1210,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1140,
-        514,
-        1210,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1260,
-        386,
-        1330,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1260,
-        514,
-        1330,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1380,
-        386,
-        1450,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1380,
-        514,
-        1450,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1500,
-        386,
-        1570,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1500,
-        514,
-        1570,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1620,
-        386,
-        1690,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1620,
-        514,
-        1690,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1740,
-        386,
-        1810,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1740,
-        514,
-        1810,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1860,
-        386,
-        1930,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1860,
-        514,
-        1930,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        1980,
-        386,
-        2050,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        1980,
-        514,
-        2050,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        2100,
-        386,
-        2170,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        2100,
-        514,
-        2170,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        2220,
-        386,
-        2290,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        2220,
-        514,
-        2290,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        2340,
-        386,
-        2410,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        2340,
-        514,
-        2410,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        2460,
-        386,
-        2530,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        2460,
-        514,
-        2530,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        2580,
-        386,
-        2650,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        2580,
-        514,
-        2650,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        2700,
-        386,
-        2770,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        2700,
-        514,
-        2770,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        2820,
-        386,
-        2890,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        2820,
-        514,
-        2890,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        2940,
-        386,
-        3010,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        2940,
-        514,
-        3010,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        3060,
-        386,
-        3130,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        3060,
-        514,
-        3130,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        3180,
-        386,
-        3250,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        3180,
-        514,
-        3250,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        3300,
-        386,
-        3370,
-        388
-      ]
-    },
-    {
-      "bounds": [
-        3300,
-        514,
-        3370,
-        516
-      ]
-    },
-    {
-      "bounds": [
-        780,
-        2486,
-        850,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        780,
-        2614,
-        850,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        900,
-        2486,
-        970,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        900,
-        2614,
-        970,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1020,
-        2486,
-        1090,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1020,
-        2614,
-        1090,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1140,
-        2486,
-        1210,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1140,
-        2614,
-        1210,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1260,
-        2486,
-        1330,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1260,
-        2614,
-        1330,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1380,
-        2486,
-        1450,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1380,
-        2614,
-        1450,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1500,
-        2486,
-        1570,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1500,
-        2614,
-        1570,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1620,
-        2486,
-        1690,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1620,
-        2614,
-        1690,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1740,
-        2486,
-        1810,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1740,
-        2614,
-        1810,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1860,
-        2486,
-        1930,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1860,
-        2614,
-        1930,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        1980,
-        2486,
-        2050,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        1980,
-        2614,
-        2050,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        2100,
-        2486,
-        2170,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        2100,
-        2614,
-        2170,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        2220,
-        2486,
-        2290,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        2220,
-        2614,
-        2290,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        2340,
-        2486,
-        2410,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        2340,
-        2614,
-        2410,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        2460,
-        2486,
-        2530,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        2460,
-        2614,
-        2530,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        2580,
-        2486,
-        2650,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        2580,
-        2614,
-        2650,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        2700,
-        2486,
-        2770,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        2700,
-        2614,
-        2770,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        2820,
-        2486,
-        2890,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        2820,
-        2614,
-        2890,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        2940,
-        2486,
-        3010,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        2940,
-        2614,
-        3010,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        3060,
-        2486,
-        3130,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        3060,
-        2614,
-        3130,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        3180,
-        2486,
-        3250,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        3180,
-        2614,
-        3250,
-        2616
-      ]
-    },
-    {
-      "bounds": [
-        3300,
-        2486,
-        3370,
-        2488
-      ]
-    },
-    {
-      "bounds": [
-        3300,
-        2614,
-        3370,
-        2616
-      ]
-    },
-    {
-      "bounds": [
         1640,
         1990,
         1658,
@@ -4387,6 +4552,614 @@
         230,
         185,
         92
+      ]
+    },
+    {
+      "bounds": [
+        1000,
+        396,
+        1070,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1000,
+        504,
+        1070,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1120,
+        396,
+        1190,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1120,
+        504,
+        1190,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1240,
+        396,
+        1310,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1240,
+        504,
+        1310,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1360,
+        396,
+        1430,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1360,
+        504,
+        1430,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1480,
+        396,
+        1550,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1480,
+        504,
+        1550,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1600,
+        396,
+        1670,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1600,
+        504,
+        1670,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1720,
+        396,
+        1790,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1720,
+        504,
+        1790,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1840,
+        396,
+        1910,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1840,
+        504,
+        1910,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1960,
+        396,
+        2030,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        1960,
+        504,
+        2030,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        2080,
+        396,
+        2150,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        2080,
+        504,
+        2150,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        2200,
+        396,
+        2270,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        2200,
+        504,
+        2270,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        2320,
+        396,
+        2390,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        2320,
+        504,
+        2390,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        2440,
+        396,
+        2510,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        2440,
+        504,
+        2510,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        2560,
+        396,
+        2630,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        2560,
+        504,
+        2630,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        2680,
+        396,
+        2750,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        2680,
+        504,
+        2750,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        2800,
+        396,
+        2870,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        2800,
+        504,
+        2870,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        2920,
+        396,
+        2990,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        2920,
+        504,
+        2990,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        3040,
+        396,
+        3110,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        3040,
+        504,
+        3110,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        3160,
+        396,
+        3230,
+        398
+      ]
+    },
+    {
+      "bounds": [
+        3160,
+        504,
+        3230,
+        506
+      ]
+    },
+    {
+      "bounds": [
+        1000,
+        2496,
+        1070,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1000,
+        2604,
+        1070,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        1120,
+        2496,
+        1190,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1120,
+        2604,
+        1190,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        1240,
+        2496,
+        1310,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1240,
+        2604,
+        1310,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        1360,
+        2496,
+        1430,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1360,
+        2604,
+        1430,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        1480,
+        2496,
+        1550,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1480,
+        2604,
+        1550,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        1600,
+        2496,
+        1670,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1600,
+        2604,
+        1670,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        1720,
+        2496,
+        1790,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1720,
+        2604,
+        1790,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        1840,
+        2496,
+        1910,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1840,
+        2604,
+        1910,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        1960,
+        2496,
+        2030,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        1960,
+        2604,
+        2030,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        2080,
+        2496,
+        2150,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        2080,
+        2604,
+        2150,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        2200,
+        2496,
+        2270,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        2200,
+        2604,
+        2270,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        2320,
+        2496,
+        2390,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        2320,
+        2604,
+        2390,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        2440,
+        2496,
+        2510,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        2440,
+        2604,
+        2510,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        2560,
+        2496,
+        2630,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        2560,
+        2604,
+        2630,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        2680,
+        2496,
+        2750,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        2680,
+        2604,
+        2750,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        2800,
+        2496,
+        2870,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        2800,
+        2604,
+        2870,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        2920,
+        2496,
+        2990,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        2920,
+        2604,
+        2990,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        3040,
+        2496,
+        3110,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        3040,
+        2604,
+        3110,
+        2606
+      ]
+    },
+    {
+      "bounds": [
+        3160,
+        2496,
+        3230,
+        2498
+      ]
+    },
+    {
+      "bounds": [
+        3160,
+        2604,
+        3230,
+        2606
       ]
     }
   ]

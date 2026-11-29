@@ -154,6 +154,9 @@ class RoadMap:
         # 건물 입구와 도로를 연결하는 진입로. 건물 이미지보다 먼저 출력한다.
         for path in self.config.get('access_paths', []):
             left, bottom, right, top = path['bounds']
+            center=self.camera.world_to_screen((left+right)/2,(bottom+top+1)/2)
+            if not self._visible(*center,right-left,top-bottom+1):
+                continue
             curb = path['curb_width']
             for bounds, color in (
                 ((left,bottom,right,top+1), SIDEWALK_COLOR),

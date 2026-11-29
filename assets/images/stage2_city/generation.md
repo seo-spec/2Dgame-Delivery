@@ -1,5 +1,7 @@
 # 역·버스·보행자·매점 자산
 
+앞모습 보행 시트 v1은 보존용이며 현재 보행자는 [pedestrian-v2-generation.md](pedestrian-v2-generation.md)의 방향별 v2를 사용한다.
+
 built-in image_gen으로 4개 자산을 개별 생성했다. transparent_background=true.
 원본 PNG는 보존하고 초기화 축소/프레임 기준만 frames.json에 기록했다.
 원본 크기·알파 외곽·파일 바이트는 asset-info.json에 있다. 픽셀 편집은 하지 않았다.

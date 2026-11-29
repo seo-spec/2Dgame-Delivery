@@ -122,8 +122,18 @@ def load_compact_image(filename, size, asset_dir=ASSET_DIR):
         source_rect = sdl.SDL_Rect(sx, sy, sw, sh)
         destination_rect = sdl.SDL_Rect(left, top, right - left, bottom - top)
         if (sdl.SDL_FillRect(surface, None, 0) != 0
-                or sdl.SDL_SetSurfaceBlendMode(source, sdl.SDL_BLENDMODE_NONE) != 0
-                or sdl.SDL_BlitScaled(source, source_rect, surface, destination_rect) != 0):
+                or sdl.SDL_SetSurfaceBlendMode(source, sdl.SDL_BLENDMODE_NONE) != 0):
+            raise OSError(f'v2 이미지 축소 실패: {filename}')
+        if frame.get('cells'):
+            # 각 프레임의 외곽을 같은 축척/발 기준선으로 배치한다. 런타임 재생 중에는 작업하지 않는다.
+            for cell in frame['cells']:
+                cx,cy,cw,ch=cell['source_rect']
+                dx,dy,dw,dh=cell['target_rect']
+                destination=sdl.SDL_Rect(round(dx*size[0]/reference_w),round(dy*size[1]/reference_h),
+                                         round(dw*size[0]/reference_w),round(dh*size[1]/reference_h))
+                if sdl.SDL_BlitScaled(source,sdl.SDL_Rect(cx,cy,cw,ch),surface,destination)!=0:
+                    raise OSError(f'보행 프레임 준비 실패: {filename}')
+        elif sdl.SDL_BlitScaled(source, source_rect, surface, destination_rect) != 0:
             raise OSError(f'v2 이미지 축소 실패: {filename}')
         roof = frame.get('opaque_roof')
         if roof:

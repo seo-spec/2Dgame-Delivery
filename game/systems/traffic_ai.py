@@ -201,9 +201,12 @@ class TrafficAI:
                 if (stop := vehicle.route.signal_stop(signal, length/2)) is not None]
         if data.get('pedestrians'):
             directory=ROOT/'assets/images/stage2_city'
-            sheet=load_compact_image('pedestrians_walk_v1.png',(256,128),directory)
-            self.images['pedestrians']=sheet
-            self.pedestrians=[Pedestrian(spec,sheet) for spec in data['pedestrians']]
+            sheets=[]
+            for index,name in enumerate(('pedestrian_male_4dir_v2.png','pedestrian_female_4dir_v2.png')):
+                sheet=load_compact_image(name,(256,256),directory)
+                self.images[f'pedestrians_{index}']=sheet
+                sheets.append(sheet)
+            self.pedestrians=[Pedestrian(spec,sheets[spec.get('variant',0)%2]) for spec in data['pedestrians']]
 
     @property
     def actors(self):
