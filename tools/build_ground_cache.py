@@ -27,7 +27,7 @@ def ground_inputs(stage_id=1):
         model._add_segment(start, end)
     model.tiles = [(x, y, model.roads.get((x, y), 0))
                    for y in range(model.rows) for x in range(model.columns)]
-    model.geometry = RoadGeometry(model.tile_size)
+    model.geometry = RoadGeometry(model.tile_size, model.config.get('road_width_ratio', 0.4))
     rectangles = [(x * model.tile_size + l, y * model.tile_size + b,
                    x * model.tile_size + r + 1, y * model.tile_size + t + 1)
                   for x, y, connection in model.tiles

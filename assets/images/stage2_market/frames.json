@@ -1,0 +1,56 @@
+{
+  "depot_rust_v1.png": {
+    "source_rect": [
+      101,
+      83,
+      1061,
+      1098
+    ],
+    "reference_rect": [
+      13,
+      8,
+      294,
+      304
+    ],
+    "reference_size": [
+      320,
+      320
+    ]
+  },
+  "apartment_brick_v1.png": {
+    "source_rect": [
+      171,
+      167,
+      910,
+      926
+    ],
+    "reference_rect": [
+      10,
+      8,
+      236,
+      240
+    ],
+    "reference_size": [
+      256,
+      256
+    ]
+  },
+  "market_slate_v1.png": {
+    "source_rect": [
+      229,
+      120,
+      873,
+      969
+    ],
+    "reference_rect": [
+      20,
+      8,
+      216,
+      240
+    ],
+    "reference_size": [
+      256,
+      256
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "stage_id": 2,
+  "enabled": false,
+  "status": "계획 데이터, 주행·신호·충돌 미구현",
+  "road_width": 96,
+  "lane_offset": 24,
+  "driving_side": "right",
+  "routes": [
+    {
+      "id": "s2_car_clockwise",
+      "vehicle": "car",
+      "loop": true,
+      "speed_initial": 95,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            474,
+            600
+          ],
+          "end": [
+            474,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            2400
+          ],
+          "radius": 126,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            600,
+            2526
+          ],
+          "end": [
+            3600,
+            2526
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            2400
+          ],
+          "radius": 126,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3726,
+            2400
+          ],
+          "end": [
+            3726,
+            600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            600
+          ],
+          "radius": 126,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            474
+          ],
+          "end": [
+            600,
+            474
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            600
+          ],
+          "radius": 126,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s2_bike_counterclockwise",
+      "vehicle": "motorcycle",
+      "loop": true,
+      "speed_initial": 115,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            600,
+            426
+          ],
+          "end": [
+            3600,
+            426
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            600
+          ],
+          "radius": 174,
+          "start_degrees": 270,
+          "end_degrees": 360
+        },
+        {
+          "kind": "line",
+          "start": [
+            3774,
+            600
+          ],
+          "end": [
+            3774,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            2400
+          ],
+          "radius": 174,
+          "start_degrees": 0,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2574
+          ],
+          "end": [
+            600,
+            2574
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            2400
+          ],
+          "radius": 174,
+          "start_degrees": 90,
+          "end_degrees": 180
+        },
+        {
+          "kind": "line",
+          "start": [
+            426,
+            2400
+          ],
+          "end": [
+            426,
+            600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            600,
+            600
+          ],
+          "radius": 174,
+          "start_degrees": 180,
+          "end_degrees": 270
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    "직선 보간 후 코너 원호 연결",
+    "신호·정지선 연결",
+    "앞차 제동·차간거리",
+    "운석 차단 시 대기와 재출발",
+    "플레이어 동적 충돌·접촉 피해 중복 방지"
+  ]
+}

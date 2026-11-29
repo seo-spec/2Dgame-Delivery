@@ -1,4 +1,5 @@
 """골목길 퀵배송 실행 진입점."""
+import argparse
 
 from pico2d import close_canvas, open_canvas
 
@@ -10,6 +11,12 @@ from game.core.display import set_fullscreen
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stage', type=int, choices=(1, 2), default=1,
+                        help='개발용 시작 단계. 해금/다음 단계 이동 기능과 별개')
+    args = parser.parse_args()
+    from game.config.stages import select_stage
+    select_stage(args.stage)
     open_canvas(settings.WINDOW_WIDTH, settings.WINDOW_HEIGHT, sync=True)
     try:
         if load_screen_mode() and not set_fullscreen(True):

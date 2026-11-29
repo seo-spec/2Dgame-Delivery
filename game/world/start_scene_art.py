@@ -9,7 +9,7 @@ from game.config import settings
 
 
 ASSET_DIR = Path(__file__).resolve().parents[2] / 'assets/images/title_match_v2'
-_frame_data = None
+_frame_data = {}
 GROUND_BOUNDS = (0, 0, settings.WORLD_WIDTH, settings.WORLD_HEIGHT)
 # 같은 종류는 최대 표시 크기로 한 번만 준비하고 기존 개별 크기로 출력한다.
 COMMON_ASSETS = {
@@ -78,15 +78,16 @@ def _solid_ground_tint(color, material, base):
                  for channel, target, original in zip(color, TINTS[material], base))
 
 
-def load_compact_image(filename, size):
+def load_compact_image(filename, size, asset_dir=ASSET_DIR):
     """PNG는 보존하고 초기화 때 CPU 면을 줄여 필요한 GPU 텍스처만 만든다."""
     global _frame_data
-    if _frame_data is None:
+    asset_dir = Path(asset_dir)
+    if asset_dir not in _frame_data:
         try:
-            _frame_data = json.loads((ASSET_DIR / 'frames.json').read_text(encoding='utf-8'))
+            _frame_data[asset_dir] = json.loads((asset_dir / 'frames.json').read_text(encoding='utf-8'))
         except (OSError, ValueError) as error:
             raise OSError('v2 자산 외곽 기준을 읽지 못했습니다.') from error
-    frame = _frame_data.get(filename)
+    frame = _frame_data[asset_dir].get(filename)
     if frame is None:
         raise OSError(f'v2 자산 외곽 기준이 없습니다: {filename}')
     pico = import_module('pico2d.pico2d')
@@ -101,7 +102,7 @@ def load_compact_image(filename, size):
                 'SDL_SetTextureBlendMode', 'SDL_SetTextureScaleMode', 'SDL_DestroyTexture')
     if not all(hasattr(sdl, name) for name in required):
         raise OSError('v2 이미지 초기화에 필요한 SDL 기능이 없습니다.')
-    source = image_api.IMG_Load(str(ASSET_DIR / filename).encode('utf-8'))
+    source = image_api.IMG_Load(str(asset_dir / filename).encode('utf-8'))
     if not source:
         raise OSError(f'v2 이미지를 읽지 못했습니다: {filename}')
     surface = None

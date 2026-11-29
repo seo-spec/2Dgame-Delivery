@@ -1,0 +1,1900 @@
+{
+  "stage_id": 2,
+  "district": "시장·정비 골목",
+  "tile_size": 300,
+  "road_width_ratio": 0.32,
+  "spawn": [
+    750,
+    520
+  ],
+  "road_segments": [
+    [
+      [
+        1,
+        1
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      [
+        12,
+        1
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    [
+      [
+        12,
+        8
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    [
+      [
+        3,
+        4
+      ],
+      [
+        10,
+        4
+      ]
+    ],
+    [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    [
+      [
+        10,
+        4
+      ],
+      [
+        10,
+        8
+      ]
+    ],
+    [
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        6
+      ]
+    ],
+    [
+      [
+        6,
+        6
+      ],
+      [
+        8,
+        6
+      ]
+    ]
+  ],
+  "ground_palette": {
+    "grass": [
+      118,
+      120,
+      111
+    ],
+    "asphalt": [
+      61,
+      65,
+      73
+    ],
+    "sidewalk": [
+      179,
+      178,
+      166
+    ],
+    "yard": [
+      157,
+      158,
+      151
+    ],
+    "marking": [
+      219,
+      208,
+      177
+    ]
+  },
+  "road_finish": {
+    "bounds": [
+      0,
+      0,
+      600,
+      600
+    ],
+    "extensions": [
+      [
+        600,
+        0,
+        1200,
+        600
+      ],
+      [
+        1200,
+        0,
+        1800,
+        600
+      ],
+      [
+        1800,
+        0,
+        2400,
+        600
+      ],
+      [
+        2400,
+        0,
+        3000,
+        600
+      ],
+      [
+        3000,
+        0,
+        3600,
+        600
+      ],
+      [
+        3600,
+        0,
+        4200,
+        600
+      ],
+      [
+        0,
+        600,
+        600,
+        1200
+      ],
+      [
+        600,
+        600,
+        1200,
+        1200
+      ],
+      [
+        1200,
+        600,
+        1800,
+        1200
+      ],
+      [
+        1800,
+        600,
+        2400,
+        1200
+      ],
+      [
+        2400,
+        600,
+        3000,
+        1200
+      ],
+      [
+        3000,
+        600,
+        3600,
+        1200
+      ],
+      [
+        3600,
+        600,
+        4200,
+        1200
+      ],
+      [
+        0,
+        1200,
+        600,
+        1800
+      ],
+      [
+        600,
+        1200,
+        1200,
+        1800
+      ],
+      [
+        1200,
+        1200,
+        1800,
+        1800
+      ],
+      [
+        1800,
+        1200,
+        2400,
+        1800
+      ],
+      [
+        2400,
+        1200,
+        3000,
+        1800
+      ],
+      [
+        3000,
+        1200,
+        3600,
+        1800
+      ],
+      [
+        3600,
+        1200,
+        4200,
+        1800
+      ],
+      [
+        0,
+        1800,
+        600,
+        2400
+      ],
+      [
+        600,
+        1800,
+        1200,
+        2400
+      ],
+      [
+        1200,
+        1800,
+        1800,
+        2400
+      ],
+      [
+        1800,
+        1800,
+        2400,
+        2400
+      ],
+      [
+        2400,
+        1800,
+        3000,
+        2400
+      ],
+      [
+        3000,
+        1800,
+        3600,
+        2400
+      ],
+      [
+        3600,
+        1800,
+        4200,
+        2400
+      ],
+      [
+        0,
+        2400,
+        600,
+        3000
+      ],
+      [
+        600,
+        2400,
+        1200,
+        3000
+      ],
+      [
+        1200,
+        2400,
+        1800,
+        3000
+      ],
+      [
+        1800,
+        2400,
+        2400,
+        3000
+      ],
+      [
+        2400,
+        2400,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        2400,
+        3600,
+        3000
+      ],
+      [
+        3600,
+        2400,
+        4200,
+        3000
+      ]
+    ],
+    "fade_width": 64,
+    "city_blocks": {
+      "bounds": [
+        0,
+        0,
+        4200,
+        3000
+      ],
+      "quiet_floor": true,
+      "surfaces": [
+        {
+          "bounds": [
+            0,
+            0,
+            4200,
+            3000
+          ],
+          "material": "service",
+          "radius": 0
+        },
+        {
+          "bounds": [
+            1130,
+            1430,
+            1680,
+            1800
+          ],
+          "material": "brick",
+          "radius": 6
+        },
+        {
+          "bounds": [
+            2680,
+            1430,
+            3070,
+            1800
+          ],
+          "material": "brick",
+          "radius": 6
+        },
+        {
+          "bounds": [
+            574,
+            548,
+            926,
+            926
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1206,
+            550,
+            1494,
+            864
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            2106,
+            550,
+            2394,
+            864
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3006,
+            550,
+            3294,
+            864
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1206,
+            1450,
+            1494,
+            1764
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            2106,
+            1450,
+            2394,
+            1764
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            2706,
+            1450,
+            2994,
+            1764
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            756,
+            2650,
+            1044,
+            2964
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1866,
+            2650,
+            2154,
+            2964
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3156,
+            2650,
+            3444,
+            2964
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1206,
+            850,
+            1494,
+            1164
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1506,
+            850,
+            1794,
+            1164
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            2106,
+            850,
+            2394,
+            1164
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            2706,
+            850,
+            2994,
+            1164
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3006,
+            850,
+            3294,
+            1164
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3306,
+            850,
+            3594,
+            1164
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            606,
+            1750,
+            894,
+            2064
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            906,
+            1750,
+            1194,
+            2064
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1206,
+            1750,
+            1494,
+            2064
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3306,
+            1750,
+            3594,
+            2064
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            606,
+            2050,
+            894,
+            2364
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            906,
+            2050,
+            1194,
+            2364
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1206,
+            2050,
+            1494,
+            2364
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1506,
+            2050,
+            1794,
+            2364
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            2106,
+            2050,
+            2394,
+            2364
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            2706,
+            2050,
+            2994,
+            2364
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3306,
+            2050,
+            3594,
+            2364
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            606,
+            -20,
+            894,
+            294
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1206,
+            -20,
+            1494,
+            294
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            1806,
+            -20,
+            2094,
+            294
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            2406,
+            -20,
+            2694,
+            294
+          ],
+          "material": "service",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3006,
+            -20,
+            3294,
+            294
+          ],
+          "material": "brick",
+          "radius": 4
+        },
+        {
+          "bounds": [
+            3606,
+            -20,
+            3894,
+            294
+          ],
+          "material": "service",
+          "radius": 4
+        }
+      ],
+      "parking_bays": [
+        [
+          570,
+          650,
+          620,
+          730
+        ],
+        [
+          570,
+          750,
+          620,
+          830
+        ]
+      ]
+    },
+    "entry_paths": [
+      {
+        "building_id": "delivery_depot",
+        "bounds": [
+          716,
+          484,
+          784,
+          602
+        ],
+        "threshold": [
+          720,
+          596,
+          780,
+          604
+        ]
+      },
+      {
+        "building_id": "s2_market_w",
+        "bounds": [
+          1316,
+          484,
+          1384,
+          604
+        ],
+        "threshold": [
+          1320,
+          598,
+          1380,
+          606
+        ]
+      },
+      {
+        "building_id": "s2_clinic_s",
+        "bounds": [
+          2216,
+          484,
+          2284,
+          604
+        ],
+        "threshold": [
+          2220,
+          598,
+          2280,
+          606
+        ]
+      },
+      {
+        "building_id": "s2_workshop_s",
+        "bounds": [
+          3116,
+          484,
+          3184,
+          604
+        ],
+        "threshold": [
+          3120,
+          598,
+          3180,
+          606
+        ]
+      },
+      {
+        "building_id": "s2_market_c",
+        "bounds": [
+          1316,
+          1384,
+          1384,
+          1504
+        ],
+        "threshold": [
+          1320,
+          1498,
+          1380,
+          1506
+        ]
+      },
+      {
+        "building_id": "s2_apartment_c",
+        "bounds": [
+          2216,
+          1384,
+          2284,
+          1504
+        ],
+        "threshold": [
+          2220,
+          1498,
+          2280,
+          1506
+        ]
+      },
+      {
+        "building_id": "s2_market_e",
+        "bounds": [
+          2816,
+          1384,
+          2884,
+          1504
+        ],
+        "threshold": [
+          2820,
+          1498,
+          2880,
+          1506
+        ]
+      },
+      {
+        "building_id": "s2_clinic_n",
+        "bounds": [
+          866,
+          2584,
+          934,
+          2704
+        ],
+        "threshold": [
+          870,
+          2698,
+          930,
+          2706
+        ]
+      },
+      {
+        "building_id": "s2_apartment_n",
+        "bounds": [
+          1976,
+          2584,
+          2044,
+          2704
+        ],
+        "threshold": [
+          1980,
+          2698,
+          2040,
+          2706
+        ]
+      },
+      {
+        "building_id": "s2_workshop_n",
+        "bounds": [
+          3266,
+          2584,
+          3334,
+          2704
+        ],
+        "threshold": [
+          3270,
+          2698,
+          3330,
+          2706
+        ]
+      }
+    ],
+    "forecourt": {
+      "bounds": [
+        550,
+        500,
+        940,
+        610
+      ],
+      "edge_fade": 6
+    }
+  },
+  "buildings": [
+    {
+      "id": "delivery_depot",
+      "asset": "delivery_depot",
+      "position": [
+        750,
+        750
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage2_market/depot_rust_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "pickup_zone": {
+        "offset": [
+          0,
+          -220
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_market_w",
+      "asset": "shop",
+      "position": [
+        1350,
+        720
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_clinic_s",
+      "asset": "apartment",
+      "position": [
+        2250,
+        720
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_workshop_s",
+      "asset": "shop",
+      "position": [
+        3150,
+        720
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_market_c",
+      "asset": "shop",
+      "position": [
+        1350,
+        1620
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_apartment_c",
+      "asset": "apartment",
+      "position": [
+        2250,
+        1620
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_market_e",
+      "asset": "shop",
+      "position": [
+        2850,
+        1620
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_clinic_n",
+      "asset": "apartment",
+      "position": [
+        900,
+        2820
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_apartment_n",
+      "asset": "apartment",
+      "position": [
+        2010,
+        2820
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_workshop_n",
+      "asset": "shop",
+      "position": [
+        3300,
+        2820
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -180
+        ],
+        "size": [
+          140,
+          88
+        ]
+      }
+    },
+    {
+      "id": "s2_block_00",
+      "asset": "shop",
+      "position": [
+        1350,
+        1020
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_01",
+      "asset": "apartment",
+      "position": [
+        1650,
+        1020
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_02",
+      "asset": "apartment",
+      "position": [
+        2250,
+        1020
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_03",
+      "asset": "shop",
+      "position": [
+        2850,
+        1020
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_04",
+      "asset": "apartment",
+      "position": [
+        3150,
+        1020
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_05",
+      "asset": "apartment",
+      "position": [
+        3450,
+        1020
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_06",
+      "asset": "shop",
+      "position": [
+        750,
+        1920
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_07",
+      "asset": "apartment",
+      "position": [
+        1050,
+        1920
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_08",
+      "asset": "apartment",
+      "position": [
+        1350,
+        1920
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_09",
+      "asset": "shop",
+      "position": [
+        3450,
+        1920
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_10",
+      "asset": "apartment",
+      "position": [
+        750,
+        2220
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_11",
+      "asset": "apartment",
+      "position": [
+        1050,
+        2220
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_12",
+      "asset": "shop",
+      "position": [
+        1350,
+        2220
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_13",
+      "asset": "apartment",
+      "position": [
+        1650,
+        2220
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_14",
+      "asset": "apartment",
+      "position": [
+        2250,
+        2220
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_15",
+      "asset": "shop",
+      "position": [
+        2850,
+        2220
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_16",
+      "asset": "apartment",
+      "position": [
+        3450,
+        2220
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_17",
+      "asset": "apartment",
+      "position": [
+        750,
+        150
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_18",
+      "asset": "shop",
+      "position": [
+        1350,
+        150
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_19",
+      "asset": "apartment",
+      "position": [
+        1950,
+        150
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_20",
+      "asset": "apartment",
+      "position": [
+        2550,
+        150
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_21",
+      "asset": "shop",
+      "position": [
+        3150,
+        150
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          208,
+          224
+        ]
+      }
+    },
+    {
+      "id": "s2_block_22",
+      "asset": "apartment",
+      "position": [
+        3750,
+        150
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          4
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    }
+  ],
+  "access_paths": [
+    {
+      "bounds": [
+        696,
+        450,
+        804,
+        600
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        1296,
+        450,
+        1404,
+        602
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        2196,
+        450,
+        2304,
+        602
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        3096,
+        450,
+        3204,
+        602
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        1296,
+        1350,
+        1404,
+        1502
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        2196,
+        1350,
+        2304,
+        1502
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        2796,
+        1350,
+        2904,
+        1502
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        846,
+        2550,
+        954,
+        2702
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        1956,
+        2550,
+        2064,
+        2702
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        3246,
+        2550,
+        3354,
+        2702
+      ],
+      "curb_width": 6
+    }
+  ],
+  "props": [
+    {
+      "id": "s2_locker",
+      "asset": "parcel_locker",
+      "position": [
+        570,
+        870
+      ],
+      "size": [
+        96,
+        56
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          84,
+          44
+        ]
+      }
+    },
+    {
+      "id": "s2_cabinet",
+      "asset": "utility_cabinet",
+      "position": [
+        1550,
+        1760
+      ],
+      "size": [
+        64,
+        48
+      ],
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          54,
+          38
+        ]
+      }
+    }
+  ],
+  "traffic_routes_file": "data/maps/stage2_traffic_routes.json"
+}

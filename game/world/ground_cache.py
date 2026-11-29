@@ -77,6 +77,7 @@ def cache_entry(road_map, config):
 
     inputs = {'region': region, 'rules': _rules(road_map),
               'world_size': [road_map.width, road_map.height],
+              'palette': road_map.config.get('ground_palette', {}),
               'roads': mask_rectangles(road_map.road_surface.rectangles),
               'entrance_only': bool(config.get('entrance_only'))}
     ids = {building.get('id') for building in road_map.config['buildings']}

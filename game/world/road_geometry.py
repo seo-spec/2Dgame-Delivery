@@ -18,9 +18,9 @@ def rotate_mask(mask):
 
 
 class RoadGeometry:
-    def __init__(self, size):
+    def __init__(self, size, road_width_ratio=ROAD_WIDTH_RATIO):
         self.size = size
-        self.road_width = round(size * ROAD_WIDTH_RATIO)
+        self.road_width = round(size * road_width_ratio)
         self.sidewalk_width = round(size * SIDEWALK_WIDTH_RATIO)
         self.tiles = {}
         # 렌더링과 판정이 같은 _surface 도형을 공유한다. 좌표는 양 끝 픽셀 포함.

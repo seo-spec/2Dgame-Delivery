@@ -32,14 +32,14 @@ STAGE_1 = StageConfig(
      ('E집', 'sample_cargo_05', 700, 140.0)), ready=True)
 
 # PRD 확정: 7곳/7화물, 3500원, 1단계 완료 후 진입.
-# 초기안: 240초, 아래 기본비/마감. 월드 크기는 별도 골목 맵 설계에서 확정한다.
-# 자동차/오토바이 경로 AI는 후속 제작. 1단계 맵을 대체 맵으로 사용하지 않는다.
+# 초기안: 240초, 아래 기본비/마감. 전용 시장 골목 맵 크기는 4200×3000이다.
+# 자동차/오토바이 경로 데이터만 준비했으며 AI는 후속 제작한다.
 STAGE_2 = StageConfig(
-    2, '골목길 배달', 'data/maps/stage2_map.json', None, 240.0, 3500,
+    2, '골목길 배달', 'data/maps/stage2_map.json', (4200, 3000), 240.0, 3500,
     tuple((f'{chr(65 + i)}집', f'stage2_cargo_{i + 1:02d}', fee, deadline)
           for i, (fee, deadline) in enumerate(((450, 55.0), (500, 80.0), (550, 105.0),
                                                (600, 130.0), (650, 155.0), (700, 185.0),
-                                               (750, 220.0)))), shuffle_deadlines=False)
+                                               (750, 220.0)))), ready=True, shuffle_deadlines=False)
 STAGES = {1: STAGE_1, 2: STAGE_2}
 _selected_stage_id = 1
 

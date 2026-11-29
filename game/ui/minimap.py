@@ -4,7 +4,6 @@ from math import ceil, cos, floor, sin, hypot, sqrt, tau
 
 from pico2d import draw_line, draw_rectangle, get_canvas_width, get_canvas_height
 
-from game.world.road_geometry import ROAD_WIDTH_RATIO
 from game.config import settings
 from game.config.meteor import BLOCK_DURATION
 from game.ui.progress_hud import PANEL, EDGE, HIGHLIGHT, CREAM, MUTED, MINT, AMBER, RED
@@ -31,7 +30,7 @@ class MiniMap:
             self.frame_rows.append((offset, outer, inner))
         self.roads = []
         tile = road_map.tile_size
-        half = tile * ROAD_WIDTH_RATIO / 2
+        half = road_map.geometry.road_width / 2
         for start, end in self.config['road_segments']:
             x1, y1 = ((value + 0.5) * tile for value in start)
             x2, y2 = ((value + 0.5) * tile for value in end)
@@ -184,6 +183,8 @@ class MiniMap:
         self._rectangle((0, 0, self.width, self.height), (43, 62, 64))
         for bounds in self.roads:
             self._rectangle(bounds, (66, 80, 87))
+        for path in (self.config.get('access_paths', []) if self.config.get('stage_id') == 2 else ()):
+            self._rectangle(path['bounds'], (66, 80, 87))
         for building in self.config['buildings']:
             x, y = building['position']
             width, height = building['size']

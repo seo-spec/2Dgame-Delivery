@@ -1,0 +1,53 @@
+{
+  "depot_rust_v1.png": {
+    "source_size": [
+      1254,
+      1254
+    ],
+    "alpha_bounds": [
+      101,
+      83,
+      1162,
+      1181
+    ],
+    "source_bytes": 2037527,
+    "gpu_size": [
+      320,
+      320
+    ]
+  },
+  "apartment_brick_v1.png": {
+    "source_size": [
+      1254,
+      1254
+    ],
+    "alpha_bounds": [
+      171,
+      167,
+      1081,
+      1093
+    ],
+    "source_bytes": 1160276,
+    "gpu_size": [
+      256,
+      256
+    ]
+  },
+  "market_slate_v1.png": {
+    "source_size": [
+      1305,
+      1205
+    ],
+    "alpha_bounds": [
+      229,
+      120,
+      1102,
+      1089
+    ],
+    "source_bytes": 1251083,
+    "gpu_size": [
+      256,
+      256
+    ]
+  }
+}

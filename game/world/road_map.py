@@ -43,7 +43,7 @@ class RoadMap:
             (x, y, self.roads.get((x, y), 0))
             for y in range(self.rows) for x in range(self.columns)
         ]
-        self.geometry = RoadGeometry(self.tile_size)
+        self.geometry = RoadGeometry(self.tile_size, self.config.get('road_width_ratio', 0.4))
         rectangles = [
             (x * self.tile_size + left, y * self.tile_size + bottom,
              x * self.tile_size + right + 1, y * self.tile_size + top + 1)
@@ -191,7 +191,7 @@ class MapDecoration:
         self.cull_when_offscreen = cull_when_offscreen
         self.tree_sway = tree_sway
         self.ambience = None
-        if object_id == 'delivery_depot':
+        if object_id == 'delivery_depot' and depot_layout != 'stage2_market':
             try:
                 self.ambience = DepotAmbience(self, depot_layout)
             except OSError as error:
@@ -285,7 +285,21 @@ def create_decorations(camera, config, roads):
         nonlocal depot_layout
         start_spec = get_asset_spec(asset, item.get('id'))
         start_image = None
-        if start_spec:
+        resource = item.get('resource')
+        if resource:
+            key = ('stage_resource', resource, tuple(item['size']))
+            if key not in images:
+                try:
+                    resource_path = ROOT / resource
+                    images[key] = load_compact_image(resource_path.name, tuple(item['size']),
+                                                     resource_path.parent)
+                except OSError as error:
+                    print(f'[스테이지 자산 {resource}] 공통 자산 사용: {error}')
+                    images[key] = None
+            start_image = images[key]
+            if start_image is not None and asset == 'delivery_depot':
+                depot_layout = 'stage2_market'
+        if start_image is None and start_spec:
             key = ('title_v2', *start_spec)
             if key not in images:
                 try:
@@ -377,7 +391,7 @@ def create_decorations(camera, config, roads):
     # 북·동·남·서가 모두 연결된 타일의 네 모서리에만 배치한다.
     intersections = [(x, y) for (x, y), mask in roads.items() if mask == 15]
     tile = config['tile_size']
-    geometry = RoadGeometry(tile)
+    geometry = RoadGeometry(tile, config.get('road_width_ratio', 0.4))
     for x, y in intersections:
         loading_feedback.checkpoint()
         center = ((x + 0.5) * tile, (y + 0.5) * tile)

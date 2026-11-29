@@ -1,5 +1,8 @@
 # 2스테이지 준비: 설정 분리·7개 배송 UI
 
+이 문서는 공통 구조 준비 단계의 기록이다. 이후 연결한 전용 맵·새 자산·개발 진입과
+현재 상태는 [stage2-map-result.md](stage2-map-result.md)를 기준으로 확인한다.
+
 ## 설정과 기존 동작
 
 - game/config/stages.py의 StageConfig에서 ID·이름·맵 경로·월드 크기·시간·목표·배송 설정을 관리한다.

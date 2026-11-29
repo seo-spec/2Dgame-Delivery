@@ -6,7 +6,7 @@ from time import perf_counter
 
 from game.world.road_geometry import GRASS_COLOR, MARKING_COLOR, SIDEWALK_COLOR
 from game.world.ground_materials import asphalt_shade, grass_color
-from game.world.start_scene_art import ground_strength, ground_tint
+from game.world.start_scene_art import ground_strength, ground_tint, TINTS
 from game.world import ground_cache
 from game.core import loading_feedback
 from game.world.neighborhood_finish import paint_neighborhood
@@ -32,6 +32,7 @@ class RoadFinish:
     def __init__(self, road_map, config, *, prepare_texture=True):
         self.camera = road_map.camera
         self.ground_bounds = (0, 0, road_map.width, road_map.height)
+        self.palette = road_map.config.get('ground_palette', {})
         self.left, self.bottom, right, top = config['bounds']
         # 합성 시 이웃 2px도 읽고 출력 시에는 잘라 내부 경계의 연석/음영을 일치시킨다.
         self.padding = 0 if config.get('entrance_only') else 2
@@ -124,7 +125,11 @@ class RoadFinish:
         return self._road_mask(rectangles)
 
     def _tint(self, wx, wy, color, material, base=None):
-        return ground_tint(wx, wy, color, material, base, bounds=self.ground_bounds)
+        tinted = ground_tint(wx, wy, color, material, base, bounds=self.ground_bounds)
+        if material in self.palette and self._strength(wx, wy):
+            tinted = tuple(max(0, min(255, c + target - original))
+                           for c, target, original in zip(tinted, self.palette[material], TINTS[material]))
+        return tinted
 
     def _strength(self, wx, wy):
         return ground_strength(wx, wy, self.ground_bounds)
