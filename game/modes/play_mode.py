@@ -539,7 +539,7 @@ def draw():
     cargo_debug_text.draw_pickup_hint(controller.state == StageState.WAITING and in_pickup_zone())
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_clear_result(delivery_houses, total_revenue, controller.target_revenue)
-    if controller.state in (StageState.CLEAR, StageState.FAILED):
+    if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_restart_hint()
     minimap.draw(motorcycle, visible_delivery_houses, meteor_system,
                  returning=controller.state == StageState.RETURNING)

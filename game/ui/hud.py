@@ -42,8 +42,10 @@ class CargoDebugText:
         self.feedback_seen = set()
         self.feedback_remaining = 3.0
         self.feedback_visible = False
+        self.failure_summary = None
 
     def close(self):
+        self.failure_summary = None
         self.delivery_feedback.clear()
         self.feedback_seen.clear()
         self.feedback_visible = False
@@ -115,8 +117,7 @@ class CargoDebugText:
         if controller.state == StageState.RETURNING:
             self._notice('배송 완료! 미니맵의 복귀 지점으로 이동하세요. 배달소 구역에 들어가면 완료됩니다.')
         elif controller.state == StageState.FAILED:
-            reason = controller.failure_reason
-            self._notice(reason, kind='실패', priority=100)
+            self.draw_failure_hint(delivery_houses, total_revenue, controller)
         elif waiting:
             self._notice('먼저 미니맵의 배달소로 이동하세요. 화물 수령 → 고객 배송 → 배달소 복귀')
         elif controller.state == StageState.DELIVERING and not self.delivery_feedback:
@@ -193,6 +194,31 @@ class CargoDebugText:
     def draw_pickup_hint(self, visible):
         if visible:
             self._notice('Space: 화물 수령 · 고객 배송 후 배달소로 복귀', kind='조작', priority=70)
+
+    def draw_failure_hint(self, delivery_houses, total_revenue, controller):
+        """판정된 원인과 실패 시 결과를 한 배너에 고정한다. 원인을 재판정하지 않는다."""
+        if self.failure_summary is None:
+            reason = controller.failure_reason
+            detail = ''
+            if reason == '배송 시간 초과':
+                advice = '다음 도전: 미니맵에서 남은 배송지를 확인하고 제한 시간 안에 배송하세요.'
+            elif reason == '배송 수익·화물 손상·벌금으로 목표 달성 불가':
+                # 판정은 합산 수익의 상한만 기록한다. 손상/벌금의 단독 원인을 추정하지 않는다.
+                reason = '목표 수익 달성 불가'
+                maximum = total_revenue + controller.remaining_max_revenue
+                detail = f'남은 배송을 포함한 최대 수익: {maximum:,}원\n'
+                advice = '다음 도전: 화물 손상과 신호 위반을 줄이고 마감 안에 배송하세요.'
+            else:
+                reason = reason or '실패 원인 정보 없음'
+                advice = '실패 원인을 확인하고 다시 도전하세요.'
+            completed = sum(house.delivered for house in delivery_houses)
+            self.failure_summary = (
+                f'{reason}\n'
+                f'배송 완료: {completed} / {len(delivery_houses)}곳\n'
+                f'현재 수익: {total_revenue:,}원 / 목표: {controller.target_revenue:,}원\n'
+                f'{detail}{advice}\n'
+                'R: 다시 시작 · 키를 떼고 다시 누르세요')
+        self._notice(self.failure_summary, kind='실패', priority=100)
 
     def draw_clear_result(self, delivery_houses, total_revenue, target_revenue):
         completed = sum(house.delivered for house in delivery_houses)

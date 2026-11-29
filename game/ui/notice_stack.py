@@ -33,6 +33,10 @@ class NoticeStack:
         # 글자 단위 예상 폭으로 나누고 실제 렌더에서는 캐시된 텍스처 폭으로 한 번 더 맞춘다.
         lines, line, used = [], '', 0
         for char in text:
+            if char == '\n':
+                lines.append(line)
+                line, used = '', 0
+                continue
             advance = 18 if ord(char) > 127 else 10
             if line and used + advance > width:
                 lines.append(line)
@@ -46,8 +50,12 @@ class NoticeStack:
     def draw(self):
         visible = set()
         occupied = list(self.obstacles)
+        # 실패 시 결과/재도전을 한 배너로 읽는다. 남은 성공·벌금·조작 배너는 겹쳐 놓지 않는다.
+        has_failure = any(kind == '실패' for _, kind, _ in self.items)
         has_action = any(priority == 70 and kind == '조작' for priority, kind, _ in self.items)
         for _, kind, text in sorted(self.items, key=lambda item: -item[0]):
+            if has_failure and kind != '실패':
+                continue
             if has_action and kind == '상태':
                 continue
             placed = False
