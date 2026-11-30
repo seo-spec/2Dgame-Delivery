@@ -3,8 +3,7 @@
   "enabled": true,
   "status": "배회 제거·건물 출입·실제 정류장 승하차 연결, 화면 검증 미완료",
   "signal_nodes": [],
-  "road_width": 112,
-  "lane_offset": 28,
+  "road_width": 200,
   "driving_side": "right",
   "routes": [
     {
@@ -16,11 +15,11 @@
         {
           "kind": "line",
           "start": [
-            478,
+            475,
             600
           ],
           "end": [
-            478,
+            475,
             2400
           ]
         },
@@ -30,7 +29,7 @@
             600,
             2400
           ],
-          "radius": 122,
+          "radius": 125,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -38,11 +37,11 @@
           "kind": "line",
           "start": [
             600,
-            2522
+            2525
           ],
           "end": [
             3600,
-            2522
+            2525
           ]
         },
         {
@@ -51,18 +50,18 @@
             3600,
             2400
           ],
-          "radius": 122,
+          "radius": 125,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3722,
+            3725,
             2400
           ],
           "end": [
-            3722,
+            3725,
             600
           ]
         },
@@ -72,7 +71,7 @@
             3600,
             600
           ],
-          "radius": 122,
+          "radius": 125,
           "start_degrees": 0,
           "end_degrees": -90
         },
@@ -80,11 +79,11 @@
           "kind": "line",
           "start": [
             3600,
-            478
+            475
           ],
           "end": [
             600,
-            478
+            475
           ]
         },
         {
@@ -93,7 +92,7 @@
             600,
             600
           ],
-          "radius": 122,
+          "radius": 125,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -110,11 +109,11 @@
           "kind": "line",
           "start": [
             600,
-            422
+            425
           ],
           "end": [
             3600,
-            422
+            425
           ]
         },
         {
@@ -123,18 +122,18 @@
             3600,
             600
           ],
-          "radius": 178,
+          "radius": 175,
           "start_degrees": 270,
           "end_degrees": 360
         },
         {
           "kind": "line",
           "start": [
-            3778,
+            3775,
             600
           ],
           "end": [
-            3778,
+            3775,
             2400
           ]
         },
@@ -144,7 +143,7 @@
             3600,
             2400
           ],
-          "radius": 178,
+          "radius": 175,
           "start_degrees": 0,
           "end_degrees": 90
         },
@@ -152,11 +151,11 @@
           "kind": "line",
           "start": [
             3600,
-            2578
+            2575
           ],
           "end": [
             600,
-            2578
+            2575
           ]
         },
         {
@@ -165,18 +164,18 @@
             600,
             2400
           ],
-          "radius": 178,
+          "radius": 175,
           "start_degrees": 90,
           "end_degrees": 180
         },
         {
           "kind": "line",
           "start": [
-            422,
+            425,
             2400
           ],
           "end": [
-            422,
+            425,
             600
           ]
         },
@@ -186,7 +185,7 @@
             600,
             600
           ],
-          "radius": 178,
+          "radius": 175,
           "start_degrees": 180,
           "end_degrees": 270
         }
@@ -202,11 +201,11 @@
         {
           "kind": "line",
           "start": [
-            478,
+            525,
             600
           ],
           "end": [
-            478,
+            525,
             2400
           ]
         },
@@ -216,7 +215,7 @@
             600,
             2400
           ],
-          "radius": 122,
+          "radius": 75,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -224,11 +223,11 @@
           "kind": "line",
           "start": [
             600,
-            2522
+            2475
           ],
           "end": [
             3600,
-            2522
+            2475
           ]
         },
         {
@@ -237,18 +236,18 @@
             3600,
             2400
           ],
-          "radius": 122,
+          "radius": 75,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3722,
+            3675,
             2400
           ],
           "end": [
-            3722,
+            3675,
             600
           ]
         },
@@ -258,7 +257,7 @@
             3600,
             600
           ],
-          "radius": 122,
+          "radius": 75,
           "start_degrees": 0,
           "end_degrees": -90
         },
@@ -266,11 +265,11 @@
           "kind": "line",
           "start": [
             3600,
-            478
+            525
           ],
           "end": [
             600,
-            478
+            525
           ]
         },
         {
@@ -279,7 +278,7 @@
             600,
             600
           ],
-          "radius": 122,
+          "radius": 75,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -298,11 +297,11 @@
         {
           "kind": "line",
           "start": [
-            1978,
+            1975,
             1408
           ],
           "end": [
-            1978,
+            1975,
             1892
           ]
         },
@@ -312,7 +311,7 @@
             2008,
             1892
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -320,11 +319,11 @@
           "kind": "line",
           "start": [
             2008,
-            1922
+            1925
           ],
           "end": [
             3092,
-            1922
+            1925
           ]
         },
         {
@@ -333,18 +332,18 @@
             3092,
             1892
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3122,
+            3125,
             1892
           ],
           "end": [
-            3122,
+            3125,
             1408
           ]
         },
@@ -354,7 +353,7 @@
             3092,
             1408
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 0,
           "end_degrees": -90
         },
@@ -362,11 +361,11 @@
           "kind": "line",
           "start": [
             3092,
-            1378
+            1375
           ],
           "end": [
             2008,
-            1378
+            1375
           ]
         },
         {
@@ -375,7 +374,7 @@
             2008,
             1408
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -392,11 +391,11 @@
         {
           "kind": "line",
           "start": [
-            478,
-            2008
+            525,
+            2055
           ],
           "end": [
-            478,
+            525,
             2400
           ]
         },
@@ -406,7 +405,7 @@
             600,
             2400
           ],
-          "radius": 122,
+          "radius": 75,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -414,18 +413,18 @@
           "kind": "line",
           "start": [
             600,
-            2522
+            2475
           ],
           "end": [
-            1892,
-            2522
+            1845,
+            2475
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1892,
-            2492
+            1845,
+            2445
           ],
           "radius": 30,
           "start_degrees": 90,
@@ -434,19 +433,19 @@
         {
           "kind": "line",
           "start": [
-            1922,
-            2492
+            1875,
+            2445
           ],
           "end": [
-            1922,
-            2008
+            1875,
+            2055
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1892,
-            2008
+            1845,
+            2055
           ],
           "radius": 30,
           "start_degrees": 0,
@@ -455,19 +454,19 @@
         {
           "kind": "line",
           "start": [
-            1892,
-            1978
+            1845,
+            2025
           ],
           "end": [
-            508,
-            1978
+            555,
+            2025
           ]
         },
         {
           "kind": "arc",
           "center": [
-            508,
-            2008
+            555,
+            2055
           ],
           "radius": 30,
           "start_degrees": 270,
@@ -478,7 +477,7 @@
         {
           "point": [
             1740,
-            1978
+            2025
           ],
           "dwell_seconds": 3.0,
           "name": "시장역 정류장",
@@ -497,11 +496,11 @@
         {
           "kind": "line",
           "start": [
-            3178,
+            3175,
             1408
           ],
           "end": [
-            3178,
+            3175,
             1892
           ]
         },
@@ -511,7 +510,7 @@
             3208,
             1892
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -519,11 +518,11 @@
           "kind": "line",
           "start": [
             3208,
-            1922
+            1925
           ],
           "end": [
             3692,
-            1922
+            1925
           ]
         },
         {
@@ -532,18 +531,18 @@
             3692,
             1892
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3722,
+            3725,
             1892
           ],
           "end": [
-            3722,
+            3725,
             1408
           ]
         },
@@ -553,7 +552,7 @@
             3692,
             1408
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 0,
           "end_degrees": -90
         },
@@ -561,11 +560,11 @@
           "kind": "line",
           "start": [
             3692,
-            1378
+            1375
           ],
           "end": [
             3208,
-            1378
+            1375
           ]
         },
         {
@@ -574,7 +573,7 @@
             3208,
             1408
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -592,11 +591,11 @@
           "kind": "line",
           "start": [
             600,
-            422
+            375
           ],
           "end": [
             3600,
-            422
+            375
           ]
         },
         {
@@ -605,18 +604,18 @@
             3600,
             600
           ],
-          "radius": 178,
+          "radius": 225,
           "start_degrees": 270,
           "end_degrees": 360
         },
         {
           "kind": "line",
           "start": [
-            3778,
+            3825,
             600
           ],
           "end": [
-            3778,
+            3825,
             2400
           ]
         },
@@ -626,7 +625,7 @@
             3600,
             2400
           ],
-          "radius": 178,
+          "radius": 225,
           "start_degrees": 0,
           "end_degrees": 90
         },
@@ -634,11 +633,11 @@
           "kind": "line",
           "start": [
             3600,
-            2578
+            2625
           ],
           "end": [
             600,
-            2578
+            2625
           ]
         },
         {
@@ -647,18 +646,18 @@
             600,
             2400
           ],
-          "radius": 178,
+          "radius": 225,
           "start_degrees": 90,
           "end_degrees": 180
         },
         {
           "kind": "line",
           "start": [
-            422,
+            375,
             2400
           ],
           "end": [
-            422,
+            375,
             600
           ]
         },
@@ -668,7 +667,7 @@
             600,
             600
           ],
-          "radius": 178,
+          "radius": 225,
           "start_degrees": 180,
           "end_degrees": 270
         }
@@ -685,11 +684,11 @@
         {
           "kind": "line",
           "start": [
-            478,
+            475,
             600
           ],
           "end": [
-            478,
+            475,
             2400
           ]
         },
@@ -699,7 +698,7 @@
             600,
             2400
           ],
-          "radius": 122,
+          "radius": 125,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -707,11 +706,11 @@
           "kind": "line",
           "start": [
             600,
-            2522
+            2525
           ],
           "end": [
             3600,
-            2522
+            2525
           ]
         },
         {
@@ -720,18 +719,18 @@
             3600,
             2400
           ],
-          "radius": 122,
+          "radius": 125,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3722,
+            3725,
             2400
           ],
           "end": [
-            3722,
+            3725,
             600
           ]
         },
@@ -741,7 +740,7 @@
             3600,
             600
           ],
-          "radius": 122,
+          "radius": 125,
           "start_degrees": 0,
           "end_degrees": -90
         },
@@ -749,11 +748,11 @@
           "kind": "line",
           "start": [
             3600,
-            478
+            475
           ],
           "end": [
             600,
-            478
+            475
           ]
         },
         {
@@ -762,7 +761,7 @@
             600,
             600
           ],
-          "radius": 122,
+          "radius": 125,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -779,11 +778,11 @@
         {
           "kind": "line",
           "start": [
-            1078,
+            1075,
             508
           ],
           "end": [
-            1078,
+            1075,
             1292
           ]
         },
@@ -793,7 +792,7 @@
             1108,
             1292
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 180,
           "end_degrees": 90
         },
@@ -801,11 +800,11 @@
           "kind": "line",
           "start": [
             1108,
-            1322
+            1325
           ],
           "end": [
             2492,
-            1322
+            1325
           ]
         },
         {
@@ -814,18 +813,18 @@
             2492,
             1292
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2522,
+            2525,
             1292
           ],
           "end": [
-            2522,
+            2525,
             508
           ]
         },
@@ -835,7 +834,7 @@
             2492,
             508
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 0,
           "end_degrees": -90
         },
@@ -843,11 +842,11 @@
           "kind": "line",
           "start": [
             2492,
-            478
+            475
           ],
           "end": [
             1108,
-            478
+            475
           ]
         },
         {
@@ -856,7 +855,7 @@
             1108,
             508
           ],
-          "radius": 30,
+          "radius": 33,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -880,7 +879,7 @@
       ],
       "destination": [
         1746,
-        2024
+        2072
       ],
       "variant": 0,
       "speed": 32,
@@ -903,7 +902,7 @@
       "initial_queue": true,
       "boarding_point": [
         1746,
-        2024
+        2072
       ]
     },
     {
@@ -915,7 +914,7 @@
       ],
       "destination": [
         1810,
-        2024
+        2072
       ],
       "variant": 1,
       "speed": 32,
@@ -938,7 +937,7 @@
       "initial_queue": true,
       "boarding_point": [
         1746,
-        2024
+        2072
       ]
     },
     {
@@ -946,7 +945,7 @@
       "role": "alighting",
       "source": [
         1714,
-        2024
+        2072
       ],
       "destination": [
         1500,
@@ -1076,5 +1075,9 @@
       "interval": 32,
       "alternate": true
     }
+  ],
+  "lane_offsets": [
+    25,
+    75
   ]
 }

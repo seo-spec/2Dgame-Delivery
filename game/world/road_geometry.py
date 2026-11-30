@@ -18,8 +18,9 @@ def rotate_mask(mask):
 
 
 class RoadGeometry:
-    def __init__(self, size, road_width_ratio=ROAD_WIDTH_RATIO):
+    def __init__(self, size, road_width_ratio=ROAD_WIDTH_RATIO, lane_count=2):
         self.size = size
+        self.lane_count = lane_count
         self.road_width = round(size * road_width_ratio)
         self.sidewalk_width = round(size * SIDEWALK_WIDTH_RATIO)
         self.tiles = {}
@@ -96,6 +97,33 @@ class RoadGeometry:
         shapes = [(rect, SIDEWALK_COLOR) for rect in self._surface(mask, half + self.sidewalk_width)]
         shapes += [(rect, ASPHALT_COLOR) for rect in self._surface(mask, half)]
         center = self.size // 2
+        if self.lane_count == 4:
+            # 중앙의 이중선과 양쪽 차로 경계 점선. 교차로 안은 비워 둔다.
+            for offset in (-half / 2, -2, 2, half / 2):
+                solid = abs(offset) == 2
+                x = round(center + offset)
+                if mask == 3:
+                    for degree in range(91):
+                        if not solid and degree % 20 >= 10:
+                            continue
+                        angle = pi + degree * pi / 180
+                        px = round(self.size + (center-offset)*cos(angle))
+                        py = round(self.size + (center-offset)*sin(angle))
+                        shapes.append(((px-1, py-1, px+1, py+1), MARKING_COLOR))
+                else:
+                    for turns, bit in enumerate((1, 8, 4, 2)):
+                        if not mask & bit:
+                            continue
+                        start = center if mask in (4, 5) else round(center + half)
+                        for y in range(start, self.size, 30):
+                            rect = (x-1, y, x, min(self.size-1, y+(29 if solid else 13)))
+                            shapes.append((self._rotate_rect(rect, turns), MARKING_COLOR))
+            if mask == 15:
+                for turns in range(4):
+                    for x in range(round(center-half+6), round(center+half-6), 12):
+                        stripe = (x, self.size-40, x+5, self.size-23)
+                        shapes.append((self._rotate_rect(stripe, turns), MARKING_COLOR))
+            return shapes
         if mask in (5, 4):
             limit = self.size if mask == 5 else center
             period = self.size // 6

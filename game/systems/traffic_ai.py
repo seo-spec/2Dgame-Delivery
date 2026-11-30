@@ -69,15 +69,16 @@ class Route:
     def signal_stop(self, signal, half_length):
         fx, fy = signal.forward_x, signal.forward_y
         rx, ry = fy, -fx
-        x = signal.center[0] - fx * (signal.entry_distance + half_length + 4) + rx * signal.road_width/4
-        y = signal.center[1] - fy * (signal.entry_distance + half_length + 4) + ry * signal.road_width/4
+        x = signal.center[0] - fx * (signal.entry_distance + half_length + 4)
+        y = signal.center[1] - fy * (signal.entry_distance + half_length + 4)
         for offset, length, item in self.parts:
             if item['kind'] != 'line':
                 continue
             ax, ay, angle = self._pose(item, 0)
             dx, dy = cos(angle), sin(angle)
-            along, side = (x-ax)*dx + (y-ay)*dy, (x-ax)*dy - (y-ay)*dx
-            if dx*fx + dy*fy > 0.99 and abs(side) < 1 and 0 <= along <= length:
+            along = (x-ax)*dx + (y-ay)*dy
+            lane = (ax-x)*rx + (ay-y)*ry
+            if dx*fx + dy*fy > 0.99 and 0 < lane < signal.road_width/2 and 0 <= along <= length:
                 return offset + along
         return None
 
@@ -320,10 +321,15 @@ class TrafficAI:
         samples = max(1, ceil(lookahead / 5))
         for index in range(samples+1):
             advance = lookahead * index / samples
+            _, _, heading = vehicle.route.pose(vehicle.distance + advance)
+            right_x, right_y = sin(heading), -cos(heading)
             for circle in vehicle.circles(vehicle.distance + advance):
                 for obstacle in nearby:
                     if isinstance(obstacle, CircleObstacle):
-                        blocked = hypot(circle.x-obstacle.x, circle.y-obstacle.y) <= circle.radius+obstacle.radius+GAP
+                        dx, dy = circle.x-obstacle.x, circle.y-obstacle.y
+                        radii = circle.radius + obstacle.radius
+                        blocked = (abs(dx*right_x + dy*right_y) <= radii + 2
+                                   and hypot(dx, dy) <= radii + GAP)
                     else:
                         blocked = circle_touches_bounds(circle.x,circle.y,circle.radius+GAP,obstacle.bounds)
                     if blocked:
@@ -475,8 +481,9 @@ class TrafficAI:
             rx,ry = fy,-fx
             x = signal.center[0]-fx*signal.entry_distance+rx*signal.road_width/4
             y = signal.center[1]-fy*signal.entry_distance+ry*signal.road_width/4
-            a = camera.world_to_screen(x-rx*16,y-ry*16)
-            b = camera.world_to_screen(x+rx*16,y+ry*16)
+            span = signal.road_width/4 - 3
+            a = camera.world_to_screen(x-rx*span,y-ry*span)
+            b = camera.world_to_screen(x+rx*span,y+ry*span)
             if (camera.viewport_left <= a[0] <= camera.viewport_left+camera.viewport_width
                     and camera.viewport_bottom <= a[1] <= camera.viewport_bottom+camera.viewport_height):
                 draw_line(round(a[0]),round(a[1]),round(b[0]),round(b[1]),224,217,196)

@@ -43,7 +43,8 @@ class RoadMap:
             (x, y, self.roads.get((x, y), 0))
             for y in range(self.rows) for x in range(self.columns)
         ]
-        self.geometry = RoadGeometry(self.tile_size, self.config.get('road_width_ratio', 0.4))
+        self.geometry = RoadGeometry(self.tile_size, self.config.get('road_width_ratio', 0.4),
+                                     self.config.get('lane_count', 2))
         rectangles = [
             (x * self.tile_size + left, y * self.tile_size + bottom,
              x * self.tile_size + right + 1, y * self.tile_size + top + 1)
@@ -395,7 +396,7 @@ def create_decorations(camera, config, roads):
     # 북·동·남·서가 모두 연결된 타일의 네 모서리에만 배치한다.
     intersections = [(x, y) for (x, y), mask in roads.items() if mask == 15]
     tile = config['tile_size']
-    geometry = RoadGeometry(tile, config.get('road_width_ratio', 0.4))
+    geometry = RoadGeometry(tile, config.get('road_width_ratio', 0.4), config.get('lane_count', 2))
     for x, y in intersections:
         loading_feedback.checkpoint()
         center = ((x + 0.5) * tile, (y + 0.5) * tile)
