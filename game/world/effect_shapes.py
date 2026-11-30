@@ -1,8 +1,17 @@
 """플레이 뷰포트에 잘라 그리는 월드 효과용 기본 도형."""
 
 from math import ceil, cos, floor, sin, sqrt, tau
+from functools import lru_cache
 
 from pico2d import draw_line
+
+
+@lru_cache(maxsize=256)
+def _ring_edges(radius):
+    count = max(16, min(48, ceil(radius * 0.6)))
+    points = [(cos(tau*i/count)*radius, sin(tau*i/count)*radius)
+              for i in range(count+1)]
+    return tuple(zip(points, points[1:]))
 
 
 class EffectShapes:
@@ -37,10 +46,8 @@ class EffectShapes:
         x, y = self.camera.world_to_screen(x, y)
         if radius <= 0 or x + radius < self.left or x - radius > self.right or y + radius < self.bottom or y - radius > self.top:
             return
-        for index in range(96):
-            a, b = tau * index / 96, tau * (index + 1) / 96
-            self.line(x + cos(a) * radius, y + sin(a) * radius,
-                      x + cos(b) * radius, y + sin(b) * radius, color)
+        for (ax, ay), (bx, by) in _ring_edges(round(radius, 1)):
+            self.line(x + ax, y + ay, x + bx, y + by, color)
 
     def world_line(self, x1, y1, x2, y2, color):
         x1, y1 = self.camera.world_to_screen(x1, y1)

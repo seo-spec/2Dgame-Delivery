@@ -54,6 +54,12 @@ class Meteor:
         self.elapsed = min(self.total_duration, max(0.0, clock - self.started_at))
 
     def draw(self, camera, font, debug_enabled, labels=None):
+        sx, sy = camera.world_to_screen(self.x, self.y)
+        if (sx+self.radius < camera.viewport_left
+                or sx-self.radius > camera.viewport_left+camera.viewport_width
+                or sy-self.radius > camera.viewport_bottom+camera.viewport_height
+                or sy+self.radius+config.FALL_HEIGHT < camera.viewport_bottom):
+            return
         shapes = EffectShapes(camera)
         # 위험 외곽은 끝까지 같은 반경. 줄어드는 안쪽 원은 착지까지의 시간.
         color = (255, 75, 65) if self.warning_bright else (185, 65, 60)

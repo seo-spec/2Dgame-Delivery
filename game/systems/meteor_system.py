@@ -239,6 +239,12 @@ class MeteorSystem:
         shapes = EffectShapes(camera)
         labels = EffectLabels(camera, font, reserved)
         for item in self.obstacles:
+            sx, sy = camera.world_to_screen(item.x, item.y)
+            if (sx+item.radius < camera.viewport_left
+                    or sx-item.radius > camera.viewport_left+camera.viewport_width
+                    or sy+item.radius+50 < camera.viewport_bottom
+                    or sy-item.radius > camera.viewport_bottom+camera.viewport_height):
+                continue
             shapes.disk(item.x, item.y, item.radius, (79, 57, 48))
             shapes.disk(item.x, item.y, item.radius * 0.73, (55, 43, 39))
             color = (255, 85, 60) if debug_enabled else (150, 106, 75)
