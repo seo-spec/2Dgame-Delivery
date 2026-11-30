@@ -133,6 +133,18 @@ def load_compact_image(filename, size, asset_dir=ASSET_DIR):
                                          round(dw*size[0]/reference_w),round(dh*size[1]/reference_h))
                 if sdl.SDL_BlitScaled(source,sdl.SDL_Rect(cx,cy,cw,ch),surface,destination)!=0:
                     raise OSError(f'보행 프레임 준비 실패: {filename}')
+        elif 'roof_fraction' in frame:
+            # 지붕과 정면만 따로 투영한다. 문턱과 지붕 외곽의 월드 좌표는 고정한다.
+            old, new = frame['roof_fraction']
+            cut = round(sh * old)
+            seam = round((bottom - top) * new)
+            for src_y, src_h, dst_y, dst_h in (
+                    (sy, cut, top, seam),
+                    (sy + cut, sh - cut, top + seam, bottom - top - seam)):
+                src = sdl.SDL_Rect(sx, src_y, sw, src_h)
+                dst = sdl.SDL_Rect(left, dst_y, right - left, dst_h)
+                if sdl.SDL_BlitScaled(source, src, surface, dst) != 0:
+                    raise OSError(f'건물 정면 합성 실패: {filename}')
         elif sdl.SDL_BlitScaled(source, source_rect, surface, destination_rect) != 0:
             raise OSError(f'v2 이미지 축소 실패: {filename}')
         roof = frame.get('opaque_roof')

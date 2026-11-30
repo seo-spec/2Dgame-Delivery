@@ -1,5 +1,6 @@
 {
   "depot_rust_v1.png": {
+    "roof_fraction": [0.78, 0.64],
     "source_rect": [
       101,
       83,
@@ -18,6 +19,7 @@
     ]
   },
   "apartment_brick_v1.png": {
+    "roof_fraction": [0.80, 0.63],
     "source_rect": [
       171,
       167,
@@ -36,6 +38,7 @@
     ]
   },
   "market_slate_v1.png": {
+    "roof_fraction": [0.77, 0.59],
     "source_rect": [
       229,
       120,
@@ -54,16 +57,19 @@
     ]
   },
   "market_bakery.png": {
+    "roof_fraction": [0.77, 0.59],
     "source_rect": [229, 120, 875, 972],
     "reference_rect": [20, 8, 216, 240],
     "reference_size": [256, 256]
   },
   "market_restaurant.png": {
+    "roof_fraction": [0.77, 0.59],
     "source_rect": [231, 120, 873, 972],
     "reference_rect": [20, 8, 216, 240],
     "reference_size": [256, 256]
   },
   "convenience_store_v1.png": {
+    "roof_fraction": [0.70, 0.55],
     "reference_rect": [
       10,
       8,

@@ -488,10 +488,34 @@ class TrafficAI:
                     or sy+margin < camera.viewport_bottom or sy-margin > camera.viewport_bottom+camera.viewport_height):
                 continue
             spec = vehicle.sprite_spec
-            vehicle.image.clip_composite_draw(*spec['clip'],angle-pi/2,'',round(sx),round(sy),
+            lift = 0
+            if vehicle.kind != 'motorcycle':
+                lift = 5 if vehicle.kind == 'bus' else 2
+                self._draw_vehicle_side(vehicle, sx, sy, angle, lift)
+            vehicle.image.clip_composite_draw(*spec['clip'],angle-pi/2,'',round(sx),round(sy + lift),
                                                vehicle.width,vehicle.length)
         for person in sorted(self.pedestrians,key=lambda p:-p.y):
             person.draw(camera)
+
+    @staticmethod
+    def _draw_vehicle_side(vehicle, x, y, angle, lift):
+        # 화면 아래를 향하는 차체 면만 보인다. 회전할수록 옆창의 투영 폭도 줄어든다.
+        dx, dy = cos(angle), sin(angle)
+        side = 1 if dx >= 0 else -1
+        cx = x + side * dy * vehicle.width * 0.46
+        cy = y - side * dx * vehicle.width * 0.46
+        half = vehicle.length * 0.44
+        depth = round(lift * abs(dx))
+        for row in range(depth + 1):
+            draw_line(round(cx - dx * half), round(cy - dy * half + lift - row),
+                      round(cx + dx * half), round(cy + dy * half + lift - row), 54, 64, 68)
+        if vehicle.kind == 'bus' and depth >= 3:
+            for index in range(7):
+                start = -half + (index + 0.1) * 2 * half / 7
+                end = start + 1.5 * half / 7
+                for row in range(1, depth - 1):
+                    draw_line(round(cx + dx * start), round(cy + dy * start + lift - row),
+                              round(cx + dx * end), round(cy + dy * end + lift - row), 117, 173, 178)
 
     def close(self):
         self.commuters = None
