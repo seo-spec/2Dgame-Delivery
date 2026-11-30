@@ -53,6 +53,16 @@
       256
     ]
   },
+  "market_bakery.png": {
+    "source_rect": [229, 120, 875, 972],
+    "reference_rect": [20, 8, 216, 240],
+    "reference_size": [256, 256]
+  },
+  "market_restaurant.png": {
+    "source_rect": [231, 120, 873, 972],
+    "reference_rect": [20, 8, 216, 240],
+    "reference_size": [256, 256]
+  },
   "convenience_store_v1.png": {
     "reference_rect": [
       10,

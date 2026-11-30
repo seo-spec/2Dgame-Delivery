@@ -1097,7 +1097,7 @@
         256,
         256
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage2_market/market_bakery.png",
       "collision": {
         "offset": [
           0,
@@ -1262,7 +1262,7 @@
         256,
         256
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage2_market/market_restaurant.png",
       "collision": {
         "offset": [
           0,
