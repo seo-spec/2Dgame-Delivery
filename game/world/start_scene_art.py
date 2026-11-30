@@ -84,7 +84,7 @@ def load_compact_image(filename, size, asset_dir=ASSET_DIR):
     asset_dir = Path(asset_dir)
     if asset_dir not in _frame_data:
         try:
-            _frame_data[asset_dir] = json.loads((asset_dir / 'frames.json').read_text(encoding='utf-8'))
+            _frame_data[asset_dir] = json.loads((asset_dir / 'frames.json').read_text(encoding='utf-8-sig'))
         except (OSError, ValueError) as error:
             raise OSError('v2 자산 외곽 기준을 읽지 못했습니다.') from error
     frame = _frame_data[asset_dir].get(filename)
@@ -102,7 +102,7 @@ def load_compact_image(filename, size, asset_dir=ASSET_DIR):
                 'SDL_SetTextureBlendMode', 'SDL_SetTextureScaleMode', 'SDL_DestroyTexture')
     if not all(hasattr(sdl, name) for name in required):
         raise OSError('v2 이미지 초기화에 필요한 SDL 기능이 없습니다.')
-    source = image_api.IMG_Load(str(asset_dir / filename).encode('utf-8'))
+    source = image_api.IMG_Load(str(asset_dir / frame.get('source_file', filename)).encode('utf-8'))
     if not source:
         raise OSError(f'v2 이미지를 읽지 못했습니다: {filename}')
     surface = None

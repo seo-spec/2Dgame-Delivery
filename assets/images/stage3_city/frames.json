@@ -1,0 +1,6 @@
+﻿{
+ "department.png":{"source_file":"buildings.png","source_rect":[28,0,590,578],"reference_size":[320,320],"reference_rect":[20,8,280,304]},
+ "subway.png":{"source_file":"buildings.png","source_rect":[681,56,605,505],"reference_size":[320,320],"reference_rect":[20,40,280,272]},
+ "retail.png":{"source_file":"buildings.png","source_rect":[40,609,525,564],"reference_size":[320,320],"reference_rect":[20,8,280,304]},
+ "office.png":{"source_file":"buildings.png","source_rect":[710,610,568,575],"reference_size":[320,320],"reference_rect":[20,8,280,304]}
+}
