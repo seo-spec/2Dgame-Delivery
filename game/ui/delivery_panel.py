@@ -53,7 +53,7 @@ class DeliveryPanel:
         self.value_font.draw(panel_x + 24, height - 34, '배송 현황', CREAM, max_width=232)
         guidance = ('수령 후 배송 위치가 표시됩니다' if controller.state == StageState.WAITING else
                     '배송 완료 · 미니맵의 복귀 지점으로' if controller.state == StageState.RETURNING else
-                    '배송지 이름 = 지도·고객 이름표')
+                    '배송 문자 = 지도·고객 이름표')
         self.label_font.draw(panel_x + 24, height - 60, guidance,
                              MUTED, max_width=232)
         self._box(panel_x + 12, height - 78, right_edge - 12, height - 76, EDGE)
@@ -69,15 +69,20 @@ class DeliveryPanel:
             self._card(left, bottom, right, top, accent)
             self._box(left + 2, bottom + 6, left + 4, top - 6, color)
             x = left + 12
-            # 구획별 폭을 제한해 긴 글자와 숫자가 옆 정보에 닿지 않게 한다.
-            self.font.draw(x, top - 17, house.label, CREAM, max_width=80)
+            # 첫 줄은 식별자와 상태, 둘째 줄은 이름으로 나눠 한글 압축을 피한다.
+            identifier = chr(65 + start + index)
+            name = house.label.split(' · ', 1)[-1]
+            if len(name) > 12:
+                name = name[:11] + '…'
+            self.font.draw(x, top - 17, identifier, CREAM)
             self.label_font.draw(x + 90, top - 17, status, color, max_width=142)
-            self.value_font.draw(x, top - 40, message, color, max_width=232)
-            self.label_font.draw(x, top - 62, f'기분: {mood}', MUTED, max_width=174)
+            self.label_font.draw(x, top - 37, name, CREAM)
+            self.label_font.draw(x, top - 55, message, color, max_width=232)
+            self.label_font.draw(x, top - 72, f'기분: {mood}', MUTED, max_width=174)
             cargo = cargo_by_id.get(house.cargo_id)
             cargo_type = cargo.cargo_type if cargo is not None else None
             name = cargo_type.name if cargo_type is not None else '수령 전'
-            self.label_font.draw(x, top - 82, f'화물: {name}', CREAM, max_width=174)
+            self.label_font.draw(x, top - 88, f'화물: {name}', CREAM, max_width=174)
             if cargo_type is not None:
                 icon = self.cargo_icons.get(cargo_type.type_id)
                 if icon is not None:
