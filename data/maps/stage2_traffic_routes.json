@@ -1,7 +1,7 @@
 {
   "stage_id": 2,
   "enabled": true,
-  "status": "9대 분산 순환·보행 다점 순환·112px 골목, 실행 검증 미완료",
+  "status": "정류장 연계 승하차·구역 내 목적지 보행, 실행 검증 미완료",
   "signal_nodes": [
     {
       "tile": [
@@ -500,7 +500,8 @@
             1978
           ],
           "dwell_seconds": 3.0,
-          "name": "시장역 정류장"
+          "name": "시장역 정류장",
+          "station_id": "s2_station_bus_stop"
         }
       ]
     },
@@ -912,8 +913,12 @@
       "variant": 0,
       "phase": 0.0,
       "speed": 22,
-      "loop": true,
-      "rest_seconds": 0.4
+      "walk_bounds": [
+        1150,
+        2024,
+        1874,
+        2320
+      ]
     },
     {
       "id": "station_w2",
@@ -938,8 +943,12 @@
       "variant": 1,
       "phase": 0.5,
       "speed": 20,
-      "loop": true,
-      "rest_seconds": 0.53
+      "walk_bounds": [
+        2120,
+        1760,
+        2450,
+        1880
+      ]
     },
     {
       "id": "station_e",
@@ -964,8 +973,12 @@
       "variant": 1,
       "phase": 0.2,
       "speed": 24,
-      "loop": true,
-      "rest_seconds": 0.66
+      "walk_bounds": [
+        1150,
+        2024,
+        1874,
+        2320
+      ]
     },
     {
       "id": "north",
@@ -990,8 +1003,12 @@
       "variant": 0,
       "phase": 0.4,
       "speed": 25,
-      "loop": true,
-      "rest_seconds": 0.79
+      "walk_bounds": [
+        1030,
+        2640,
+        1220,
+        2770
+      ]
     },
     {
       "id": "market_s",
@@ -1016,8 +1033,12 @@
       "variant": 1,
       "phase": 0.7,
       "speed": 24,
-      "loop": true,
-      "rest_seconds": 0.92
+      "walk_bounds": [
+        1180,
+        1160,
+        1640,
+        1268
+      ]
     },
     {
       "id": "market_c",
@@ -1042,8 +1063,12 @@
       "variant": 0,
       "phase": 0.1,
       "speed": 22,
-      "loop": true,
-      "rest_seconds": 1.05
+      "walk_bounds": [
+        2620,
+        1760,
+        2960,
+        1880
+      ]
     }
   ]
 }

@@ -11,7 +11,7 @@ from game.world.start_scene_art import load_compact_image
 from game.systems.static_collision import (CircleObstacle, RectObstacle, circle_touches_bounds,
                                            _sweep_round)
 from game.world.traffic_signal import TrafficSignal
-from game.systems.city_pedestrians import Pedestrian
+from game.systems.city_pedestrians import Pedestrian, WalkingNetwork
 
 ROOT = Path(__file__).resolve().parents[2]
 GAP = 8.0
@@ -139,7 +139,7 @@ class Vehicle:
 
 
 class TrafficAI:
-    def __init__(self, road_map, signals):
+    def __init__(self, road_map, signals, static=()):
         self.road_map = road_map
         self.camera = road_map.camera
         self.images = {}
@@ -192,8 +192,18 @@ class TrafficAI:
             if not isfinite(phase) or not 0 <= phase < 1:
                 raise ValueError('교통 시작 위상은 0 이상 1 미만이어야 합니다.')
             vehicle.distance = vehicle.route.length * phase
-            vehicle.stops=[(vehicle.route.point_distance(s['point']),s.get('dwell_seconds',3.0))
-                           for s in spec.get('stops',[])]
+            # 승하차 대기는 실제 맵의 정류장과 연결된 버스에만 허용한다.
+            for stop in spec.get('stops',[]) if kind == 'bus' else ():
+                station = next((item for item in road_map.config.get('props',[])
+                                if item.get('id') == stop.get('station_id')
+                                and item.get('asset') == 'bus_stop'),None)
+                if station is None:
+                    raise ValueError('버스 승하차 지점에 실제 정류장 연결이 없습니다.')
+                if hypot(station['position'][0]-stop['point'][0],
+                         station['position'][1]-stop['point'][1]) > 120:
+                    raise ValueError('버스 승하차 위치가 정류장에서 너무 멉니다.')
+                vehicle.stops.append((vehicle.route.point_distance(stop['point']),
+                                      max(0.0,float(stop.get('dwell_seconds',3.0)))))
             if not isfinite(vehicle.max_speed) or vehicle.max_speed <= 0:
                 raise ValueError('교통 차량 속도는 양수여야 합니다.')
             self.vehicles.append(vehicle)
@@ -206,7 +216,20 @@ class TrafficAI:
                 sheet=load_compact_image(name,(256,256),directory)
                 self.images[f'pedestrians_{index}']=sheet
                 sheets.append(sheet)
-            self.pedestrians=[Pedestrian(spec,sheets[spec.get('variant',0)%2]) for spec in data['pedestrians']]
+            # 고객의 실제 상호작용 구역은 배경 보행자의 목적지에서 제외한다.
+            forbidden = list(static)
+            for building in road_map.config.get('buildings',[]):
+                zone = building.get('delivery_zone') or building.get('pickup_zone')
+                if zone:
+                    x,y = (building['position'][i]+zone['offset'][i] for i in (0,1))
+                    w,h = zone['size']
+                    forbidden.append(RectObstacle((x-w/2,y-h/2,x+w/2,y+h/2)))
+            networks = {}
+            for spec in data['pedestrians']:
+                bounds = tuple(spec['walk_bounds'])
+                if bounds not in networks:
+                    networks[bounds] = WalkingNetwork(bounds,road_map,forbidden)
+                self.pedestrians.append(Pedestrian(spec,sheets[spec.get('variant',0)%2],networks[bounds]))
 
     @property
     def actors(self):
@@ -295,13 +318,15 @@ class TrafficAI:
             advance = min(gap, (vehicle.speed+speed)*.5*dt)
             if advance >= gap and reason != '주행':
                 speed = 0.0
-                if reason.startswith('정류장:'):
+                if vehicle.kind == 'bus' and reason.startswith('정류장:'):
                     index=int(reason.split(':')[1])
                     vehicle.served_stops.add(index)
                     vehicle.dwell_remaining=vehicle.stops[index][1]
             proposed = vehicle.distance + advance
             if not all(self.road_map.is_circle_on_road(c.x,c.y,c.radius) for c in vehicle.circles(proposed)):
                 proposed, speed, reason = vehicle.distance, 0.0, '도로 경계 대기'
+            if reason.startswith('정류장:'):
+                reason = '정류장 접근' if vehicle.dwell_remaining<=0 else '정류장 대기'
             plans.append((vehicle, proposed, speed, reason))
         # 순차 갱신으로 앞 차량의 새 위치를 유리하게 보지 않도록 같은 스냅샷에서 결정한다.
         for vehicle, proposed, speed, reason in plans:

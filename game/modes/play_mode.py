@@ -137,7 +137,7 @@ def init(stage_config=None):
     traffic_ai = None
     if current_stage.stage_id == 2:
         loading_feedback.checkpoint('도시 교통 준비')
-        traffic_ai = TrafficAI(road_map, signals)
+        traffic_ai = TrafficAI(road_map, signals, static_colliders)
         game_world.add_object(traffic_ai, game_world.ACTORS)
         for signal in traffic_ai.signals:
             signals.append(signal)
