@@ -79,7 +79,7 @@ def activate_selection():
     stage_id=STAGE_IDS[selection]
     if not available(stage_id):
         stage=STAGES.get(stage_id)
-        error=('1스테이지를 클리어하면 열립니다.' if stage is not None and stage.ready
+        error=(f'{stage_id-1}스테이지를 클리어하면 열립니다.' if stage is not None and stage.ready
                else '아직 준비 중인 스테이지입니다.')
         return False
     try:

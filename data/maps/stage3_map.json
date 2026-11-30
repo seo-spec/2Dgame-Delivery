@@ -1,0 +1,910 @@
+{
+    "stage_id":  3,
+    "district":  "중앙 상업 지구",
+    "tile_size":  600,
+    "road_width_ratio":  0.6666666666666666,
+    "lane_count":  8,
+    "spawn":  [
+                  1500,
+                  1250
+              ],
+    "road_segments":  [
+                          [
+                              [
+                                  1,
+                                  1
+                              ],
+                              [
+                                  6,
+                                  1
+                              ]
+                          ],
+                          [
+                              [
+                                  6,
+                                  1
+                              ],
+                              [
+                                  6,
+                                  6
+                              ]
+                          ],
+                          [
+                              [
+                                  6,
+                                  6
+                              ],
+                              [
+                                  1,
+                                  6
+                              ]
+                          ],
+                          [
+                              [
+                                  1,
+                                  6
+                              ],
+                              [
+                                  1,
+                                  1
+                              ]
+                          ],
+                          [
+                              [
+                                  1,
+                                  4
+                              ],
+                              [
+                                  6,
+                                  4
+                              ]
+                          ],
+                          [
+                              [
+                                  4,
+                                  1
+                              ],
+                              [
+                                  4,
+                                  6
+                              ]
+                          ]
+                      ],
+    "buildings":  [
+                      {
+                          "id":  "delivery_depot",
+                          "asset":  "delivery_depot",
+                          "position":  [
+                                           1500,
+                                           1450
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/depot.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "pickup_zone":  {
+                                              "offset":  [
+                                                             0,
+                                                             -200
+                                                         ],
+                                              "size":  [
+                                                           120,
+                                                           64
+                                                       ]
+                                          }
+                      },
+                      {
+                          "id":  "s3_delivery_0",
+                          "asset":  "shop",
+                          "position":  [
+                                           2100,
+                                           1450
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/shop.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "서쪽 상점",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      },
+                      {
+                          "id":  "s3_delivery_1",
+                          "asset":  "shop",
+                          "position":  [
+                                           3300,
+                                           1450
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/shop.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "남쪽 식당",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      },
+                      {
+                          "id":  "s3_delivery_2",
+                          "asset":  "apartment",
+                          "position":  [
+                                           1500,
+                                           3250
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/apartment.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "서부 사무실",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      },
+                      {
+                          "id":  "s3_delivery_3",
+                          "asset":  "shop",
+                          "position":  [
+                                           2100,
+                                           3250
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/shop.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "중앙 백화점",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      },
+                      {
+                          "id":  "s3_delivery_4",
+                          "asset":  "apartment",
+                          "position":  [
+                                           3300,
+                                           3250
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/apartment.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "중앙 지하철역",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      },
+                      {
+                          "id":  "s3_delivery_5",
+                          "asset":  "shop",
+                          "position":  [
+                                           3900,
+                                           3250
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/shop.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "동쪽 상점",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      },
+                      {
+                          "id":  "s3_delivery_6",
+                          "asset":  "apartment",
+                          "position":  [
+                                           1500,
+                                           4450
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/apartment.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "북쪽 주거동",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      },
+                      {
+                          "id":  "s3_delivery_7",
+                          "asset":  "shop",
+                          "position":  [
+                                           3300,
+                                           4450
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/shop.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "북쪽 상점",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      },
+                      {
+                          "id":  "s3_delivery_8",
+                          "asset":  "apartment",
+                          "position":  [
+                                           3900,
+                                           4450
+                                       ],
+                          "size":  [
+                                       320,
+                                       320
+                                   ],
+                          "resource":  "assets/images/stage1_oblique/apartment.png",
+                          "collision":  {
+                                            "offset":  [
+                                                           0,
+                                                           0
+                                                       ],
+                                            "size":  [
+                                                         280,
+                                                         280
+                                                     ]
+                                        },
+                          "delivery_label":  "동부 사무실",
+                          "required_delivery":  true,
+                          "delivery_zone":  {
+                                                "offset":  [
+                                                               0,
+                                                               -200
+                                                           ],
+                                                "size":  [
+                                                             100,
+                                                             64
+                                                         ]
+                                            }
+                      }
+                  ],
+    "props":  [
+
+              ],
+    "access_paths":  [
+                         {
+                             "bounds":  [
+                                            1436,
+                                            1055,
+                                            1564,
+                                            1310
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            2036,
+                                            1055,
+                                            2164,
+                                            1310
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            3236,
+                                            1055,
+                                            3364,
+                                            1310
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            1436,
+                                            2855,
+                                            1564,
+                                            3110
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            2036,
+                                            2855,
+                                            2164,
+                                            3110
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            3236,
+                                            2855,
+                                            3364,
+                                            3110
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            3836,
+                                            2855,
+                                            3964,
+                                            3110
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            1436,
+                                            4055,
+                                            1564,
+                                            4310
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            3236,
+                                            4055,
+                                            3364,
+                                            4310
+                                        ],
+                             "curb_width":  6
+                         },
+                         {
+                             "bounds":  [
+                                            3836,
+                                            4055,
+                                            3964,
+                                            4310
+                                        ],
+                             "curb_width":  6
+                         }
+                     ],
+    "road_markings":  [
+
+                      ],
+    "road_finish":  {
+                        "fade_width":  64,
+                        "bounds":  [
+                                       0,
+                                       0,
+                                       600,
+                                       600
+                                   ],
+                        "extensions":  [
+                                           [
+                                               600,
+                                               0,
+                                               1200,
+                                               600
+                                           ],
+                                           [
+                                               1200,
+                                               0,
+                                               1800,
+                                               600
+                                           ],
+                                           [
+                                               1800,
+                                               0,
+                                               2400,
+                                               600
+                                           ],
+                                           [
+                                               2400,
+                                               0,
+                                               3000,
+                                               600
+                                           ],
+                                           [
+                                               3000,
+                                               0,
+                                               3600,
+                                               600
+                                           ],
+                                           [
+                                               3600,
+                                               0,
+                                               4200,
+                                               600
+                                           ],
+                                           [
+                                               4200,
+                                               0,
+                                               4800,
+                                               600
+                                           ],
+                                           [
+                                               0,
+                                               600,
+                                               600,
+                                               1200
+                                           ],
+                                           [
+                                               600,
+                                               600,
+                                               1200,
+                                               1200
+                                           ],
+                                           [
+                                               1200,
+                                               600,
+                                               1800,
+                                               1200
+                                           ],
+                                           [
+                                               1800,
+                                               600,
+                                               2400,
+                                               1200
+                                           ],
+                                           [
+                                               2400,
+                                               600,
+                                               3000,
+                                               1200
+                                           ],
+                                           [
+                                               3000,
+                                               600,
+                                               3600,
+                                               1200
+                                           ],
+                                           [
+                                               3600,
+                                               600,
+                                               4200,
+                                               1200
+                                           ],
+                                           [
+                                               4200,
+                                               600,
+                                               4800,
+                                               1200
+                                           ],
+                                           [
+                                               0,
+                                               1200,
+                                               600,
+                                               1800
+                                           ],
+                                           [
+                                               600,
+                                               1200,
+                                               1200,
+                                               1800
+                                           ],
+                                           [
+                                               1200,
+                                               1200,
+                                               1800,
+                                               1800
+                                           ],
+                                           [
+                                               1800,
+                                               1200,
+                                               2400,
+                                               1800
+                                           ],
+                                           [
+                                               2400,
+                                               1200,
+                                               3000,
+                                               1800
+                                           ],
+                                           [
+                                               3000,
+                                               1200,
+                                               3600,
+                                               1800
+                                           ],
+                                           [
+                                               3600,
+                                               1200,
+                                               4200,
+                                               1800
+                                           ],
+                                           [
+                                               4200,
+                                               1200,
+                                               4800,
+                                               1800
+                                           ],
+                                           [
+                                               0,
+                                               1800,
+                                               600,
+                                               2400
+                                           ],
+                                           [
+                                               600,
+                                               1800,
+                                               1200,
+                                               2400
+                                           ],
+                                           [
+                                               1200,
+                                               1800,
+                                               1800,
+                                               2400
+                                           ],
+                                           [
+                                               1800,
+                                               1800,
+                                               2400,
+                                               2400
+                                           ],
+                                           [
+                                               2400,
+                                               1800,
+                                               3000,
+                                               2400
+                                           ],
+                                           [
+                                               3000,
+                                               1800,
+                                               3600,
+                                               2400
+                                           ],
+                                           [
+                                               3600,
+                                               1800,
+                                               4200,
+                                               2400
+                                           ],
+                                           [
+                                               4200,
+                                               1800,
+                                               4800,
+                                               2400
+                                           ],
+                                           [
+                                               0,
+                                               2400,
+                                               600,
+                                               3000
+                                           ],
+                                           [
+                                               600,
+                                               2400,
+                                               1200,
+                                               3000
+                                           ],
+                                           [
+                                               1200,
+                                               2400,
+                                               1800,
+                                               3000
+                                           ],
+                                           [
+                                               1800,
+                                               2400,
+                                               2400,
+                                               3000
+                                           ],
+                                           [
+                                               2400,
+                                               2400,
+                                               3000,
+                                               3000
+                                           ],
+                                           [
+                                               3000,
+                                               2400,
+                                               3600,
+                                               3000
+                                           ],
+                                           [
+                                               3600,
+                                               2400,
+                                               4200,
+                                               3000
+                                           ],
+                                           [
+                                               4200,
+                                               2400,
+                                               4800,
+                                               3000
+                                           ],
+                                           [
+                                               0,
+                                               3000,
+                                               600,
+                                               3600
+                                           ],
+                                           [
+                                               600,
+                                               3000,
+                                               1200,
+                                               3600
+                                           ],
+                                           [
+                                               1200,
+                                               3000,
+                                               1800,
+                                               3600
+                                           ],
+                                           [
+                                               1800,
+                                               3000,
+                                               2400,
+                                               3600
+                                           ],
+                                           [
+                                               2400,
+                                               3000,
+                                               3000,
+                                               3600
+                                           ],
+                                           [
+                                               3000,
+                                               3000,
+                                               3600,
+                                               3600
+                                           ],
+                                           [
+                                               3600,
+                                               3000,
+                                               4200,
+                                               3600
+                                           ],
+                                           [
+                                               4200,
+                                               3000,
+                                               4800,
+                                               3600
+                                           ],
+                                           [
+                                               0,
+                                               3600,
+                                               600,
+                                               4200
+                                           ],
+                                           [
+                                               600,
+                                               3600,
+                                               1200,
+                                               4200
+                                           ],
+                                           [
+                                               1200,
+                                               3600,
+                                               1800,
+                                               4200
+                                           ],
+                                           [
+                                               1800,
+                                               3600,
+                                               2400,
+                                               4200
+                                           ],
+                                           [
+                                               2400,
+                                               3600,
+                                               3000,
+                                               4200
+                                           ],
+                                           [
+                                               3000,
+                                               3600,
+                                               3600,
+                                               4200
+                                           ],
+                                           [
+                                               3600,
+                                               3600,
+                                               4200,
+                                               4200
+                                           ],
+                                           [
+                                               4200,
+                                               3600,
+                                               4800,
+                                               4200
+                                           ],
+                                           [
+                                               0,
+                                               4200,
+                                               600,
+                                               4800
+                                           ],
+                                           [
+                                               600,
+                                               4200,
+                                               1200,
+                                               4800
+                                           ],
+                                           [
+                                               1200,
+                                               4200,
+                                               1800,
+                                               4800
+                                           ],
+                                           [
+                                               1800,
+                                               4200,
+                                               2400,
+                                               4800
+                                           ],
+                                           [
+                                               2400,
+                                               4200,
+                                               3000,
+                                               4800
+                                           ],
+                                           [
+                                               3000,
+                                               4200,
+                                               3600,
+                                               4800
+                                           ],
+                                           [
+                                               3600,
+                                               4200,
+                                               4200,
+                                               4800
+                                           ],
+                                           [
+                                               4200,
+                                               4200,
+                                               4800,
+                                               4800
+                                           ]
+                                       ]
+                    }
+}

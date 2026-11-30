@@ -97,9 +97,13 @@ class RoadGeometry:
         shapes = [(rect, SIDEWALK_COLOR) for rect in self._surface(mask, half + self.sidewalk_width)]
         shapes += [(rect, ASPHALT_COLOR) for rect in self._surface(mask, half)]
         center = self.size // 2
-        if self.lane_count == 4:
+        if self.lane_count >= 4:
             # 중앙의 이중선과 양쪽 차로 경계 점선. 교차로 안은 비워 둔다.
-            for offset in (-half / 2, -2, 2, half / 2):
+            lane_width = self.road_width / self.lane_count
+            offsets = [-2, 2]
+            offsets += [sign * lane_width * i for sign in (-1, 1)
+                        for i in range(1, self.lane_count // 2)]
+            for offset in offsets:
                 solid = abs(offset) == 2
                 x = round(center + offset)
                 if mask == 3:

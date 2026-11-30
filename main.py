@@ -12,11 +12,14 @@ from game.core.display import set_fullscreen
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage', type=int, choices=(1, 2), default=1,
+    parser.add_argument('--stage', type=int, choices=(1, 2, 3), default=1,
                         help='개발용 스테이지 선택 화면의 초기 선택 단계')
     args = parser.parse_args()
     from game.config.stages import select_stage
     select_stage(args.stage)
+    if args.stage == 3:
+        from game.config.stages import _unlocked_stage_ids
+        _unlocked_stage_ids.add(3)
     open_canvas(settings.WINDOW_WIDTH, settings.WINDOW_HEIGHT, sync=True)
     try:
         if load_screen_mode() and not set_fullscreen(True):
