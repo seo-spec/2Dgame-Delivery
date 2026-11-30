@@ -114,12 +114,15 @@ class RoadGeometry:
                     for turns, bit in enumerate((1, 8, 4, 2)):
                         if not mask & bit:
                             continue
-                        start = center if mask in (4, 5) else round(center + half)
+                        # 횡단보도 바깥쪽에 5px 여백을 두고 종방향 차선을 시작한다.
+                        start = self.size - 17 if mask in (11, 15) else center
                         for y in range(start, self.size, 30):
                             rect = (x-1, y, x, min(self.size-1, y+(29 if solid else 13)))
                             shapes.append((self._rotate_rect(rect, turns), MARKING_COLOR))
-            if mask == 15:
-                for turns in range(4):
+            if mask in (11, 15):
+                for turns, bit in enumerate((1, 8, 4, 2)):
+                    if not mask & bit:
+                        continue
                     for x in range(round(center-half+6), round(center+half-6), 12):
                         stripe = (x, self.size-40, x+5, self.size-23)
                         shapes.append((self._rotate_rect(stripe, turns), MARKING_COLOR))
