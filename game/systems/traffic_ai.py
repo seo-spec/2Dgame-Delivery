@@ -489,8 +489,8 @@ class TrafficAI:
                 continue
             spec = vehicle.sprite_spec
             lift = 0
-            if vehicle.kind != 'motorcycle':
-                lift = 5 if vehicle.kind == 'bus' else 2
+            if vehicle.kind == 'car':
+                lift = 2
                 self._draw_vehicle_side(vehicle, sx, sy, angle, lift)
             vehicle.image.clip_composite_draw(*spec['clip'],angle-pi/2,'',round(sx),round(sy + lift),
                                                vehicle.width,vehicle.length)
@@ -509,13 +509,6 @@ class TrafficAI:
         for row in range(depth + 1):
             draw_line(round(cx - dx * half), round(cy - dy * half + lift - row),
                       round(cx + dx * half), round(cy + dy * half + lift - row), 54, 64, 68)
-        if vehicle.kind == 'bus' and depth >= 3:
-            for index in range(7):
-                start = -half + (index + 0.1) * 2 * half / 7
-                end = start + 1.5 * half / 7
-                for row in range(1, depth - 1):
-                    draw_line(round(cx + dx * start), round(cy + dy * start + lift - row),
-                              round(cx + dx * end), round(cy + dy * end + lift - row), 117, 173, 178)
 
     def close(self):
         self.commuters = None
