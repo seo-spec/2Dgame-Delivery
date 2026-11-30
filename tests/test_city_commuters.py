@@ -82,6 +82,16 @@ class CommuterTests(unittest.TestCase):
                     if not p.active or p.state=='queue':
                         break
                 self.assertEqual(p.state,'queue' if spec['role']=='boarding' else 'hidden')
+                if spec.get('alternate'):
+                    self.assertTrue(p.reversed_trip)
+                    self.assertTrue(p.begin(obstacles,model,(750,520),18))
+                    for _ in range(1200):
+                        p.advance(.05,model,obstacles,(750,520),(750,520),18)
+                        if not p.active:
+                            break
+                    self.assertEqual(p.state,'hidden')
+                    self.assertFalse(p.reversed_trip)
+                    self.assertEqual((p.x,p.y),net.nearest(spec['source']))
 
     def test_queue_boards_in_order_then_allows_alighting(self):
         front=Commuter({**self.spec,'id':'front','role':'boarding','initial_queue':True,
@@ -112,6 +122,18 @@ class CommuterTests(unittest.TestCase):
         self.assertEqual(fresh.destination,(160,32))
         self.assertNotEqual(fresh.queue_slot,waiting.queue_slot)
         self.assertNotIn((128,32),fresh.path)
+
+    def test_remote_store_runs_independently_of_station_and_bus(self):
+        station=Commuter(self.spec,None,self.net)
+        self.assertTrue(station.begin([],self.map,(450,450),18))
+        other_net=WalkingNetwork((256,32,448,128),self.map,[])
+        store=Commuter({**self.spec,'id':'store','role':'store','source':[288,32],
+                       'destination':[384,32]},None,other_net)
+        manager=CityCommuters(self.map,[station,store])
+        bus=SimpleNamespace(kind='bus',dwell_remaining=2,speed=0,pose=(32,0,0),circles=lambda:())
+        manager.advance(.05,[bus],[],[],(450,450),(450,450),18)
+        self.assertTrue(station.active)
+        self.assertTrue(store.active)
 
 
 if __name__=='__main__':

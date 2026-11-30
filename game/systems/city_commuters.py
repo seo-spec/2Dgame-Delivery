@@ -12,6 +12,7 @@ class Commuter(Pedestrian):
         self.timer = spec.get('delay',0)
         self.opacity = 0.0
         self.active = False
+        self.reversed_trip = False
         self.queue_slot = None
         if spec.get('initial_queue'):
             point = network.nearest(spec['destination'])
@@ -29,13 +30,14 @@ class Commuter(Pedestrian):
         return super().circles() if self.active else ()
 
     def begin(self, obstacles, road_map, player_end, player_radius, destination_override=None):
-        source = self.network.nearest(self.spec['source'])
-        destination_port = destination_override or self.spec['destination']
+        source_port = self.spec['destination'] if self.reversed_trip else self.spec['source']
+        source = self.network.nearest(source_port)
+        destination_port = destination_override or (self.spec['source'] if self.reversed_trip else self.spec['destination'])
         destination = self.network.nearest(destination_port)
         if source is None or destination is None or source==destination:
             return False
         if any(hypot(node[0]-port[0],node[1]-port[1])>20 for node,port in
-               ((source,self.spec['source']),(destination,destination_port))):
+               ((source,source_port),(destination,destination_port))):
             return False  # 문이 막혔을 때 다른 위치에서 나타나는 것으로 덮지 않는다.
         if (hypot(source[0]-player_end[0],source[1]-player_end[1])<player_radius+16
                 or not is_circle_path_clear(*source,*source,10,obstacles,(road_map.width,road_map.height))):
@@ -83,6 +85,8 @@ class Commuter(Pedestrian):
                     self.state = 'hidden'
                     self.queue_slot = None
                     self.timer = self.spec.get('interval',24)
+                    if self.spec.get('alternate'):
+                        self.reversed_trip = not self.reversed_trip
             return
         if self.state=='queue':
             self.velocity = (0.0,0.0)
@@ -138,7 +142,8 @@ class CityCommuters:
             others = [c for v in vehicles for c in v.circles()]
             others.extend(c for p in self.people if p is not person for c in p.circles())
             obstacles = (*static,*hazards,*others)
-            walking = any(p is not person and p.active and p.state in ('walking','emerging','entering')
+            walking = any(p is not person and p.network is person.network and p.active
+                          and p.state in ('walking','emerging','entering')
                           for p in self.people)
             role = person.spec['role']
             claimed = {p.queue_slot for p in self.people if p is not person and p.active
@@ -165,7 +170,7 @@ class CityCommuters:
                     if bus is not None and bus.dwell_remaining>.7 and not self.alighted:
                         if person.begin(obstacles,self.road_map,player_end,player_radius):
                             self.alighted = True
-                elif bus is None and not walking:
+                elif not walking and (role=='store' or bus is None):
                     if role=='boarding':
                         free = next((slot for slot in self.queue_slots if slot not in claimed),None)
                         if free is not None:

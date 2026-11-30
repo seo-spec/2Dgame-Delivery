@@ -1000,6 +1000,81 @@
           2117
         ]
       ]
+    },
+    {
+      "id": "s2_store_station_block",
+      "role": "store",
+      "building_id": "s2_block_14",
+      "source": [
+        2550,
+        2088
+      ],
+      "destination": [
+        2250,
+        2088
+      ],
+      "walk_bounds": [
+        2110,
+        2030,
+        2690,
+        2110
+      ],
+      "walk_areas": [],
+      "variant": 0,
+      "speed": 30,
+      "delay": 4,
+      "interval": 22,
+      "alternate": true
+    },
+    {
+      "id": "s2_store_east_block",
+      "role": "store",
+      "building_id": "s2_block_05",
+      "source": [
+        3150,
+        888
+      ],
+      "destination": [
+        3450,
+        888
+      ],
+      "walk_bounds": [
+        3020,
+        868,
+        3580,
+        910
+      ],
+      "walk_areas": [],
+      "variant": 1,
+      "speed": 30,
+      "delay": 9,
+      "interval": 28,
+      "alternate": true
+    },
+    {
+      "id": "s2_store_north_block",
+      "role": "store",
+      "building_id": "s2_block_07",
+      "source": [
+        1120,
+        2984
+      ],
+      "destination": [
+        1350,
+        2688
+      ],
+      "walk_bounds": [
+        1040,
+        2664,
+        1472,
+        2984
+      ],
+      "walk_areas": [],
+      "variant": 0,
+      "speed": 30,
+      "delay": 15,
+      "interval": 32,
+      "alternate": true
     }
   ]
 }
