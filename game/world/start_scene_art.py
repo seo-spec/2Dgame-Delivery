@@ -157,6 +157,25 @@ def load_compact_image(filename, size, asset_dir=ASSET_DIR):
                 detail = sdl.SDL_Rect(x1, y1, x2 - x1, y2 - y1)
                 if sdl.SDL_BlitScaled(source, detail, surface, target_rect(rect)) != 0:
                     raise OSError(f'v2 지붕 설비 합성 실패: {filename}')
+        sign = frame.get('sign')
+        if sign:
+            from game.config.fonts import FONT_PATH
+            font = pico.TTF_OpenFont(str(FONT_PATH).encode('utf-8'), sign['font_size'])
+            if font:
+                try:
+                    label = pico.TTF_RenderUTF8_Blended(
+                        font, sign['text'].encode('utf-8'), pico.SDL_Color(34, 52, 58, 255))
+                    if label:
+                        try:
+                            cx, cy = sign['center']
+                            w, h = label.contents.w, label.contents.h
+                            dest = sdl.SDL_Rect(round(cx * size[0] / reference_w - w / 2),
+                                                round(cy * size[1] / reference_h - h / 2), w, h)
+                            sdl.SDL_BlitSurface(label, None, surface, dest)
+                        finally:
+                            sdl.SDL_FreeSurface(label)
+                finally:
+                    pico.TTF_CloseFont(font)
         texture = sdl.SDL_CreateTextureFromSurface(pico.renderer, surface)
         if not texture:
             raise OSError(f'v2 이미지 전송 실패: {filename}')
