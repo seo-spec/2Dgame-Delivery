@@ -1,4 +1,9 @@
 {
+    "stage3_downtown.png": {
+        "source_rect": [0, 0, 1448, 1086],
+        "reference_rect": [0, 0, 320, 240],
+        "reference_size": [320, 240]
+    },
     "stage2_market_v1.png":  {
                                  "reference_rect":  [
                                                         0,

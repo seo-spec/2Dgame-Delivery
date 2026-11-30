@@ -61,10 +61,11 @@ def unlock_next_stage(stage):
 
 
 def toggle_stage_two_lock():
-    if 2 in _unlocked_stage_ids:
-        _unlocked_stage_ids.remove(2)
+    targets = {stage_id for stage_id, stage in STAGES.items() if stage_id > 1 and stage.ready}
+    if targets.issubset(_unlocked_stage_ids):
+        _unlocked_stage_ids.difference_update(targets)
     else:
-        _unlocked_stage_ids.add(2)
+        _unlocked_stage_ids.update(targets)
     return is_stage_unlocked(2)
 
 

@@ -33,7 +33,8 @@ def init():
         background=load_compact_image('city_background_v1.png',(1280,720),ASSET_DIR)
     except OSError:
         background=None
-    for stage_id,name in ((1,'stage1_neighborhood_v1.png'),(2,'stage2_market_v1.png')):
+    for stage_id,name in ((1,'stage1_neighborhood_v1.png'),(2,'stage2_market_v1.png'),
+                          (3,'stage3_downtown.png')):
         try:
             previews[stage_id]=load_compact_image(name,(320,240),ASSET_DIR)
         except OSError:
@@ -114,7 +115,7 @@ def handle_events():
         if event.type==SDL_KEYDOWN and not getattr(event,'repeat',0):
             if event.key==SDLK_1:
                 opened=toggle_stage_two_lock()
-                error='치트: 2스테이지 '+('잠금 해제' if opened else '잠금')
+                error='치트: 2·3스테이지 '+('잠금 해제' if opened else '잠금')
                 continue
             if event.key==SDLK_ESCAPE:
                 back();return
@@ -194,5 +195,5 @@ def draw():
                 else '1스테이지 클리어 후 해제' if ready else '다음 배달 구역을 준비하고 있어요')
         font.draw(left+16,bottom+30,detail,MUTED,max_width=right-left-32)
     font.draw(136,92,error or '← → 선택 · Enter 시작 · 카드 클릭으로 시작',AMBER if error else CREAM,max_width=width-272)
-    font.draw(136,60,'치트 1: 2스테이지 잠금 / 해제',MUTED,max_width=width-272)
+    font.draw(136,60,'치트 1: 2·3스테이지 잠금 / 해제',MUTED,max_width=width-272)
     update_canvas()
