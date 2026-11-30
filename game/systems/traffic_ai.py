@@ -420,7 +420,9 @@ class TrafficAI:
                 vehicle.dwell_remaining=max(0.0,vehicle.dwell_remaining-dt)
                 plans.append((vehicle,vehicle.distance,0.0,'정류장 대기'))
                 continue
-            lookahead = vehicle.speed**2 / (2*BRAKING) + vehicle.max_speed*.4 + vehicle.length + GAP
+            # 검사 원들이 차체 앞끝까지 이미 포함한다. 중심 이동 거리에
+            # 차체 전체 길이를 다시 더하지 않고 제동 거리와 반응 여유를 사용한다.
+            lookahead = vehicle.speed**2 / (2*BRAKING) + vehicle.max_speed*.4 + GAP
             x, y, _ = vehicle.pose
             reach = lookahead + vehicle.length + 64
             others = [c
