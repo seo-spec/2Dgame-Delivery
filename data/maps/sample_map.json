@@ -270,30 +270,11 @@
     {"id": "delivery_candidate_apartment_3150_2550", "asset": "apartment", "position": [3150, 2550], "size": [280, 280], "delivery_zone": {"offset": [0, -200], "size": [180, 90]}, "collision": {"offset": [0, -3], "size": [246, 182]}}
   ],
   "density_props": [
-    {"id":"density_city_utility_cabinet_002","asset":"utility_cabinet","position":[934,790],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
     {"id":"density_city_cargo_pallet_003","asset":"cargo_pallet","position":[920,336],"size":[88,56],"collision":{"offset":[0,-4],"size":[72,40]}},
-    {"id":"density_city_utility_cabinet_004","asset":"utility_cabinet","position":[150,850],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
     {"id":"density_city_cargo_pallet_005","asset":"cargo_pallet","position":[1450,1776],"size":[88,56],"collision":{"offset":[0,-4],"size":[72,40]}},
-    {"id":"density_city_utility_cabinet_006","asset":"utility_cabinet","position":[1620,1768],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_007","asset":"utility_cabinet","position":[2402,1158],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
     {"id":"density_city_cargo_pallet_008","asset":"cargo_pallet","position":[1650,266],"size":[88,56],"collision":{"offset":[0,-4],"size":[72,40]}},
-    {"id":"density_city_utility_cabinet_009","asset":"utility_cabinet","position":[1498,258],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_010","asset":"utility_cabinet","position":[2932,34],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_011","asset":"utility_cabinet","position":[3306,150],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_013","asset":"utility_cabinet","position":[306,2072],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_016","asset":"utility_cabinet","position":[1506,2072],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_018","asset":"utility_cabinet","position":[2406,2072],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_021","asset":"utility_cabinet","position":[3014,1778],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
     {"id":"density_city_cargo_pallet_022","asset":"cargo_pallet","position":[3450,566],"size":[88,56],"collision":{"offset":[0,-4],"size":[72,40]}},
-    {"id":"density_city_utility_cabinet_023","asset":"utility_cabinet","position":[3532,334],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_024","asset":"utility_cabinet","position":[3450,1164],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_027","asset":"utility_cabinet","position":[3536,2116],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_030","asset":"utility_cabinet","position":[364,2416],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_031","asset":"utility_cabinet","position":[898,2658],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_033","asset":"utility_cabinet","position":[1864,2416],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_cargo_pallet_034","asset":"cargo_pallet","position":[2932,2434],"size":[88,56],"collision":{"offset":[0,-4],"size":[72,40]}},
-    {"id":"density_city_utility_cabinet_035","asset":"utility_cabinet","position":[2698,2658],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}},
-    {"id":"density_city_utility_cabinet_036","asset":"utility_cabinet","position":[3322,2550],"size":[64,48],"collision":{"offset":[0,-4],"size":[48,32]}}
+    {"id":"density_city_cargo_pallet_034","asset":"cargo_pallet","position":[2932,2434],"size":[88,56],"collision":{"offset":[0,-4],"size":[72,40]}}
   ],
   "props": [
     {"asset": "tree", "position": [900, 600], "size": [110, 110], "sway": {"period": 5.6, "phase": 0.0, "sway_pixels": 1.0}, "collision": {"offset": [0, 0], "size": [92, 92]}},

@@ -2997,28 +2997,6 @@
   ],
   "props": [
     {
-      "id": "s2_cabinet",
-      "asset": "utility_cabinet",
-      "position": [
-        1550,
-        1760
-      ],
-      "size": [
-        64,
-        48
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          54,
-          38
-        ]
-      }
-    },
-    {
       "id": "s2_depot_work_0",
       "asset": "cargo_pallet",
       "position": [
@@ -3083,29 +3061,6 @@
         "size": [
           24,
           24
-        ]
-      },
-      "group": "depot_work"
-    },
-    {
-      "id": "s2_depot_work_3",
-      "asset": "utility_cabinet",
-      "position": [
-        920,
-        940
-      ],
-      "size": [
-        64,
-        48
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          54,
-          38
         ]
       },
       "group": "depot_work"
@@ -3180,29 +3135,6 @@
       "group": "market_south"
     },
     {
-      "id": "s2_market_south_3",
-      "asset": "utility_cabinet",
-      "position": [
-        2350,
-        875
-      ],
-      "size": [
-        64,
-        48
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          54,
-          38
-        ]
-      },
-      "group": "market_south"
-    },
-    {
       "id": "s2_market_south_4",
       "asset": "cargo_pallet",
       "position": [
@@ -3267,29 +3199,6 @@
         "size": [
           90,
           22
-        ]
-      },
-      "group": "market_rest"
-    },
-    {
-      "id": "s2_market_rest_1",
-      "asset": "utility_cabinet",
-      "position": [
-        1450,
-        1820
-      ],
-      "size": [
-        64,
-        48
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          54,
-          38
         ]
       },
       "group": "market_rest"
@@ -3405,29 +3314,6 @@
         "size": [
           32,
           30
-        ]
-      },
-      "group": "north_services"
-    },
-    {
-      "id": "s2_north_services_2",
-      "asset": "utility_cabinet",
-      "position": [
-        2350,
-        2740
-      ],
-      "size": [
-        64,
-        48
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          54,
-          38
         ]
       },
       "group": "north_services"
@@ -3614,28 +3500,6 @@
       }
     },
     {
-      "id": "s2_station_cabinet",
-      "asset": "utility_cabinet",
-      "position": [
-        1830,
-        2370
-      ],
-      "size": [
-        64,
-        48
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          54,
-          38
-        ]
-      }
-    },
-    {
       "id": "s2_life_detail_0",
       "asset": "cargo_pallet",
       "position": [
@@ -3724,28 +3588,6 @@
       }
     },
     {
-      "id": "s2_life_detail_5",
-      "asset": "utility_cabinet",
-      "position": [
-        3990,
-        2400
-      ],
-      "size": [
-        64,
-        48
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          54,
-          38
-        ]
-      }
-    },
-    {
       "id": "s2_life_detail_6",
       "asset": "bench",
       "position": [
@@ -3808,28 +3650,6 @@
         "size": [
           76,
           44
-        ]
-      }
-    },
-    {
-      "id": "s2_life_detail_9",
-      "asset": "utility_cabinet",
-      "position": [
-        270,
-        2050
-      ],
-      "size": [
-        64,
-        48
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          54,
-          38
         ]
       }
     },
