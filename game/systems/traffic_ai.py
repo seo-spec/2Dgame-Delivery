@@ -1,6 +1,6 @@
 """2단계의 직선/원호 경로 주행, 실제 신호와 장애물 대기. 외부 AI 의존성 없음."""
 from dataclasses import dataclass, field
-from math import atan2, cos, sin, hypot, pi, radians, ceil, isfinite
+from math import atan2, cos, sin, hypot, pi, radians, ceil, floor, isfinite
 import json
 from pathlib import Path
 from importlib import import_module
@@ -393,7 +393,13 @@ class TrafficAI:
         self.clock += dt
         junction_limits = self._reserve_junctions()
         self.previous_circles = {v.obstacle_id:v.circles() for v in self.actors}
-        snapshot = self.obstacles
+        # 같은 분할 프레임의 원형 충돌체를 한 번 만들고 공간별로 공유한다.
+        buckets = {}
+        cell_size = 256
+        for circles in self.previous_circles.values():
+            for circle in circles:
+                key = (floor(circle.x/cell_size), floor(circle.y/cell_size))
+                buckets.setdefault(key, []).append(circle)
         hazards = tuple(item if isinstance(item, CircleObstacle) else
                         CircleObstacle(item.x,item.y,item.radius,-item.creation_id)
                         for item in meteors)
@@ -404,7 +410,13 @@ class TrafficAI:
                 plans.append((vehicle,vehicle.distance,0.0,'정류장 대기'))
                 continue
             lookahead = vehicle.speed**2 / (2*BRAKING) + vehicle.max_speed*.4 + vehicle.length + GAP
-            others = [c for c in snapshot if c.obstacle_id != vehicle.obstacle_id]
+            x, y, _ = vehicle.pose
+            reach = lookahead + vehicle.length + 64
+            others = [c
+                      for bx in range(floor((x-reach)/cell_size), floor((x+reach)/cell_size)+1)
+                      for by in range(floor((y-reach)/cell_size), floor((y+reach)/cell_size)+1)
+                      for c in buckets.get((bx, by), ())
+                      if c.obstacle_id != vehicle.obstacle_id]
             gap, reason = self._obstacle_gap(vehicle,lookahead,(*static,*hazards,*others),
                                               player_start,player_end,player_radius)
             if junction_limits.get(vehicle.obstacle_id,float('inf')) <= gap:

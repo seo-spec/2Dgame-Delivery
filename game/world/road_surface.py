@@ -1,6 +1,6 @@
 ﻿"""도로 사각형 합집합의 월드 좌표 판정. 렌더러나 화면 색상에 의존하지 않는다."""
 
-from math import isfinite, sqrt
+from math import isfinite, sqrt, floor
 
 
 def access_road_bounds(path):
@@ -21,12 +21,24 @@ class RoadSurface:
 
     def __init__(self, rectangles):
         self.rectangles = tuple(rectangles)
+        self._cells = {}
+        for rect in self.rectangles:
+            left, bottom, right, top = rect
+            for x in range(floor(left/256), floor(right/256)+1):
+                for y in range(floor(bottom/256), floor(top/256)+1):
+                    self._cells.setdefault((x, y), []).append(rect)
+
+    def _nearby(self, left, bottom, right, top):
+        return {rect
+                for x in range(floor(left/256), floor(right/256)+1)
+                for y in range(floor(bottom/256), floor(top/256)+1)
+                for rect in self._cells.get((x, y), ())}
 
     def contains_point(self, x, y):
         if not (isfinite(x) and isfinite(y)):
             return False
         return any(left <= x <= right and bottom <= y <= top
-                   for left, bottom, right, top in self.rectangles)
+                   for left, bottom, right, top in self._cells.get((floor(x/256), floor(y/256)), ()))
 
     def contains_circle(self, x, y, radius):
         """원 둘레 표본이 아닌 전체 원판의 포함을 수평 띠별로 검사한다.
@@ -38,13 +50,14 @@ class RoadSurface:
             return False
         if radius == 0:
             return self.contains_point(x, y)
+        nearby = self._nearby(x-radius, y-radius, x+radius, y+radius)
         # 직선 도로 사각형 하나가 원 전체를 포함하면 띠별 합집합 계산을 생략한다.
         if any(left <= x-radius and right >= x+radius
                and bottom <= y-radius and top >= y+radius
-               for left, bottom, right, top in self.rectangles):
+               for left, bottom, right, top in nearby):
             return True
         low, high = y - radius, y + radius
-        rectangles = [rect for rect in self.rectangles
+        rectangles = [rect for rect in nearby
                       if rect[0] <= x + radius and rect[2] >= x - radius
                       and rect[1] < high and rect[3] > low]
         cuts = sorted({low, high} | {max(low, min(high, edge))
