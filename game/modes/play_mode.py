@@ -367,9 +367,11 @@ def handle_events():
 
 
 def complete_all_deliveries():
-    """F4 치트: 수령한 화물을 현재 시간·내구도로 한 번씩 정산한다."""
+    """F4 치트: 현재 단계의 모든 수령 화물을 현재 시간·내구도로 한 번씩 정산한다."""
     global total_revenue
     if not controller.can_deliver():
+        if controller.state == StageState.WAITING:
+            print('[전체 배송 치트] 배달소에서 Space로 화물을 수령한 뒤 F4를 누르세요.')
         return
     completed = 0
     for house in delivery_houses:
@@ -384,7 +386,9 @@ def complete_all_deliveries():
             completed += 1
     controller.evaluate(delivery_houses, total_revenue, motorcycle.cargo_list)
     meteor_system.sync_stage(controller.state)
-    print(f'[전체 배송 치트] 완료={completed}개, 누적 수익={total_revenue}원')
+    print(f'[전체 배송 치트] 신규={completed}개, '
+          f'전체={sum(h.delivered for h in delivery_houses)}/{len(delivery_houses)}개, '
+          f'누적 수익={total_revenue}원')
 
 
 def update():
