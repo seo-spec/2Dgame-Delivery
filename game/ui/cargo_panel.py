@@ -46,7 +46,11 @@ class CargoPanel:
             self._box(x, bottom + 2, end, top - 2, border)
             self._box(x + 2, bottom + 2, end - 2, top - 2, PANEL)
             self._box(x + 4, top - 4, end - 4, top - 2, HIGHLIGHT)
-            self.font.draw(x + 10, 102, house.label.removesuffix('집'), CREAM, max_width=50)
+            # 전체 이름을 50px로 압축하면 한글 획이 뭉개진다.
+            # 화물 ID의 고정 순서로 미니맵·우측 목록과 같은 짧은 식별자를 쓴다.
+            suffix = house.cargo_id.rsplit('_', 1)[-1]
+            identifier = chr(64 + int(suffix)) if suffix.isdigit() and 1 <= int(suffix) <= 26 else house.label[:1]
+            self.font.draw(x + 10, 102, identifier, CREAM)
             self.label_font.draw(x + 70, 102, status, color, max_width=end - x - 80)
 
             cargo_type = cargo.cargo_type if cargo is not None else None
