@@ -53,6 +53,11 @@
       160
     ]
   },
+  "market_station_v2.png": {
+    "reference_size": [560, 320],
+    "reference_rect": [0, 11, 560, 297],
+    "source_rect": [15, 84, 1699, 778]
+  },
   "market_station_v1.png": {
     "reference_rect": [
       0,

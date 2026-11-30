@@ -1880,7 +1880,7 @@
         560,
         320
       ],
-      "resource": "assets/images/stage2_city/market_station_v1.png",
+      "resource": "assets/images/stage2_city/market_station_v2.png",
       "collision": {
         "offset": [
           0,
@@ -2997,28 +2997,6 @@
   ],
   "props": [
     {
-      "id": "s2_locker",
-      "asset": "parcel_locker",
-      "position": [
-        570,
-        870
-      ],
-      "size": [
-        96,
-        56
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          84,
-          44
-        ]
-      }
-    },
-    {
       "id": "s2_cabinet",
       "asset": "utility_cabinet",
       "position": [
@@ -3432,29 +3410,6 @@
       "group": "north_services"
     },
     {
-      "id": "s2_north_services_1",
-      "asset": "parcel_locker",
-      "position": [
-        1650,
-        2750
-      ],
-      "size": [
-        96,
-        56
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          84,
-          44
-        ]
-      },
-      "group": "north_services"
-    },
-    {
       "id": "s2_north_services_2",
       "asset": "utility_cabinet",
       "position": [
@@ -3615,28 +3570,6 @@
       }
     },
     {
-      "id": "s2_station_locker",
-      "asset": "parcel_locker",
-      "position": [
-        1180,
-        2420
-      ],
-      "size": [
-        96,
-        56
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          84,
-          44
-        ]
-      }
-    },
-    {
       "id": "s2_station_bench_w",
       "asset": "bench",
       "position": [
@@ -3787,28 +3720,6 @@
         "size": [
           32,
           30
-        ]
-      }
-    },
-    {
-      "id": "s2_life_detail_4",
-      "asset": "parcel_locker",
-      "position": [
-        3900,
-        2400
-      ],
-      "size": [
-        96,
-        56
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          84,
-          44
         ]
       }
     },
