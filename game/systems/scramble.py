@@ -11,17 +11,9 @@ class Scramble:
         self.started = False
         self.people = []
         self.images = [load_npc_sheet('commuter', i) for i in range(2)]
-        self.park_people = [
-            Walker((x, 1780), (x, 2380), self.images[i%2])
-            for i,x in enumerate((1800,1840,1880,1920,2240,2280,2320,2360))]
 
     def advance(self, dt, player, radius, obstacles):
         self.elapsed += dt
-        for person in self.park_people:
-            if not person.active:
-                person.end, person.origin = person.origin, person.end
-                person.active = True
-            person.advance(dt,player,radius,obstacles)
         phase = self.elapsed % 56
         occupied = any(2440 < v.pose[0] < 2960 and 2440 < v.pose[1] < 2960
                        for v in self.traffic.vehicles)
@@ -44,7 +36,7 @@ class Scramble:
             signal.state = signal.state_at(self.elapsed)
 
     def draw(self, camera):
-        for p in (*self.people, *self.park_people):
+        for p in self.people:
             p.draw(camera)
 
 class Walker:

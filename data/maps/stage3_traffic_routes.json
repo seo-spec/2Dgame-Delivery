@@ -1884,5 +1884,190 @@
       ]
     }
   ],
-  "pedestrian_journeys": []
+  "pedestrian_journeys": [
+    {
+      "id": "s3_visitor_0",
+      "role": "store",
+      "source": [
+        3150,
+        1742
+      ],
+      "destination": [
+        3550,
+        1742
+      ],
+      "walk_bounds": [
+        3054,
+        1646,
+        3646,
+        1838
+      ],
+      "variant": 0,
+      "speed": 25,
+      "delay": 3,
+      "interval": 18,
+      "alternate": true
+    },
+    {
+      "id": "s3_visitor_1",
+      "role": "store",
+      "source": [
+        3150,
+        2142
+      ],
+      "destination": [
+        3550,
+        2142
+      ],
+      "walk_bounds": [
+        3054,
+        2046,
+        3646,
+        2238
+      ],
+      "variant": 1,
+      "speed": 27,
+      "delay": 7,
+      "interval": 21,
+      "alternate": true
+    },
+    {
+      "id": "s3_visitor_2",
+      "role": "store",
+      "source": [
+        300,
+        152
+      ],
+      "destination": [
+        670,
+        152
+      ],
+      "walk_bounds": [
+        204,
+        56,
+        766,
+        248
+      ],
+      "variant": 0,
+      "speed": 29,
+      "delay": 11,
+      "interval": 24,
+      "alternate": true
+    },
+    {
+      "id": "s3_visitor_3",
+      "role": "store",
+      "source": [
+        1040,
+        152
+      ],
+      "destination": [
+        1410,
+        152
+      ],
+      "walk_bounds": [
+        944,
+        56,
+        1506,
+        248
+      ],
+      "variant": 1,
+      "speed": 31,
+      "delay": 15,
+      "interval": 27,
+      "alternate": true
+    },
+    {
+      "id": "s3_visitor_4",
+      "role": "store",
+      "source": [
+        1780,
+        152
+      ],
+      "destination": [
+        2150,
+        152
+      ],
+      "walk_bounds": [
+        1684,
+        56,
+        2246,
+        248
+      ],
+      "variant": 0,
+      "speed": 25,
+      "delay": 19,
+      "interval": 30,
+      "alternate": true
+    },
+    {
+      "id": "s3_visitor_5",
+      "role": "store",
+      "source": [
+        2520,
+        152
+      ],
+      "destination": [
+        2890,
+        152
+      ],
+      "walk_bounds": [
+        2424,
+        56,
+        2986,
+        248
+      ],
+      "variant": 1,
+      "speed": 27,
+      "delay": 23,
+      "interval": 33,
+      "alternate": true
+    },
+    {
+      "id": "s3_visitor_6",
+      "role": "store",
+      "source": [
+        3260,
+        152
+      ],
+      "destination": [
+        3630,
+        152
+      ],
+      "walk_bounds": [
+        3164,
+        56,
+        3726,
+        248
+      ],
+      "variant": 0,
+      "speed": 29,
+      "delay": 27,
+      "interval": 36,
+      "alternate": true
+    },
+    {
+      "id": "s3_visitor_7",
+      "role": "store",
+      "source": [
+        4000,
+        152
+      ],
+      "destination": [
+        4370,
+        152
+      ],
+      "walk_bounds": [
+        3904,
+        56,
+        4466,
+        248
+      ],
+      "variant": 1,
+      "speed": 31,
+      "delay": 31,
+      "interval": 39,
+      "alternate": true
+    }
+  ]
 }

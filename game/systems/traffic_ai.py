@@ -304,7 +304,7 @@ class TrafficAI:
 
     @property
     def actors(self):
-        walkers = (*self.scramble.people, *self.scramble.park_people) if self.scramble is not None else ()
+        walkers = self.scramble.people if self.scramble is not None else ()
         return (*self.vehicles,*(p for p in self.pedestrians if p.active),*walkers)
 
     @property
