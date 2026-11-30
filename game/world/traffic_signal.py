@@ -29,10 +29,16 @@ class TrafficSignal:
         return None
 
     def update(self):
-        self.elapsed = (self.elapsed + game_framework.frame_time) % (self.GREEN_DURATION * 2)
+        period = 56 if getattr(self, 'scramble', False) else self.GREEN_DURATION * 2
+        self.elapsed = (self.elapsed + game_framework.frame_time) % period
         self.state = self.state_at(self.elapsed)
 
     def state_at(self, elapsed):
+        if getattr(self, 'scramble', False):
+            phase = elapsed % 56
+            if phase >= 16 or getattr(self, 'scramble_hold', False):
+                return 'red'
+            return 'green' if (phase < 8) == (self.axis == 'horizontal') else 'red'
         horizontal_green = elapsed % (self.GREEN_DURATION * 2) < self.GREEN_DURATION
         green = horizontal_green if self.axis == 'horizontal' else not horizontal_green
         return 'green' if green else 'red'

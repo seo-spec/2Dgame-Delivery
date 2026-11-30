@@ -1,910 +1,1376 @@
-{"traffic_routes_file": "data/maps/stage3_traffic_routes.json",
-    "stage_id":  3,
-    "district":  "중앙 상업 지구",
-    "tile_size":  600,
-    "road_width_ratio":  0.6666666666666666,
-    "lane_count":  8,
-    "spawn":  [
-                  1500,
-                  1250
-              ],
-    "road_segments":  [
-                          [
-                              [
-                                  1,
-                                  1
-                              ],
-                              [
-                                  6,
-                                  1
-                              ]
-                          ],
-                          [
-                              [
-                                  6,
-                                  1
-                              ],
-                              [
-                                  6,
-                                  6
-                              ]
-                          ],
-                          [
-                              [
-                                  6,
-                                  6
-                              ],
-                              [
-                                  1,
-                                  6
-                              ]
-                          ],
-                          [
-                              [
-                                  1,
-                                  6
-                              ],
-                              [
-                                  1,
-                                  1
-                              ]
-                          ],
-                          [
-                              [
-                                  1,
-                                  4
-                              ],
-                              [
-                                  6,
-                                  4
-                              ]
-                          ],
-                          [
-                              [
-                                  4,
-                                  1
-                              ],
-                              [
-                                  4,
-                                  6
-                              ]
-                          ]
-                      ],
-    "buildings":  [
-                      {
-                          "id":  "delivery_depot",
-                          "asset":  "delivery_depot",
-                          "position":  [
-                                           1500,
-                                           1450
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage1_oblique/depot.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "pickup_zone":  {
-                                              "offset":  [
-                                                             0,
-                                                             -200
-                                                         ],
-                                              "size":  [
-                                                           120,
-                                                           64
-                                                       ]
-                                          }
-                      },
-                      {
-                          "id":  "s3_delivery_0",
-                          "asset":  "shop",
-                          "position":  [
-                                           2100,
-                                           1450
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/retail.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "서쪽 상점",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      },
-                      {
-                          "id":  "s3_delivery_1",
-                          "asset":  "shop",
-                          "position":  [
-                                           3300,
-                                           1450
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/retail.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "남쪽 식당",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      },
-                      {
-                          "id":  "s3_delivery_2",
-                          "asset":  "apartment",
-                          "position":  [
-                                           1500,
-                                           3250
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/office.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "서부 사무실",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      },
-                      {
-                          "id":  "s3_delivery_3",
-                          "asset":  "shop",
-                          "position":  [
-                                           2100,
-                                           3250
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/department.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "중앙 백화점",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      },
-                      {
-                          "id":  "s3_delivery_4",
-                          "asset":  "apartment",
-                          "position":  [
-                                           3300,
-                                           3250
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/subway.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "중앙 지하철역",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      },
-                      {
-                          "id":  "s3_delivery_5",
-                          "asset":  "shop",
-                          "position":  [
-                                           3900,
-                                           3250
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/retail.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "동쪽 상점",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      },
-                      {
-                          "id":  "s3_delivery_6",
-                          "asset":  "apartment",
-                          "position":  [
-                                           1500,
-                                           4450
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/office.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "북쪽 주거동",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      },
-                      {
-                          "id":  "s3_delivery_7",
-                          "asset":  "shop",
-                          "position":  [
-                                           3300,
-                                           4450
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/retail.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "북쪽 상점",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      },
-                      {
-                          "id":  "s3_delivery_8",
-                          "asset":  "apartment",
-                          "position":  [
-                                           3900,
-                                           4450
-                                       ],
-                          "size":  [
-                                       320,
-                                       320
-                                   ],
-                          "resource":  "assets/images/stage3_city/office.png",
-                          "collision":  {
-                                            "offset":  [
-                                                           0,
-                                                           0
-                                                       ],
-                                            "size":  [
-                                                         280,
-                                                         280
-                                                     ]
-                                        },
-                          "delivery_label":  "동부 사무실",
-                          "required_delivery":  true,
-                          "delivery_zone":  {
-                                                "offset":  [
-                                                               0,
-                                                               -200
-                                                           ],
-                                                "size":  [
-                                                             100,
-                                                             64
-                                                         ]
-                                            }
-                      }
-                  ],
-    "props":  [
-
-              ],
-    "access_paths":  [
-                         {
-                             "bounds":  [
-                                            1436,
-                                            1055,
-                                            1564,
-                                            1310
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            2036,
-                                            1055,
-                                            2164,
-                                            1310
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            3236,
-                                            1055,
-                                            3364,
-                                            1310
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            1436,
-                                            2855,
-                                            1564,
-                                            3110
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            2036,
-                                            2855,
-                                            2164,
-                                            3110
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            3236,
-                                            2855,
-                                            3364,
-                                            3110
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            3836,
-                                            2855,
-                                            3964,
-                                            3110
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            1436,
-                                            4055,
-                                            1564,
-                                            4310
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            3236,
-                                            4055,
-                                            3364,
-                                            4310
-                                        ],
-                             "curb_width":  6
-                         },
-                         {
-                             "bounds":  [
-                                            3836,
-                                            4055,
-                                            3964,
-                                            4310
-                                        ],
-                             "curb_width":  6
-                         }
-                     ],
-    "road_markings":  [
-
-                      ],
-    "road_finish":  {
-                        "fade_width":  64,
-                        "bounds":  [
-                                       0,
-                                       0,
-                                       600,
-                                       600
-                                   ],
-                        "extensions":  [
-                                           [
-                                               600,
-                                               0,
-                                               1200,
-                                               600
-                                           ],
-                                           [
-                                               1200,
-                                               0,
-                                               1800,
-                                               600
-                                           ],
-                                           [
-                                               1800,
-                                               0,
-                                               2400,
-                                               600
-                                           ],
-                                           [
-                                               2400,
-                                               0,
-                                               3000,
-                                               600
-                                           ],
-                                           [
-                                               3000,
-                                               0,
-                                               3600,
-                                               600
-                                           ],
-                                           [
-                                               3600,
-                                               0,
-                                               4200,
-                                               600
-                                           ],
-                                           [
-                                               4200,
-                                               0,
-                                               4800,
-                                               600
-                                           ],
-                                           [
-                                               0,
-                                               600,
-                                               600,
-                                               1200
-                                           ],
-                                           [
-                                               600,
-                                               600,
-                                               1200,
-                                               1200
-                                           ],
-                                           [
-                                               1200,
-                                               600,
-                                               1800,
-                                               1200
-                                           ],
-                                           [
-                                               1800,
-                                               600,
-                                               2400,
-                                               1200
-                                           ],
-                                           [
-                                               2400,
-                                               600,
-                                               3000,
-                                               1200
-                                           ],
-                                           [
-                                               3000,
-                                               600,
-                                               3600,
-                                               1200
-                                           ],
-                                           [
-                                               3600,
-                                               600,
-                                               4200,
-                                               1200
-                                           ],
-                                           [
-                                               4200,
-                                               600,
-                                               4800,
-                                               1200
-                                           ],
-                                           [
-                                               0,
-                                               1200,
-                                               600,
-                                               1800
-                                           ],
-                                           [
-                                               600,
-                                               1200,
-                                               1200,
-                                               1800
-                                           ],
-                                           [
-                                               1200,
-                                               1200,
-                                               1800,
-                                               1800
-                                           ],
-                                           [
-                                               1800,
-                                               1200,
-                                               2400,
-                                               1800
-                                           ],
-                                           [
-                                               2400,
-                                               1200,
-                                               3000,
-                                               1800
-                                           ],
-                                           [
-                                               3000,
-                                               1200,
-                                               3600,
-                                               1800
-                                           ],
-                                           [
-                                               3600,
-                                               1200,
-                                               4200,
-                                               1800
-                                           ],
-                                           [
-                                               4200,
-                                               1200,
-                                               4800,
-                                               1800
-                                           ],
-                                           [
-                                               0,
-                                               1800,
-                                               600,
-                                               2400
-                                           ],
-                                           [
-                                               600,
-                                               1800,
-                                               1200,
-                                               2400
-                                           ],
-                                           [
-                                               1200,
-                                               1800,
-                                               1800,
-                                               2400
-                                           ],
-                                           [
-                                               1800,
-                                               1800,
-                                               2400,
-                                               2400
-                                           ],
-                                           [
-                                               2400,
-                                               1800,
-                                               3000,
-                                               2400
-                                           ],
-                                           [
-                                               3000,
-                                               1800,
-                                               3600,
-                                               2400
-                                           ],
-                                           [
-                                               3600,
-                                               1800,
-                                               4200,
-                                               2400
-                                           ],
-                                           [
-                                               4200,
-                                               1800,
-                                               4800,
-                                               2400
-                                           ],
-                                           [
-                                               0,
-                                               2400,
-                                               600,
-                                               3000
-                                           ],
-                                           [
-                                               600,
-                                               2400,
-                                               1200,
-                                               3000
-                                           ],
-                                           [
-                                               1200,
-                                               2400,
-                                               1800,
-                                               3000
-                                           ],
-                                           [
-                                               1800,
-                                               2400,
-                                               2400,
-                                               3000
-                                           ],
-                                           [
-                                               2400,
-                                               2400,
-                                               3000,
-                                               3000
-                                           ],
-                                           [
-                                               3000,
-                                               2400,
-                                               3600,
-                                               3000
-                                           ],
-                                           [
-                                               3600,
-                                               2400,
-                                               4200,
-                                               3000
-                                           ],
-                                           [
-                                               4200,
-                                               2400,
-                                               4800,
-                                               3000
-                                           ],
-                                           [
-                                               0,
-                                               3000,
-                                               600,
-                                               3600
-                                           ],
-                                           [
-                                               600,
-                                               3000,
-                                               1200,
-                                               3600
-                                           ],
-                                           [
-                                               1200,
-                                               3000,
-                                               1800,
-                                               3600
-                                           ],
-                                           [
-                                               1800,
-                                               3000,
-                                               2400,
-                                               3600
-                                           ],
-                                           [
-                                               2400,
-                                               3000,
-                                               3000,
-                                               3600
-                                           ],
-                                           [
-                                               3000,
-                                               3000,
-                                               3600,
-                                               3600
-                                           ],
-                                           [
-                                               3600,
-                                               3000,
-                                               4200,
-                                               3600
-                                           ],
-                                           [
-                                               4200,
-                                               3000,
-                                               4800,
-                                               3600
-                                           ],
-                                           [
-                                               0,
-                                               3600,
-                                               600,
-                                               4200
-                                           ],
-                                           [
-                                               600,
-                                               3600,
-                                               1200,
-                                               4200
-                                           ],
-                                           [
-                                               1200,
-                                               3600,
-                                               1800,
-                                               4200
-                                           ],
-                                           [
-                                               1800,
-                                               3600,
-                                               2400,
-                                               4200
-                                           ],
-                                           [
-                                               2400,
-                                               3600,
-                                               3000,
-                                               4200
-                                           ],
-                                           [
-                                               3000,
-                                               3600,
-                                               3600,
-                                               4200
-                                           ],
-                                           [
-                                               3600,
-                                               3600,
-                                               4200,
-                                               4200
-                                           ],
-                                           [
-                                               4200,
-                                               3600,
-                                               4800,
-                                               4200
-                                           ],
-                                           [
-                                               0,
-                                               4200,
-                                               600,
-                                               4800
-                                           ],
-                                           [
-                                               600,
-                                               4200,
-                                               1200,
-                                               4800
-                                           ],
-                                           [
-                                               1200,
-                                               4200,
-                                               1800,
-                                               4800
-                                           ],
-                                           [
-                                               1800,
-                                               4200,
-                                               2400,
-                                               4800
-                                           ],
-                                           [
-                                               2400,
-                                               4200,
-                                               3000,
-                                               4800
-                                           ],
-                                           [
-                                               3000,
-                                               4200,
-                                               3600,
-                                               4800
-                                           ],
-                                           [
-                                               3600,
-                                               4200,
-                                               4200,
-                                               4800
-                                           ],
-                                           [
-                                               4200,
-                                               4200,
-                                               4800,
-                                               4800
-                                           ]
-                                       ]
-                    }
+{
+  "traffic_routes_file": "data/maps/stage3_traffic_routes.json",
+  "stage_id": 3,
+  "district": "중앙 상업 지구",
+  "tile_size": 600,
+  "road_width_ratio": 0.6666666666666666,
+  "lane_count": 8,
+  "spawn": [
+    1500,
+    1250
+  ],
+  "road_segments": [
+    [
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    [
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    [
+      [
+        6,
+        6
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    [
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        4
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        6
+      ]
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "delivery_depot",
+      "asset": "delivery_depot",
+      "position": [
+        1500,
+        1450
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage1_oblique/depot.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "pickup_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          120,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_0",
+      "asset": "shop",
+      "position": [
+        2100,
+        1450
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/retail.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "서쪽 상점",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_1",
+      "asset": "shop",
+      "position": [
+        3300,
+        1450
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/retail.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "남쪽 식당",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_2",
+      "asset": "apartment",
+      "position": [
+        1500,
+        3250
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/office.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "서부 사무실",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_3",
+      "asset": "shop",
+      "position": [
+        2100,
+        3250
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/department.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "중앙 백화점",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_4",
+      "asset": "apartment",
+      "position": [
+        3300,
+        3250
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/subway.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "중앙 지하철역",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_5",
+      "asset": "shop",
+      "position": [
+        3900,
+        3250
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/retail.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "동쪽 상점",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_6",
+      "asset": "apartment",
+      "position": [
+        1500,
+        4450
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/office.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "북쪽 주거동",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_7",
+      "asset": "shop",
+      "position": [
+        3300,
+        4450
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/retail.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "북쪽 상점",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    },
+    {
+      "id": "s3_delivery_8",
+      "asset": "apartment",
+      "position": [
+        3900,
+        4450
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "resource": "assets/images/stage3_city/office.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          280,
+          280
+        ]
+      },
+      "delivery_label": "동부 사무실",
+      "required_delivery": true,
+      "delivery_zone": {
+        "offset": [
+          0,
+          -200
+        ],
+        "size": [
+          100,
+          64
+        ]
+      }
+    }
+  ],
+  "props": [],
+  "access_paths": [
+    {
+      "bounds": [
+        1436,
+        1055,
+        1564,
+        1310
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        2036,
+        1055,
+        2164,
+        1310
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        3236,
+        1055,
+        3364,
+        1310
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        1436,
+        2855,
+        1564,
+        3110
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        2036,
+        2855,
+        2164,
+        3110
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        3236,
+        2855,
+        3364,
+        3110
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        3836,
+        2855,
+        3964,
+        3110
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        1436,
+        4055,
+        1564,
+        4310
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        3236,
+        4055,
+        3364,
+        4310
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        3836,
+        4055,
+        3964,
+        4310
+      ],
+      "curb_width": 6
+    }
+  ],
+  "road_markings": [
+    {
+      "bounds": [
+        2510,
+        2510,
+        2520,
+        2520
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2510,
+        2890,
+        2520,
+        2900
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2532,
+        2532,
+        2542,
+        2542
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2532,
+        2868,
+        2542,
+        2878
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2554,
+        2554,
+        2564,
+        2564
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2554,
+        2846,
+        2564,
+        2856
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2576,
+        2576,
+        2586,
+        2586
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2576,
+        2824,
+        2586,
+        2834
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2598,
+        2598,
+        2608,
+        2608
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2598,
+        2802,
+        2608,
+        2812
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2620,
+        2620,
+        2630,
+        2630
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2620,
+        2780,
+        2630,
+        2790
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2642,
+        2642,
+        2652,
+        2652
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2642,
+        2758,
+        2652,
+        2768
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2664,
+        2664,
+        2674,
+        2674
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2664,
+        2736,
+        2674,
+        2746
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2686,
+        2686,
+        2696,
+        2696
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2686,
+        2714,
+        2696,
+        2724
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2708,
+        2708,
+        2718,
+        2718
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2708,
+        2692,
+        2718,
+        2702
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2730,
+        2730,
+        2740,
+        2740
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2730,
+        2670,
+        2740,
+        2680
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2752,
+        2752,
+        2762,
+        2762
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2752,
+        2648,
+        2762,
+        2658
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2774,
+        2774,
+        2784,
+        2784
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2774,
+        2626,
+        2784,
+        2636
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2796,
+        2796,
+        2806,
+        2806
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2796,
+        2604,
+        2806,
+        2614
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2818,
+        2818,
+        2828,
+        2828
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2818,
+        2582,
+        2828,
+        2592
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2840,
+        2840,
+        2850,
+        2850
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2840,
+        2560,
+        2850,
+        2570
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2862,
+        2862,
+        2872,
+        2872
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2862,
+        2538,
+        2872,
+        2548
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2884,
+        2884,
+        2894,
+        2894
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2884,
+        2516,
+        2894,
+        2526
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    }
+  ],
+  "road_finish": {
+    "fade_width": 64,
+    "bounds": [
+      0,
+      0,
+      600,
+      600
+    ],
+    "extensions": [
+      [
+        600,
+        0,
+        1200,
+        600
+      ],
+      [
+        1200,
+        0,
+        1800,
+        600
+      ],
+      [
+        1800,
+        0,
+        2400,
+        600
+      ],
+      [
+        2400,
+        0,
+        3000,
+        600
+      ],
+      [
+        3000,
+        0,
+        3600,
+        600
+      ],
+      [
+        3600,
+        0,
+        4200,
+        600
+      ],
+      [
+        4200,
+        0,
+        4800,
+        600
+      ],
+      [
+        0,
+        600,
+        600,
+        1200
+      ],
+      [
+        600,
+        600,
+        1200,
+        1200
+      ],
+      [
+        1200,
+        600,
+        1800,
+        1200
+      ],
+      [
+        1800,
+        600,
+        2400,
+        1200
+      ],
+      [
+        2400,
+        600,
+        3000,
+        1200
+      ],
+      [
+        3000,
+        600,
+        3600,
+        1200
+      ],
+      [
+        3600,
+        600,
+        4200,
+        1200
+      ],
+      [
+        4200,
+        600,
+        4800,
+        1200
+      ],
+      [
+        0,
+        1200,
+        600,
+        1800
+      ],
+      [
+        600,
+        1200,
+        1200,
+        1800
+      ],
+      [
+        1200,
+        1200,
+        1800,
+        1800
+      ],
+      [
+        1800,
+        1200,
+        2400,
+        1800
+      ],
+      [
+        2400,
+        1200,
+        3000,
+        1800
+      ],
+      [
+        3000,
+        1200,
+        3600,
+        1800
+      ],
+      [
+        3600,
+        1200,
+        4200,
+        1800
+      ],
+      [
+        4200,
+        1200,
+        4800,
+        1800
+      ],
+      [
+        0,
+        1800,
+        600,
+        2400
+      ],
+      [
+        600,
+        1800,
+        1200,
+        2400
+      ],
+      [
+        1200,
+        1800,
+        1800,
+        2400
+      ],
+      [
+        1800,
+        1800,
+        2400,
+        2400
+      ],
+      [
+        2400,
+        1800,
+        3000,
+        2400
+      ],
+      [
+        3000,
+        1800,
+        3600,
+        2400
+      ],
+      [
+        3600,
+        1800,
+        4200,
+        2400
+      ],
+      [
+        4200,
+        1800,
+        4800,
+        2400
+      ],
+      [
+        0,
+        2400,
+        600,
+        3000
+      ],
+      [
+        600,
+        2400,
+        1200,
+        3000
+      ],
+      [
+        1200,
+        2400,
+        1800,
+        3000
+      ],
+      [
+        1800,
+        2400,
+        2400,
+        3000
+      ],
+      [
+        2400,
+        2400,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        2400,
+        3600,
+        3000
+      ],
+      [
+        3600,
+        2400,
+        4200,
+        3000
+      ],
+      [
+        4200,
+        2400,
+        4800,
+        3000
+      ],
+      [
+        0,
+        3000,
+        600,
+        3600
+      ],
+      [
+        600,
+        3000,
+        1200,
+        3600
+      ],
+      [
+        1200,
+        3000,
+        1800,
+        3600
+      ],
+      [
+        1800,
+        3000,
+        2400,
+        3600
+      ],
+      [
+        2400,
+        3000,
+        3000,
+        3600
+      ],
+      [
+        3000,
+        3000,
+        3600,
+        3600
+      ],
+      [
+        3600,
+        3000,
+        4200,
+        3600
+      ],
+      [
+        4200,
+        3000,
+        4800,
+        3600
+      ],
+      [
+        0,
+        3600,
+        600,
+        4200
+      ],
+      [
+        600,
+        3600,
+        1200,
+        4200
+      ],
+      [
+        1200,
+        3600,
+        1800,
+        4200
+      ],
+      [
+        1800,
+        3600,
+        2400,
+        4200
+      ],
+      [
+        2400,
+        3600,
+        3000,
+        4200
+      ],
+      [
+        3000,
+        3600,
+        3600,
+        4200
+      ],
+      [
+        3600,
+        3600,
+        4200,
+        4200
+      ],
+      [
+        4200,
+        3600,
+        4800,
+        4200
+      ],
+      [
+        0,
+        4200,
+        600,
+        4800
+      ],
+      [
+        600,
+        4200,
+        1200,
+        4800
+      ],
+      [
+        1200,
+        4200,
+        1800,
+        4800
+      ],
+      [
+        1800,
+        4200,
+        2400,
+        4800
+      ],
+      [
+        2400,
+        4200,
+        3000,
+        4800
+      ],
+      [
+        3000,
+        4200,
+        3600,
+        4800
+      ],
+      [
+        3600,
+        4200,
+        4200,
+        4800
+      ],
+      [
+        4200,
+        4200,
+        4800,
+        4800
+      ]
+    ]
+  }
 }

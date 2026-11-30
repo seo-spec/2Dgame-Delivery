@@ -175,6 +175,7 @@ class TrafficAI:
         self.junction_owners = {}
         self.junction_requests = {}
         self.clock = 0.0
+        self.scramble = None
         path = road_map.config.get('traffic_routes_file')
         if road_map.stage_config.stage_id not in (2, 3) or not path:
             return
@@ -197,6 +198,13 @@ class TrafficAI:
                                                      road_map.geometry.road_width,
                                                      road_map.geometry.sidewalk_width))
         all_signals = [*signals, *self.signals]
+        self.scramble_signals = []
+        if road_map.stage_config.stage_id == 3:
+            from game.systems.scramble import Scramble
+            self.scramble_signals = [s for s in all_signals if s.center == (2700,2700)]
+            for signal in self.scramble_signals:
+                signal.scramble = True
+            self.scramble = Scramble(self)
         for spec in data['routes']:
             kind = spec['vehicle']
             if kind not in ('car', 'motorcycle', 'bus'):
@@ -296,7 +304,8 @@ class TrafficAI:
 
     @property
     def actors(self):
-        return (*self.vehicles,*(p for p in self.pedestrians if p.active))
+        walkers = self.scramble.people if self.scramble is not None else ()
+        return (*self.vehicles,*(p for p in self.pedestrians if p.active),*walkers)
 
     @property
     def obstacles(self):
@@ -391,6 +400,8 @@ class TrafficAI:
             return
         self.motion_dt = dt
         self.clock += dt
+        if self.scramble is not None:
+            self.scramble.advance(dt,player_end,player_radius,static)
         junction_limits = self._reserve_junctions()
         self.previous_circles = {v.obstacle_id:v.circles() for v in self.actors}
         # 같은 분할 프레임의 원형 충돌체를 한 번 만들고 공간별로 공유한다.
@@ -520,6 +531,8 @@ class TrafficAI:
                                                vehicle.width,vehicle.length)
         for person in sorted(self.pedestrians,key=lambda p:-p.y):
             person.draw(camera)
+        if self.scramble is not None:
+            self.scramble.draw(camera)
 
     @staticmethod
     def _draw_vehicle_side(vehicle, x, y, angle, lift):
@@ -535,6 +548,7 @@ class TrafficAI:
                       round(cx + dx * half), round(cy + dy * half + lift - row), 54, 64, 68)
 
     def close(self):
+        self.scramble = None
         self.commuters = None
         self.vehicles.clear()
         self.pedestrians.clear()
