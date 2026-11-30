@@ -1,7 +1,7 @@
 {
   "stage_id": 2,
   "enabled": true,
-  "status": "정류장 연계 승하차·구역 내 목적지 보행, 실행 검증 미완료",
+  "status": "배회 제거·건물 출입·실제 정류장 승하차 연결, 화면 검증 미완료",
   "signal_nodes": [
     {
       "tile": [
@@ -889,185 +889,135 @@
     "운석 차단 시 대기와 재출발",
     "플레이어 동적 충돌·접촉 피해 중복 방지"
   ],
-  "pedestrians": [
+  "pedestrian_journeys": [
     {
-      "id": "station_w1",
-      "points": [
-        [
-          1150,
-          2024
-        ],
-        [
-          1350,
-          2024
-        ],
-        [
-          1350,
-          2100
-        ],
-        [
-          1150,
-          2100
-        ]
+      "id": "s2_boarding_0",
+      "role": "boarding",
+      "source": [
+        1500,
+        2104
+      ],
+      "destination": [
+        1746,
+        2024
       ],
       "variant": 0,
-      "phase": 0.0,
-      "speed": 22,
+      "speed": 32,
+      "delay": 0,
+      "interval": 18,
       "walk_bounds": [
-        1150,
+        1010,
         2024,
         1874,
         2320
+      ],
+      "walk_areas": [
+        [
+          1380,
+          2090,
+          1620,
+          2117
+        ]
+      ],
+      "initial_queue": true,
+      "boarding_point": [
+        1746,
+        2024
       ]
     },
     {
-      "id": "station_w2",
-      "points": [
-        [
-          2160,
-          1770
-        ],
-        [
-          2390,
-          1770
-        ],
-        [
-          2390,
-          1870
-        ],
-        [
-          2160,
-          1870
-        ]
+      "id": "s2_boarding_1",
+      "role": "boarding",
+      "source": [
+        1500,
+        2104
+      ],
+      "destination": [
+        1778,
+        2024
       ],
       "variant": 1,
-      "phase": 0.5,
-      "speed": 20,
+      "speed": 32,
+      "delay": 8,
+      "interval": 24,
       "walk_bounds": [
-        2120,
-        1760,
-        2450,
-        1880
-      ]
-    },
-    {
-      "id": "station_e",
-      "points": [
-        [
-          1790,
-          2150
-        ],
-        [
-          1870,
-          2150
-        ],
-        [
-          1870,
-          2280
-        ],
-        [
-          1790,
-          2280
-        ]
-      ],
-      "variant": 1,
-      "phase": 0.2,
-      "speed": 24,
-      "walk_bounds": [
-        1150,
+        1010,
         2024,
         1874,
         2320
-      ]
-    },
-    {
-      "id": "north",
-      "points": [
+      ],
+      "walk_areas": [
         [
-          1040,
-          2654
-        ],
-        [
-          1200,
-          2654
-        ],
-        [
-          1200,
-          2710
-        ],
-        [
-          1040,
-          2710
+          1380,
+          2090,
+          1620,
+          2117
         ]
       ],
-      "variant": 0,
-      "phase": 0.4,
-      "speed": 25,
-      "walk_bounds": [
-        1030,
-        2640,
-        1220,
-        2770
+      "initial_queue": true,
+      "boarding_point": [
+        1746,
+        2024
       ]
     },
     {
-      "id": "market_s",
-      "points": [
-        [
-          1410,
-          1190
-        ],
-        [
-          1610,
-          1190
-        ],
-        [
-          1610,
-          1250
-        ],
-        [
-          1410,
-          1250
-        ]
+      "id": "s2_alighting_2",
+      "role": "alighting",
+      "source": [
+        1746,
+        2024
+      ],
+      "destination": [
+        1500,
+        2104
       ],
       "variant": 1,
-      "phase": 0.7,
-      "speed": 24,
+      "speed": 32,
+      "delay": 0,
+      "interval": 0,
       "walk_bounds": [
-        1180,
-        1160,
-        1640,
-        1268
+        1010,
+        2024,
+        1874,
+        2320
+      ],
+      "walk_areas": [
+        [
+          1380,
+          2090,
+          1620,
+          2117
+        ]
       ]
     },
     {
-      "id": "market_c",
-      "points": [
-        [
-          2630,
-          1760
-        ],
-        [
-          2720,
-          1760
-        ],
-        [
-          2720,
-          1870
-        ],
-        [
-          2630,
-          1870
-        ]
+      "id": "s2_building_3",
+      "role": "building",
+      "source": [
+        1050,
+        2088
       ],
-      "variant": 0,
-      "phase": 0.1,
-      "speed": 22,
+      "destination": [
+        1500,
+        2104
+      ],
+      "variant": 1,
+      "speed": 32,
+      "delay": 12,
+      "interval": 28,
       "walk_bounds": [
-        2620,
-        1760,
-        2960,
-        1880
+        1010,
+        2024,
+        1874,
+        2320
+      ],
+      "walk_areas": [
+        [
+          1380,
+          2090,
+          1620,
+          2117
+        ]
       ]
     }
   ]

@@ -11,7 +11,8 @@ from game.world.start_scene_art import load_compact_image
 from game.systems.static_collision import (CircleObstacle, RectObstacle, circle_touches_bounds,
                                            _sweep_round)
 from game.world.traffic_signal import TrafficSignal
-from game.systems.city_pedestrians import Pedestrian, WalkingNetwork
+from game.systems.city_pedestrians import WalkingNetwork
+from game.systems.city_commuters import Commuter, CityCommuters
 from game.core import loading_feedback
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -163,6 +164,7 @@ class TrafficAI:
         self.images = {}
         self.vehicles = []
         self.pedestrians = []
+        self.commuters = None
         self.signal_stops = {}
         self.previous_circles = {}
         self.motion_dt = 0.0
@@ -262,7 +264,7 @@ class TrafficAI:
                 break
             else:
                 raise ValueError('교통 차량의 안전한 시작 위치를 찾지 못했습니다.')
-        if data.get('pedestrians'):
+        if data.get('pedestrian_journeys'):
             directory=ROOT/'assets/images/stage2_city'
             sheets=[]
             for index,name in enumerate(('pedestrian_male_4dir_v2.png','pedestrian_female_4dir_v2.png')):
@@ -278,17 +280,20 @@ class TrafficAI:
                     w,h = zone['size']
                     forbidden.append(RectObstacle((x-w/2,y-h/2,x+w/2,y+h/2)))
             networks = {}
-            for spec in data['pedestrians']:
+            for spec in data['pedestrian_journeys']:
                 bounds = tuple(spec['walk_bounds'])
                 if bounds not in networks:
-                    landmarks = [point for item in data['pedestrians']
-                                 if tuple(item['walk_bounds'])==bounds for point in item['points']]
-                    networks[bounds] = WalkingNetwork(bounds,road_map,forbidden,landmarks)
-                self.pedestrians.append(Pedestrian(spec,sheets[spec.get('variant',0)%2],networks[bounds]))
+                    landmarks = [point for item in data['pedestrian_journeys']
+                                 if tuple(item['walk_bounds'])==bounds
+                                 for point in (item['source'],item['destination'])]
+                    networks[bounds] = WalkingNetwork(bounds,road_map,forbidden,landmarks,
+                                                      spec.get('walk_areas',()))
+                self.pedestrians.append(Commuter(spec,sheets[spec.get('variant',0)%2],networks[bounds]))
+            self.commuters = CityCommuters(road_map,self.pedestrians)
 
     @property
     def actors(self):
-        return (*self.vehicles,*self.pedestrians)
+        return (*self.vehicles,*(p for p in self.pedestrians if p.active))
 
     @property
     def obstacles(self):
@@ -433,9 +438,8 @@ class TrafficAI:
             x, y, _ = vehicle.pose
             vehicle.velocity = ((x-ox)/dt,(y-oy)/dt)
             vehicle.speed, vehicle.state = speed, reason
-        for person in self.pedestrians:
-            others=[c for c in snapshot if c.obstacle_id!=person.obstacle_id]
-            person.advance(dt,self.road_map,(*static,*hazards,*others),player_start,player_end,player_radius)
+        if self.commuters is not None:
+            self.commuters.advance(dt,self.vehicles,static,hazards,player_start,player_end,player_radius)
 
     def clip_player_motion(self, start, end, radius):
         """상대 이동 선분의 최초 접촉으로 플레이어 목표를 자른다."""
@@ -488,6 +492,7 @@ class TrafficAI:
             person.draw(camera)
 
     def close(self):
+        self.commuters = None
         self.vehicles.clear()
         self.pedestrians.clear()
         self.signal_stops.clear()

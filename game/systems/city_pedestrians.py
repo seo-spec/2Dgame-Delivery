@@ -12,16 +12,17 @@ from game.systems.static_collision import (CircleObstacle, is_circle_path_clear,
 class WalkingNetwork:
     STEP = 16
 
-    def __init__(self, bounds, road_map, obstacles, landmarks=()):
+    def __init__(self, bounds, road_map, obstacles, landmarks=(), walk_areas=()):
         self.bounds = bounds
+        self.road_map = road_map
+        self.walk_areas = walk_areas
         l,b,r,t = bounds
         nearby = tuple(o for o in obstacles if not
                        (o.bounds[2]<l-10 or o.bounds[0]>r+10 or o.bounds[3]<b-10 or o.bounds[1]>t+10))
         self.edges = {}
         size = (road_map.width,road_map.height)
         def off_road(x,y):
-            return not any(road_map.is_point_on_road(x+dx,y+dy)
-                           for dx,dy in ((0,0),(-10,0),(10,0),(0,-10),(0,10)))
+            return self.off_road(x,y)
         for x in range(l,r+1,self.STEP):
             loading_feedback.checkpoint()
             for y in range(b,t+1,self.STEP):
@@ -35,6 +36,12 @@ class WalkingNetwork:
                     self.edges[other].append((x,y))
         self.destinations = tuple(dict.fromkeys(p for p in
                                  (self.nearest(point) for point in landmarks) if p is not None))
+
+    def off_road(self,x,y):
+        # 역 문 앞의 지정된 보행 연결부만 허용한다. 일반 차도 횡단은 허용하지 않는다.
+        return not any(self.road_map.is_point_on_road(x+dx,y+dy)
+                       and not any(l<=x+dx<=r and b<=y+dy<=t for l,b,r,t in self.walk_areas)
+                       for dx,dy in ((0,0),(-10,0),(10,0),(0,-10),(0,10)))
 
     def nearest(self, point):
         return min(self.edges,key=lambda p:hypot(p[0]-point[0],p[1]-point[1]),default=None)
@@ -175,8 +182,7 @@ class Pedestrian:
         nx,ny = target if step>=length else (self.x+dx/length*step,self.y+dy/length*step)
         blocked = not is_circle_path_clear(self.x,self.y,nx,ny,10,obstacles,
                                           (road_map.width,road_map.height))
-        blocked |= any(road_map.is_point_on_road(px,py) for px,py in
-                       ((nx,ny),(nx-10,ny),(nx+10,ny),(nx,ny-10),(nx,ny+10)))
+        blocked |= not self.network.off_road(nx,ny)
         blocked |= (hypot(nx-player_start[0],ny-player_start[1])<player_radius+15
                     or _sweep_round(*player_start,player_end[0]-player_start[0],
                                     player_end[1]-player_start[1],nx,ny,player_radius+15) is not None)
