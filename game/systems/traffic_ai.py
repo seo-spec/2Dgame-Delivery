@@ -281,7 +281,9 @@ class TrafficAI:
             for spec in data['pedestrians']:
                 bounds = tuple(spec['walk_bounds'])
                 if bounds not in networks:
-                    networks[bounds] = WalkingNetwork(bounds,road_map,forbidden)
+                    landmarks = [point for item in data['pedestrians']
+                                 if tuple(item['walk_bounds'])==bounds for point in item['points']]
+                    networks[bounds] = WalkingNetwork(bounds,road_map,forbidden,landmarks)
                 self.pedestrians.append(Pedestrian(spec,sheets[spec.get('variant',0)%2],networks[bounds]))
 
     @property
