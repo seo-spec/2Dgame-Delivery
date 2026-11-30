@@ -3,7 +3,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 from game.config import stages
-from game.modes import play_mode, loading_mode, title_mode
+from game.modes import play_mode, loading_mode, stage_select_mode
 from game.systems.stage import StageState
 
 
@@ -33,13 +33,13 @@ class StageTransitionTests(unittest.TestCase):
             self.assertFalse(play_mode.continue_after_clear())
             change.assert_not_called()
 
-    def test_last_prepared_stage_returns_to_title_without_stage_three(self):
+    def test_last_prepared_stage_returns_to_selection_without_stage_three(self):
         play_mode.current_stage=stages.STAGE_2
         play_mode.controller=SimpleNamespace(state=StageState.CLEAR)
         with patch.object(play_mode.game_framework,'change_mode') as change:
             self.assertTrue(play_mode.continue_after_clear())
-            change.assert_called_once_with(title_mode)
-        self.assertEqual(stages.get_selected_stage(),stages.STAGE_1)
+            change.assert_called_once_with(stage_select_mode)
+        self.assertEqual(stages.get_selected_stage(),stages.STAGE_2)
 
 
 if __name__=='__main__':

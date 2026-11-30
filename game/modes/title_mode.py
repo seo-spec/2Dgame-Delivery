@@ -151,9 +151,9 @@ def handle_events():
 def activate_selection():
     """선택 항목을 실행하고 화면 전환 또는 종료 여부를 반환한다."""
     if selection == 0:
-        from game.modes import loading_mode
+        from game.modes import stage_select_mode
 
-        game_framework.change_mode(loading_mode)
+        game_framework.change_mode(stage_select_mode)
         return True
     if selection == 1:
         from game.modes import options_mode

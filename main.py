@@ -13,7 +13,7 @@ from game.core.display import set_fullscreen
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', type=int, choices=(1, 2), default=1,
-                        help='개발용 시작 단계. 해금/다음 단계 이동 기능과 별개')
+                        help='개발용 스테이지 선택 화면의 초기 선택 단계')
     args = parser.parse_args()
     from game.config.stages import select_stage
     select_stage(args.stage)

@@ -1,0 +1,179 @@
+"""타이틀과 플레이 사이의 스테이지 선택. 미완성 단계는 진입하지 않는다."""
+from pathlib import Path
+from pico2d import (SDL_KEYDOWN,SDL_MOUSEBUTTONDOWN,SDL_MOUSEMOTION,SDL_QUIT,
+                    SDLK_ESCAPE,SDLK_RETURN,SDLK_LEFT,SDLK_RIGHT,
+                    get_events,get_canvas_width,get_canvas_height,clear_canvas,
+                    update_canvas,draw_rectangle)
+from game.core import game_framework
+from game.config.fonts import FONT_PATH
+from game.config.stages import STAGES,get_selected_stage,select_stage
+from game.ui.cached_font import CachedFont
+from game.ui.progress_hud import PANEL,EDGE,HIGHLIGHT,CREAM,MINT,AMBER,MUTED
+from game.world.start_scene_art import load_compact_image
+
+ASSET_DIR=Path(__file__).resolve().parents[2]/'assets/images/stage_select'
+STAGE_IDS=(1,2,3)
+background=None
+previews={}
+font=title_font=None
+selection=0
+transition_pending=False
+error=''
+
+
+def init():
+    global background,font,title_font,selection,transition_pending,error
+    transition_pending=False
+    error=''
+    selection=STAGE_IDS.index(get_selected_stage().stage_id)
+    font=CachedFont(FONT_PATH,20)
+    title_font=CachedFont(FONT_PATH,32)
+    previews.clear()
+    try:
+        background=load_compact_image('city_background_v1.png',(1280,720),ASSET_DIR)
+    except OSError:
+        background=None
+    for stage_id,name in ((1,'stage1_neighborhood_v1.png'),(2,'stage2_market_v1.png')):
+        try:
+            previews[stage_id]=load_compact_image(name,(320,240),ASSET_DIR)
+        except OSError:
+            pass  # 그림 누락 시에도 이름·수치와 선택 기능은 유지한다.
+
+
+def finish():
+    global background,font,title_font
+    for value in (font,title_font):
+        if value is not None:
+            value.close()
+    background=font=title_font=None
+    previews.clear()
+
+
+def card_bounds(index):
+    width,height=get_canvas_width(),get_canvas_height()
+    card_width=min(320,(width-120-48)/3)
+    left=(width-card_width*3-48)/2+index*(card_width+24)
+    bottom=height*.23
+    return left,bottom,left+card_width,bottom+360
+
+
+def back_bounds():
+    height=get_canvas_height()
+    return 32,height-86,230,height-38
+
+
+def contains(bounds,x,y):
+    left,bottom,right,top=bounds
+    return left<=x<=right and bottom<=y<=top
+
+
+def available(stage_id):
+    stage=STAGES.get(stage_id)
+    return stage is not None and stage.ready
+
+
+def activate_selection():
+    global transition_pending,error
+    if transition_pending:
+        return False
+    stage_id=STAGE_IDS[selection]
+    if not available(stage_id):
+        error='아직 준비 중인 스테이지입니다.'
+        return False
+    try:
+        select_stage(stage_id)
+    except (ValueError,OSError) as problem:
+        print(f'[스테이지 선택] 준비 실패: {problem}')
+        error='스테이지를 불러올 수 없습니다.'
+        return False
+    from game.modes import loading_mode
+    transition_pending=True
+    game_framework.change_mode(loading_mode)
+    return True
+
+
+def back():
+    global transition_pending
+    if transition_pending:
+        return
+    from game.modes import title_mode
+    transition_pending=True
+    game_framework.change_mode(title_mode)
+
+
+def handle_events():
+    global selection,error
+    for event in get_events():
+        if event.type==SDL_QUIT:
+            game_framework.quit()
+            return
+        if transition_pending:
+            continue
+        if event.type==SDL_KEYDOWN and not getattr(event,'repeat',0):
+            if event.key==SDLK_ESCAPE:
+                back();return
+            if event.key in (SDLK_LEFT,SDLK_RIGHT):
+                selection=(selection+(-1 if event.key==SDLK_LEFT else 1))%len(STAGE_IDS)
+                error=''
+            elif event.key==SDLK_RETURN and activate_selection():
+                return
+        elif event.type in (SDL_MOUSEMOTION,SDL_MOUSEBUTTONDOWN):
+            x,y=event.x,get_canvas_height()-1-event.y
+            clicked=event.type==SDL_MOUSEBUTTONDOWN and event.button==1
+            if contains(back_bounds(),x,y):
+                if clicked:
+                    back();return
+                continue
+            for index in range(len(STAGE_IDS)):
+                if contains(card_bounds(index),x,y):
+                    selection=index
+                    error=''
+                    if clicked and activate_selection():
+                        return
+                    break
+
+
+def update():
+    pass
+
+
+def box(bounds,color):
+    draw_rectangle(*(round(v) for v in bounds),*color,filled=True)
+
+
+def draw():
+    width,height=get_canvas_width(),get_canvas_height()
+    clear_canvas()
+    if background is not None:
+        background.draw(width/2,height/2,width,height)
+    else:
+        box((0,0,width,height),PANEL)
+    bl,bb,br,bt=back_bounds()
+    box((bl,bb,br,bt),EDGE)
+    box((bl+2,bb+2,br-2,bt-2),PANEL)
+    font.draw(bl+16,(bb+bt)/2,'< 뒤로가기 · Esc',CREAM,max_width=br-bl-28)
+    title_font.draw(width/2-120,height-92,'스테이지 선택',CREAM,max_width=300)
+    for index,stage_id in enumerate(STAGE_IDS):
+        left,bottom,right,top=card_bounds(index)
+        ready=available(stage_id)
+        color=MINT if selection==index and ready else AMBER if selection==index else EDGE
+        box((left,bottom,right,top),color)
+        box((left+3,bottom+3,right-3,top-3),PANEL)
+        box((left+5,top-6,right-5,top-4),HIGHLIGHT)
+        font.draw(left+16,top-24,f'STAGE {stage_id}',color if selection==index else CREAM,max_width=right-left-32)
+        image=previews.get(stage_id)
+        image_width=right-left-24
+        image_height=image_width*.75
+        if image is not None:
+            image.draw((left+right)/2,top-50-image_height/2,image_width,image_height)
+        else:
+            box((left+12,top-50-image_height,right-12,top-50),EDGE)
+            title_font.draw((left+right)/2-12,top-50-image_height/2,'?',MUTED,max_width=40)
+        stage=STAGES.get(stage_id)
+        font.draw(left+16,bottom+62,stage.name if ready else '준비 중',CREAM if ready else MUTED,
+                  max_width=right-left-32)
+        detail=(f'배송 {len(stage.deliveries)}곳 · 목표 {stage.target_revenue:,}원' if ready
+                else '다음 배달 구역을 준비하고 있어요')
+        font.draw(left+16,bottom+30,detail,MUTED,max_width=right-left-32)
+    font.draw(136,92,error or '← → 선택 · Enter 시작 · 카드 클릭으로 시작',AMBER if error else CREAM,max_width=width-272)
+    update_canvas()

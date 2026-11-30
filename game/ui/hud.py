@@ -273,7 +273,7 @@ class CargoDebugText:
         bl,bb,br,bt=self.clear_continue_bounds()
         self._box(bl,bb,br,bt,hud_style.EDGE)
         self._box(bl+2,bb+2,br-2,bt-2,hud_style.PANEL)
-        label = f'Enter: {next_stage.stage_id}스테이지 시작' if next_stage else 'Enter: 타이틀로'
+        label = f'Enter: {next_stage.stage_id}스테이지 시작' if next_stage else 'Enter: 스테이지 선택'
         self.font.draw(bl+14,(bb+bt)/2,label,hud_style.MINT,max_width=br-bl-28)
 
     def draw_restart_hint(self):

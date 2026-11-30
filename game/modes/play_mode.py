@@ -247,9 +247,9 @@ def continue_after_clear():
         select_stage(following.stage_id)
         game_framework.change_mode(loading_mode)
     else:
-        from game.modes import title_mode
-        select_stage(1)
-        game_framework.change_mode(title_mode)
+        from game.modes import stage_select_mode
+        select_stage(current_stage.stage_id)
+        game_framework.change_mode(stage_select_mode)
     return True
 
 
@@ -668,7 +668,8 @@ def activate_pause_selection():
     elif pause_selection == 1:
         return True
     else:
-        from game.modes import title_mode
+        from game.modes import stage_select_mode
 
-        game_framework.change_mode(title_mode)
+        select_stage(current_stage.stage_id)
+        game_framework.change_mode(stage_select_mode)
     return False
