@@ -1,0 +1,58 @@
+{
+    "commuter_female_walk_v3.png":  {
+                                        "frame_count":  16,
+                                        "source_bytes":  909943,
+                                        "baseline":  60,
+                                        "source_size":  [
+                                                            1274,
+                                                            1235
+                                                        ],
+                                        "visible_height":  56,
+                                        "runtime_size":  [
+                                                             256,
+                                                             256
+                                                         ]
+                                    },
+    "commuter_male_walk_v3.png":  {
+                                      "frame_count":  16,
+                                      "source_bytes":  760617,
+                                      "baseline":  60,
+                                      "source_size":  [
+                                                          1268,
+                                                          1241
+                                                      ],
+                                      "visible_height":  56,
+                                      "runtime_size":  [
+                                                           256,
+                                                           256
+                                                       ]
+                                  },
+    "customer_male_moods_v3.png":  {
+                                       "frame_count":  3,
+                                       "source_bytes":  754149,
+                                       "baseline":  60,
+                                       "source_size":  [
+                                                           2172,
+                                                           724
+                                                       ],
+                                       "visible_height":  56,
+                                       "runtime_size":  [
+                                                            192,
+                                                            64
+                                                        ]
+                                   },
+    "customer_female_moods_v3.png":  {
+                                         "frame_count":  3,
+                                         "source_bytes":  689813,
+                                         "baseline":  60,
+                                         "source_size":  [
+                                                             2172,
+                                                             724
+                                                         ],
+                                         "visible_height":  56,
+                                         "runtime_size":  [
+                                                              192,
+                                                              64
+                                                          ]
+                                     }
+}

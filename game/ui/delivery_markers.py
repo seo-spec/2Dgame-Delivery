@@ -2,10 +2,10 @@
 
 import ctypes
 from importlib import import_module
-from pathlib import Path
 
 from game.systems.delivery import select_delivery_target
 from game.systems.stage import StageState
+from game.world.npc_art import load_npc_sheet
 
 
 _pico = import_module('pico2d.pico2d')
@@ -13,8 +13,6 @@ ICON_SIZE = 24
 NORMAL = (187, 178, 145)
 ACTIVE = (244, 205, 112)
 COMPLETE = (139, 175, 151)
-CUSTOMER_PATH = Path(__file__).resolve().parents[2] / 'assets/images/markers/customer_moods_v1.png'
-CUSTOMER_FEMALE_PATH = CUSTOMER_PATH.with_name('customer_female_moods_v1.png')
 MOOD_COLUMNS = {'만족': 0, '보통': 1, '불만': 2}
 # 초기화 시 텍스처로 준비할 단순 UI 기호: 수령 화살표, 배송 핀, 복귀 집, 완료 체크.
 GLYPHS = {
@@ -66,9 +64,9 @@ class ZoneMarkers:
         self.delivery_houses = delivery_houses
         self.pickup_bounds = pickup_bounds
         self.customers = {}
-        for variant, path in enumerate((CUSTOMER_PATH, CUSTOMER_FEMALE_PATH)):
+        for variant in range(2):
             try:
-                image = _pico.load_image(str(path))
+                image = load_npc_sheet('customer',variant)
                 _pico.SDL_SetTextureScaleMode(image.texture, 0)
                 self.customers[variant] = image
             except OSError as error:
@@ -158,7 +156,7 @@ class ZoneMarkers:
             # 세 표정은 같은 캔버스·발 높이로 제작해 전환 시 위치가 바뀌지 않는다.
             _pico.SDL_SetTextureAlphaMod(customer.texture, 210 if kind == 'complete' else 255)
             customer.clip_draw(column * frame_width, 0, frame_width, customer.h,
-                               round(cx), round(cy + 28), 72, 72)
+                               round(cx), round(cy + 28), 64, 64)
             if kind == 'delivery':
                 # 거리와 무관한 미배송 표시. 배송 완료가 되면 즉시 사라진다.
                 self._tint(self.waiting_plate, (25, 40, 57), 240)

@@ -8,6 +8,7 @@ from importlib import import_module
 from pico2d import load_image, draw_line
 from game.config.traffic import TRAFFIC_SPRITES
 from game.world.start_scene_art import load_compact_image
+from game.world.npc_art import load_npc_sheet
 from game.systems.static_collision import (CircleObstacle, RectObstacle, circle_touches_bounds,
                                            _sweep_round)
 from game.world.traffic_signal import TrafficSignal
@@ -267,10 +268,9 @@ class TrafficAI:
             else:
                 raise ValueError('교통 차량의 안전한 시작 위치를 찾지 못했습니다.')
         if data.get('pedestrian_journeys'):
-            directory=ROOT/'assets/images/stage2_city'
             sheets=[]
-            for index,name in enumerate(('pedestrian_male_4dir_v2.png','pedestrian_female_4dir_v2.png')):
-                sheet=load_compact_image(name,(256,256),directory)
+            for index in range(2):
+                sheet=load_npc_sheet('commuter',index)
                 self.images[f'pedestrians_{index}']=sheet
                 sheets.append(sheet)
             # 고객의 실제 상호작용 구역은 배경 보행자의 목적지에서 제외한다.
