@@ -244,6 +244,10 @@ class MapDecoration:
 
 def create_decorations(camera, config, roads):
     decorations = []
+    if config.get('stage_id') == 3:
+        for x in (1170, 2430, 2970, 3630):
+            for y in (1300, 2100, 3100, 3550, 4300):
+                decorations.append(CityPole(camera, x, y))
     filenames = {
         'building': 'building_sample.png',
         'shop': 'building_shop.png',
@@ -404,3 +408,26 @@ def create_decorations(camera, config, roads):
             decorations.append(TrafficSignal(
                 camera, center, direction, geometry.road_width, geometry.sidewalk_width))
     return decorations
+
+class CityPole:
+    """보도 가장자리의 도시 전봇대. 공유 도형이며 충돌은 추가하지 않는다."""
+    def __init__(self, camera, x, y):
+        self.camera,self.x,self.y=camera,x,y
+
+    def get_collision_bounds(self):
+        return None
+
+    def update(self):
+        pass
+
+    def draw(self):
+        x,y=self.camera.world_to_screen(self.x,self.y)
+        c=self.camera
+        if not (c.viewport_left-20<x<c.viewport_left+c.viewport_width+20
+                and c.viewport_bottom-80<y<c.viewport_bottom+c.viewport_height):
+            return
+        for l,b,r,t,color in (
+            (-5,0,5,5,(54,61,60)),(-3,4,3,61,(105,114,112)),
+            (-12,52,12,56,(67,78,78)),(-10,56,-6,62,(195,205,191)),
+            (6,56,10,62,(195,205,191)),(-6,37,6,47,(137,151,145))):
+            draw_rectangle(round(x+l),round(y+b),round(x+r),round(y+t),*color,filled=True)
