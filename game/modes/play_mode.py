@@ -174,7 +174,9 @@ def init(stage_config=None):
             building['id'], *building['position'], cargo_id,
             zone_offset=building['delivery_zone']['offset'],
             zone_size=building['delivery_zone']['size'],
-            base_fee=base_fee, deadline=deadline, label=building.get('delivery_label', label),
+            base_fee=base_fee, deadline=deadline,
+            label=(f'{label[0]} · {building.get("delivery_label", label)}'
+                   if current_stage.stage_id in (2, 3) else building.get('delivery_label', label)),
         )
         delivery_houses.append(house)
         loading_feedback.checkpoint()

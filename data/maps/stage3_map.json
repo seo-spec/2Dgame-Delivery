@@ -128,7 +128,6 @@
         ]
       },
       "delivery_label": "서쪽 상점",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -163,7 +162,6 @@
         ]
       },
       "delivery_label": "남쪽 식당",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -198,7 +196,6 @@
         ]
       },
       "delivery_label": "서부 사무실",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -233,7 +230,6 @@
         ]
       },
       "delivery_label": "중앙 백화점",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -268,7 +264,6 @@
         ]
       },
       "delivery_label": "중앙역",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -303,7 +298,6 @@
         ]
       },
       "delivery_label": "동쪽 상점",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -338,7 +332,6 @@
         ]
       },
       "delivery_label": "북쪽 주거동",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -373,7 +366,6 @@
         ]
       },
       "delivery_label": "북쪽 상점",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -408,7 +400,6 @@
         ]
       },
       "delivery_label": "동부 사무실",
-      "required_delivery": true,
       "delivery_zone": {
         "offset": [
           0,
@@ -579,7 +570,18 @@
           240,
           240
         ]
-      }
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -172.0
+        ],
+        "size": [
+          90,
+          48
+        ]
+      },
+      "delivery_label": "도심 상점 1"
     },
     {
       "id": "s3_city_16",
@@ -602,7 +604,18 @@
           240,
           240
         ]
-      }
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -172.0
+        ],
+        "size": [
+          90,
+          48
+        ]
+      },
+      "delivery_label": "도심 상점 2"
     },
     {
       "id": "s3_dense_0",
@@ -1200,7 +1213,18 @@
           224,
           224
         ]
-      }
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -162.0
+        ],
+        "size": [
+          90,
+          48
+        ]
+      },
+      "delivery_label": "도심 상점 3"
     },
     {
       "id": "s3_dense_26",
@@ -1361,7 +1385,18 @@
           224,
           224
         ]
-      }
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -162.0
+        ],
+        "size": [
+          90,
+          48
+        ]
+      },
+      "delivery_label": "도심 상점 4"
     },
     {
       "id": "s3_dense_33",
@@ -1384,7 +1419,18 @@
           224,
           224
         ]
-      }
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -162.0
+        ],
+        "size": [
+          90,
+          48
+        ]
+      },
+      "delivery_label": "도심 상점 5"
     },
     {
       "id": "s3_dense_34",
@@ -1407,7 +1453,18 @@
           224,
           224
         ]
-      }
+      },
+      "delivery_zone": {
+        "offset": [
+          0,
+          -162.0
+        ],
+        "size": [
+          90,
+          48
+        ]
+      },
+      "delivery_label": "도심 상점 6"
     },
     {
       "id": "s3_dense_35",
@@ -1690,6 +1747,60 @@
         3900,
         3564,
         4310
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        1845,
+        3900,
+        1955,
+        4316.0
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        2245,
+        3900,
+        2355,
+        4316.0
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        245,
+        2700,
+        355,
+        2766.0
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        615,
+        3900,
+        725,
+        4246.0
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        985,
+        3900,
+        1095,
+        4246.0
+      ],
+      "curb_width": 6
+    },
+    {
+      "bounds": [
+        3945,
+        3900,
+        4055,
+        4246.0
       ],
       "curb_width": 6
     }

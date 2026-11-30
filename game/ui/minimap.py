@@ -212,7 +212,7 @@ class MiniMap:
                 self._circle_line(sx - 4, sy - 4, sx + 4, sy - 4, CREAM)
                 self._circle_line(sx + 4, sy - 4, sx + 4, sy, CREAM)
             self._text('복귀' if returning else '배달소', sx - 25, sy - 20, color)
-        for house in delivery_houses:
+        for index, house in enumerate(delivery_houses):
             x, y = self.world_to_minimap(house.x, house.y)
             color = MINT if house.delivered else AMBER
             if house.delivered:
@@ -222,8 +222,7 @@ class MiniMap:
                 draw_rectangle(round(x - 3), round(y - 3), round(x + 3), round(y + 3),
                                *color, filled=True)
             # 월드 고객 이름표·우측 패널과 같은 식별자를 사용한다.
-            self._text(house.label,
-                       x + 5, y + 3, color)
+            self.font.draw(round(x + 5), round(y + 3), chr(65 + index), color, max_width=10)
         x, y = self.world_to_minimap(motorcycle.x, motorcycle.y)
         forward = (cos(motorcycle.angle), sin(motorcycle.angle))
         points = [(x + forward[0] * 7, y + forward[1] * 7),

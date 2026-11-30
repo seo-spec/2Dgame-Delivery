@@ -1901,8 +1901,7 @@
           96
         ]
       },
-      "delivery_label": "시장역",
-      "required_delivery": true
+      "delivery_label": "시장역"
     },
     {
       "id": "s2_city_infill_0",
