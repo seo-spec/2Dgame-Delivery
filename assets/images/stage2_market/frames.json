@@ -52,5 +52,23 @@
       256,
       256
     ]
+  },
+  "convenience_store_v1.png": {
+    "reference_rect": [
+      10,
+      8,
+      236,
+      240
+    ],
+    "source_rect": [
+      116,
+      78,
+      1022,
+      1115
+    ],
+    "reference_size": [
+      256,
+      256
+    ]
   }
 }

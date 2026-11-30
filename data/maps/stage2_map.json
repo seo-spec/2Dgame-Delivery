@@ -1509,7 +1509,7 @@
         256,
         256
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage2_market/convenience_store_v1.png",
       "collision": {
         "offset": [
           0,
@@ -1519,7 +1519,8 @@
           224,
           224
         ]
-      }
+      },
+      "building_type": "convenience_store"
     },
     {
       "id": "s2_block_06",
@@ -1555,7 +1556,7 @@
         256,
         256
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage2_market/convenience_store_v1.png",
       "collision": {
         "offset": [
           0,
@@ -1565,7 +1566,8 @@
           224,
           224
         ]
-      }
+      },
+      "building_type": "convenience_store"
     },
     {
       "id": "s2_block_08",
@@ -1670,7 +1672,7 @@
         256,
         256
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage2_market/convenience_store_v1.png",
       "collision": {
         "offset": [
           0,
@@ -1680,7 +1682,8 @@
           224,
           224
         ]
-      }
+      },
+      "building_type": "convenience_store"
     },
     {
       "id": "s2_block_15",
@@ -3698,144 +3701,6 @@
           38
         ]
       }
-    },
-    {
-      "id": "s2_kiosk_0",
-      "asset": "utility_cabinet",
-      "position": [
-        2064,
-        2110
-      ],
-      "size": [
-        104,
-        96
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          76,
-          78
-        ]
-      },
-      "resource": "assets/images/stage2_city/station_kiosk_v1.png"
-    },
-    {
-      "id": "s2_kiosk_1",
-      "asset": "utility_cabinet",
-      "position": [
-        3036,
-        2110
-      ],
-      "size": [
-        104,
-        96
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          76,
-          78
-        ]
-      },
-      "resource": "assets/images/stage2_city/station_kiosk_v1.png"
-    },
-    {
-      "id": "s2_kiosk_2",
-      "asset": "utility_cabinet",
-      "position": [
-        1690,
-        1200
-      ],
-      "size": [
-        104,
-        96
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          76,
-          78
-        ]
-      },
-      "resource": "assets/images/stage2_city/station_kiosk_v1.png"
-    },
-    {
-      "id": "s2_kiosk_3",
-      "asset": "utility_cabinet",
-      "position": [
-        2664,
-        1140
-      ],
-      "size": [
-        104,
-        96
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          76,
-          78
-        ]
-      },
-      "resource": "assets/images/stage2_city/station_kiosk_v1.png"
-    },
-    {
-      "id": "s2_kiosk_4",
-      "asset": "utility_cabinet",
-      "position": [
-        3400,
-        1210
-      ],
-      "size": [
-        104,
-        96
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          76,
-          78
-        ]
-      },
-      "resource": "assets/images/stage2_city/station_kiosk_v1.png"
-    },
-    {
-      "id": "s2_kiosk_5",
-      "asset": "utility_cabinet",
-      "position": [
-        4050,
-        1930
-      ],
-      "size": [
-        104,
-        96
-      ],
-      "collision": {
-        "offset": [
-          0,
-          0
-        ],
-        "size": [
-          76,
-          78
-        ]
-      },
-      "resource": "assets/images/stage2_city/station_kiosk_v1.png"
     },
     {
       "id": "s2_life_detail_0",

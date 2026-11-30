@@ -21,19 +21,26 @@ class Stage2VisualTests(unittest.TestCase):
             again=TrafficAI(model,traffic.signals)
             self.assertEqual(again.signals,[])
 
-    def test_kiosks_do_not_overlap_buildings_or_asphalt(self):
+    def test_kiosks_are_removed_and_stores_keep_existing_footprints(self):
         model,_=ground_inputs(2)
         def bounds(item):
             x,y=item['position'];w,h=item['size']
             return x-w/2,y-h/2,x+w/2,y+h/2
         def overlap(a,b):
             return a[0]<b[2] and a[2]>b[0] and a[1]<b[3] and a[3]>b[1]
-        for prop in model.config['props']:
-            if not prop.get('id','').startswith('s2_kiosk_'):
-                continue
-            with self.subTest(prop=prop['id']):
-                area=bounds(prop)
-                self.assertFalse(any(overlap(area,bounds(b)) for b in model.config['buildings']))
+        self.assertFalse(any('station_kiosk' in p.get('resource','') or p.get('id','').startswith('s2_kiosk_')
+                             for p in model.config['props']))
+        expected={'s2_block_14':[2250,2220],'s2_block_05':[3450,1020],'s2_block_07':[1350,2820]}
+        stores=[b for b in model.config['buildings'] if b.get('building_type')=='convenience_store']
+        self.assertEqual({b['id'] for b in stores},set(expected))
+        for store in stores:
+            with self.subTest(store=store['id']):
+                self.assertNotIn('delivery_zone',store)
+                self.assertEqual(store['position'],expected[store['id']])
+                self.assertEqual(store['size'],[256,256])
+                self.assertEqual(store['collision'],{'offset':[0,4],'size':[224,224]})
+                area=bounds(store)
+                self.assertFalse(any(overlap(area,bounds(b)) for b in model.config['buildings'] if b is not store))
                 self.assertFalse(any(overlap(area,r) for r in model.road_surface.rectangles))
 
 
