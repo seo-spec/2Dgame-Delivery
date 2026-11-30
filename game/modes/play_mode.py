@@ -52,6 +52,7 @@ from game.systems.stage import GameController, StageState
 from game.ui.hud import CargoDebugText
 from game.ui.meteor_notices import MeteorNotices
 from game.ui.delivery_markers import ZoneMarkers
+from game.ui.stage_intro import StageIntro
 
 
 motorcycle = None
@@ -79,6 +80,7 @@ paused = False
 pause_selection = 0
 _prepared_for_entry = False
 current_stage = None
+stage_intro = None
 _stage_transition_pending = False
 
 
@@ -90,6 +92,7 @@ def prepare_for_entry():
 
 
 def init(stage_config=None):
+    global stage_intro
     global _stage_transition_pending
     _stage_transition_pending = False
     global current_stage
@@ -187,11 +190,14 @@ def init(stage_config=None):
     game_world.add_object(motorcycle, game_world.ACTORS)
     camera.follow(motorcycle.x, motorcycle.y)
     cargo_debug_text = CargoDebugText(delivery_count=len(delivery_houses))
+    stage_intro = StageIntro(current_stage, cargo_debug_text.menu_font)
     minimap = MiniMap(road_map, cargo_debug_text.font)
     meteor_notices = MeteorNotices(cargo_debug_text.font)
 
 
 def finish():
+    global stage_intro
+    stage_intro = None
     global _prepared_for_entry
     _prepared_for_entry = False
     global traffic_penalties, traffic_ai
@@ -415,6 +421,8 @@ def update():
     delivery_requested = False
     raw_dt = game_framework.frame_time
     frame_dt = min(MAX_FRAME_TIME, max(0.0, raw_dt)) if isfinite(raw_dt) else 0.0
+    if stage_intro is not None and stage_intro.image is not None:
+        stage_intro.update(frame_dt)
     if raw_dt > MAX_FRAME_TIME and debug_view.enabled:
         print(f'[시간 보정] 실제 프레임={raw_dt:.3f}초, 적용={frame_dt:.3f}초, 초과 구간은 정지 취급')
     steps = max(1, ceil(frame_dt / MAX_STEP_TIME))
@@ -627,6 +635,8 @@ def draw():
     cargo_debug_text.draw_signal_penalty(traffic_penalties)
     if not paused:
         cargo_debug_text.draw_notices()
+        if stage_intro is not None and controller.state not in (StageState.FAILED, StageState.CLEAR):
+            stage_intro.draw()
     if paused:
         cargo_debug_text.draw_pause_menu(pause_selection)
     present_started = perf_counter()
