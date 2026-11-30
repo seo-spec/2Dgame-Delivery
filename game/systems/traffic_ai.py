@@ -318,6 +318,11 @@ class TrafficAI:
                 if not circle_touches_bounds(x,y,lookahead+vehicle.length,obstacle.bounds):
                     continue
             nearby.append(obstacle)
+        player_distance = hypot(player_start[0]-x, player_start[1]-y)
+        player_travel = hypot(player_end[0]-player_start[0], player_end[1]-player_start[1])
+        player_near = player_distance <= lookahead + vehicle.length + player_radius + player_travel + GAP
+        if not nearby and not player_near:
+            return lookahead, '주행'
         samples = max(1, ceil(lookahead / 5))
         for index in range(samples+1):
             advance = lookahead * index / samples
@@ -335,7 +340,7 @@ class TrafficAI:
                     if blocked:
                         return max(0.0, advance - 5), '장애물 대기'
                 # 플레이어가 이번 분할 프레임에 이동할 선분 전체를 본다.
-                if (hypot(circle.x-player_start[0],circle.y-player_start[1]) <= circle.radius+player_radius+GAP
+                if player_near and (hypot(circle.x-player_start[0],circle.y-player_start[1]) <= circle.radius+player_radius+GAP
                     or _sweep_round(*player_start, player_end[0]-player_start[0],
                                     player_end[1]-player_start[1], circle.x,circle.y,
                                     circle.radius+player_radius+GAP) is not None):

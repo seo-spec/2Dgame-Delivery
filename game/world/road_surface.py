@@ -1,4 +1,4 @@
-"""도로 사각형 합집합의 월드 좌표 판정. 렌더러나 화면 색상에 의존하지 않는다."""
+﻿"""도로 사각형 합집합의 월드 좌표 판정. 렌더러나 화면 색상에 의존하지 않는다."""
 
 from math import isfinite, sqrt
 
@@ -38,6 +38,11 @@ class RoadSurface:
             return False
         if radius == 0:
             return self.contains_point(x, y)
+        # 직선 도로 사각형 하나가 원 전체를 포함하면 띠별 합집합 계산을 생략한다.
+        if any(left <= x-radius and right >= x+radius
+               and bottom <= y-radius and top >= y+radius
+               for left, bottom, right, top in self.rectangles):
+            return True
         low, high = y - radius, y + radius
         rectangles = [rect for rect in self.rectangles
                       if rect[0] <= x + radius and rect[2] >= x - radius
@@ -63,3 +68,4 @@ class RoadSurface:
             if covered_to < required_right:
                 return False
         return True
+
