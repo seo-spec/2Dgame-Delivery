@@ -16,5 +16,5 @@ TRAFFIC_SPRITES = {
                   'clip':(0,0,32,64), 'width':40.0, 'length':78.0},
     'city_bus': {'path':TRAFFIC_ASSET_DIR.parent / 'stage2_city/city_bus_v1.png',
                  'compact':True, 'texture_size':(64,160), 'clip':(0,0,64,160),
-                 'width':38.0,'length':96.0},
+                 'width':44.0,'length':116.0},
 }
