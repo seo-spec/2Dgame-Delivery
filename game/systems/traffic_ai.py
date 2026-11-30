@@ -12,6 +12,7 @@ from game.systems.static_collision import (CircleObstacle, RectObstacle, circle_
                                            _sweep_round)
 from game.world.traffic_signal import TrafficSignal
 from game.systems.city_pedestrians import Pedestrian, WalkingNetwork
+from game.core import loading_feedback
 
 ROOT = Path(__file__).resolve().parents[2]
 GAP = 8.0
@@ -90,6 +91,23 @@ class Route:
             ceiling = min(ceiling, (corner_speed**2 + 2*BRAKING*ahead)**.5)
         return ceiling
 
+    def junction_spans(self, center, radius):
+        """진입 전에 차체까지 멈출 수 있도록 넓힌 교차로 구간을 초기화 때 구한다."""
+        count = ceil(self.length/8)
+        step = self.length/count
+        inside = [hypot(self.pose(i*step)[0]-center[0],
+                        self.pose(i*step)[1]-center[1]) <= radius for i in range(count)]
+        spans = []
+        if not any(inside) or all(inside):
+            return spans
+        for i in range(count):
+            if inside[i] and not inside[i-1]:
+                j = i+1
+                while inside[j%count]:
+                    j += 1
+                spans.append((((i-1)*step)%self.length,(j-i+1)*step))
+        return spans
+
     def point_distance(self, point):
         for offset,length,item in self.parts:
             if item['kind'] != 'line':
@@ -149,6 +167,10 @@ class TrafficAI:
         self.previous_circles = {}
         self.motion_dt = 0.0
         self.signals = []
+        self.junctions = []
+        self.junction_owners = {}
+        self.junction_requests = {}
+        self.clock = 0.0
         path = road_map.config.get('traffic_routes_file')
         if road_map.stage_config.stage_id != 2 or not path:
             return
@@ -209,6 +231,37 @@ class TrafficAI:
             self.vehicles.append(vehicle)
             self.signal_stops[obstacle_id] = [(signal, stop) for signal in all_signals
                 if (stop := vehicle.route.signal_stop(signal, length/2)) is not None]
+        # 통행 순서를 차들이 서로 접촉하기 전에 결정한다. 교차로 밖 차간 대기는 기존 규칙이다.
+        for tile,mask in road_map.roads.items():
+            if mask.bit_count()<3:
+                continue
+            center = tuple((v+.5)*road_map.tile_size for v in tile)
+            spans = {}
+            for vehicle in self.vehicles:
+                loading_feedback.checkpoint()
+                spans[vehicle.obstacle_id] = vehicle.route.junction_spans(
+                    center,road_map.geometry.road_width/2+vehicle.length/2+GAP+8)
+            self.junctions.append(spans)
+        placed = []
+        occupied = set()
+        for vehicle in self.vehicles:
+            initial = vehicle.distance
+            for offset in range(0,ceil(vehicle.route.length),32):
+                vehicle.distance = (initial+offset)%vehicle.route.length
+                if not all(road_map.is_circle_on_road(c.x,c.y,c.radius) for c in vehicle.circles()):
+                    continue
+                zones = {i for i,spans in enumerate(self.junctions)
+                         if self._junction_position(vehicle,spans)[0]}
+                if zones & occupied:
+                    continue
+                if any(hypot(a.x-b.x,a.y-b.y)<a.radius+b.radius+GAP+12
+                       for a in vehicle.circles() for b in placed):
+                    continue
+                placed.extend(vehicle.circles())
+                occupied.update(zones)
+                break
+            else:
+                raise ValueError('교통 차량의 안전한 시작 위치를 찾지 못했습니다.')
         if data.get('pedestrians'):
             directory=ROOT/'assets/images/stage2_city'
             sheets=[]
@@ -274,10 +327,51 @@ class TrafficAI:
                     return max(0.0, advance - 5), '플레이어 대기'
         return lookahead, '주행'
 
+    @staticmethod
+    def _junction_position(vehicle, spans):
+        ahead = vehicle.route.length
+        for start,length in spans.get(vehicle.obstacle_id,()):
+            if (vehicle.distance-start)%vehicle.route.length <= length:
+                return True,0.0
+            ahead = min(ahead,(start-vehicle.distance)%vehicle.route.length)
+        return False,ahead
+
+    def _reserve_junctions(self):
+        limits = {}
+        for index,spans in enumerate(self.junctions):
+            requests = []
+            for vehicle in self.vehicles:
+                inside,ahead = self._junction_position(vehicle,spans)
+                horizon = vehicle.speed**2/(2*BRAKING)+vehicle.length+60
+                key = (index,vehicle.obstacle_id)
+                # 빨간 신호 앞의 차가 빈 교차로를 선점하지 않도록 한다.
+                red = any(signal.state=='red' and
+                          (stop-vehicle.distance)%vehicle.route.length
+                          < ahead+vehicle.length+self.road_map.geometry.road_width
+                          for signal,stop in self.signal_stops[vehicle.obstacle_id])
+                if inside or (ahead<horizon and not red and vehicle.dwell_remaining<=0):
+                    since = self.junction_requests.setdefault(key,self.clock)
+                    requests.append((not inside,since,vehicle.obstacle_id,ahead))
+                else:
+                    self.junction_requests.pop(key,None)
+            owner = self.junction_owners.get(index)
+            if not any(r[2]==owner for r in requests):
+                owner = min(requests,key=lambda r:(r[0],r[3],r[1],r[2]))[2] if requests else None
+            # 이미 진입한 차는 차체가 완전히 빠져나갈 때까지 우선권을 유지한다.
+            self.junction_owners[index] = owner
+            for vehicle in self.vehicles:
+                inside,ahead = self._junction_position(vehicle,spans)
+                if vehicle.obstacle_id!=owner and not inside:
+                    limits[vehicle.obstacle_id] = min(limits.get(vehicle.obstacle_id,float('inf')),
+                                                      max(0.0,ahead-1.0))
+        return limits
+
     def advance(self, dt, static, meteors, player_start, player_end, player_radius):
         if dt <= 0:
             return
         self.motion_dt = dt
+        self.clock += dt
+        junction_limits = self._reserve_junctions()
         self.previous_circles = {v.obstacle_id:v.circles() for v in self.actors}
         snapshot = self.obstacles
         hazards = tuple(item if isinstance(item, CircleObstacle) else
@@ -293,6 +387,8 @@ class TrafficAI:
             others = [c for c in snapshot if c.obstacle_id != vehicle.obstacle_id]
             gap, reason = self._obstacle_gap(vehicle,lookahead,(*static,*hazards,*others),
                                               player_start,player_end,player_radius)
+            if junction_limits.get(vehicle.obstacle_id,float('inf')) <= gap:
+                gap,reason = junction_limits[vehicle.obstacle_id],'교차로 진입 대기'
             for signal, stop in self.signal_stops[vehicle.obstacle_id]:
                 ahead = (stop-vehicle.distance) % vehicle.route.length
                 if ahead > vehicle.route.length-4:

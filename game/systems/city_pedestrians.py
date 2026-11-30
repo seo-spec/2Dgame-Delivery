@@ -11,6 +11,7 @@ class WalkingNetwork:
     STEP = 16
 
     def __init__(self, bounds, road_map, obstacles):
+        self.bounds = bounds
         l,b,r,t = bounds
         nearby = tuple(o for o in obstacles if not
                        (o.bounds[2]<l-10 or o.bounds[0]>r+10 or o.bounds[3]<b-10 or o.bounds[1]>t+10))
@@ -34,14 +35,15 @@ class WalkingNetwork:
     def nearest(self, point):
         return min(self.edges,key=lambda p:hypot(p[0]-point[0],p[1]-point[1]),default=None)
 
-    def trip(self, start, previous, rng):
+    def trip(self, start, previous, rng, blocked=(), destination=None):
+        blocked = set(blocked)
         parents = {start:None}
         distances = {start:0}
         queue = deque([start])
         while queue:
             node = queue.popleft()
             for neighbor in self.edges[node]:
-                if neighbor not in parents:
+                if neighbor not in parents and neighbor not in blocked:
                     parents[neighbor] = node
                     distances[neighbor] = distances[node]+1
                     queue.append(neighbor)
@@ -53,7 +55,7 @@ class WalkingNetwork:
             candidates = [p for p in parents if p!=start]
         if not candidates:
             return []
-        path = [rng.choice(candidates)]
+        path = [destination if destination in parents and destination!=start else rng.choice(candidates)]
         while parents[path[-1]] is not None:
             path.append(parents[path[-1]])
         return list(reversed(path))[1:]
@@ -81,6 +83,8 @@ class Pedestrian:
         self.segment_origin = start
         self.path = [] if start is None else network.trip(start,None,self.rng)
         self.waiting_time = 0.0
+        self.replan_cooldown = 0.0
+        self.completed_trips = 0
         if start is None or not self.path:
             print(f"[보행] {spec['id']}: 연결된 보행 경로가 없어 대기합니다.")
 
@@ -105,6 +109,7 @@ class Pedestrian:
         self.moving = False
         if dt<=0:
             return
+        self.replan_cooldown = max(0.0,self.replan_cooldown-dt)
         if self.pause_remaining>0:
             self.pause_remaining=max(0.0,self.pause_remaining-dt)
             return
@@ -130,14 +135,26 @@ class Pedestrian:
                                     player_end[1]-player_start[1],nx,ny,player_radius+15) is not None)
         if blocked:
             self.waiting_time += dt
-            # 마주 보고 막히면 마지막 연결점까지 물러나 다른 목적지를 고른다.
-            if self.waiting_time>=2.5:
+            # 막힌 사람/운석이 점유한 노드를 제외하고 경로를 다시 고른다.
+            if self.waiting_time>=.7 and self.replan_cooldown<=0:
+                occupied = set()
+                # 정적 장애물은 이미 보행망에 반영했다. 주변의 동적 원만 다시 확인한다.
+                dynamic = [o for o in obstacles if isinstance(o,CircleObstacle)
+                           and circle_touches_bounds(o.x,o.y,o.radius+12,self.network.bounds)]
+                for point in self.network.edges:
+                    for obstacle in dynamic:
+                        covered = hypot(point[0]-obstacle.x,point[1]-obstacle.y)<obstacle.radius+12
+                        if covered:
+                            occupied.add(point)
+                            break
                 if (self.x,self.y) in self.network.edges:
-                    self.path = self.network.trip((self.x,self.y),target,self.rng)
-                elif self.segment_origin is not None:
+                    alternative = self.network.trip((self.x,self.y),self.previous_origin,
+                                                    self.rng,occupied,self.path[-1])
+                    if alternative:
+                        self.path = alternative
+                elif self.segment_origin is not None and self.waiting_time>=1.5:
                     self.path = [self.segment_origin]
-                self.pause_remaining = self.rng.uniform(.3,1.0)
-                self.waiting_time = 0.0
+                self.replan_cooldown = 1.0
             return
         self.waiting_time = 0.0
         self.moving = True
@@ -150,7 +167,10 @@ class Pedestrian:
             self.segment_origin = target
             self.path.pop(0)
             if not self.path:
-                self.pause_remaining = self.rng.uniform(1.2,3.8)
+                self.completed_trips += 1
+                # 매 도착/후퇴마다 오래 쉬지 않는다. 실제 이동 세 번에 한 번만 짧게 쉰다.
+                self.pause_remaining = (self.rng.uniform(.5,1.2)
+                                        if self.completed_trips%3==0 else 0.0)
                 self.previous_origin = self.trip_origin
 
     def draw(self, camera):
