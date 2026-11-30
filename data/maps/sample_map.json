@@ -1,4 +1,12 @@
 {
+  "building_resources": {
+    "building": "assets/images/stage1_oblique/house.png",
+    "blue_house": "assets/images/stage1_oblique/blue_house.png",
+    "shop": "assets/images/stage1_oblique/shop.png",
+    "delivery_depot": "assets/images/stage1_oblique/depot.png",
+    "cafe": "assets/images/stage1_oblique/cafe.png",
+    "apartment": "assets/images/stage1_oblique/apartment.png"
+  },
   "tile_size": 300,
   "spawn": [750, 450],
   "road_finish": {

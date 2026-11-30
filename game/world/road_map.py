@@ -288,6 +288,8 @@ def create_decorations(camera, config, roads):
         start_spec = get_asset_spec(asset, item.get('id'))
         start_image = None
         resource = item.get('resource')
+        if is_building and not resource:
+            resource = config.get('building_resources', {}).get(asset)
         if resource:
             key = ('stage_resource', resource, tuple(item['size']))
             if key not in images:
@@ -300,7 +302,7 @@ def create_decorations(camera, config, roads):
                     images[key] = None
             start_image = images[key]
             if start_image is not None and asset == 'delivery_depot':
-                depot_layout = 'stage2_market'
+                depot_layout = 'oblique' if resource.endswith('/stage1_oblique/depot.png') else 'stage2_market'
         if start_image is None and start_spec:
             key = ('title_v2', *start_spec)
             if key not in images:

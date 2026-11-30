@@ -1,0 +1,110 @@
+{
+    "cafe.png":  {
+                     "source_rect":  [
+                                         0,
+                                         0,
+                                         443,
+                                         350
+                                     ],
+                     "reference_size":  [
+                                            1254,
+                                            1254
+                                        ],
+                     "reference_rect":  [
+                                            216,
+                                            252,
+                                            821,
+                                            799
+                                        ]
+                 },
+    "shop.png":  {
+                     "source_rect":  [
+                                         0,
+                                         0,
+                                         386,
+                                         325
+                                     ],
+                     "reference_size":  [
+                                            1254,
+                                            1254
+                                        ],
+                     "reference_rect":  [
+                                            88,
+                                            288,
+                                            1079,
+                                            677
+                                        ]
+                 },
+    "house.png":  {
+                      "source_rect":  [
+                                          0,
+                                          0,
+                                          478,
+                                          350
+                                      ],
+                      "reference_size":  [
+                                             1254,
+                                             1254
+                                         ],
+                      "reference_rect":  [
+                                             146,
+                                             310,
+                                             961,
+                                             661
+                                         ]
+                  },
+    "apartment.png":  {
+                          "source_rect":  [
+                                              0,
+                                              0,
+                                              442,
+                                              410
+                                          ],
+                          "reference_size":  [
+                                                 1254,
+                                                 1254
+                                             ],
+                          "reference_rect":  [
+                                                 72,
+                                                 228,
+                                                 1109,
+                                                 821
+                                             ]
+                      },
+    "blue_house.png":  {
+                           "source_rect":  [
+                                               0,
+                                               0,
+                                               498,
+                                               351
+                                           ],
+                           "reference_size":  [
+                                                  1254,
+                                                  1254
+                                              ],
+                           "reference_rect":  [
+                                                  58,
+                                                  298,
+                                                  1139,
+                                                  663
+                                              ]
+                       },
+    "depot.png":  {
+                      "source_rect":  [
+                                          0,
+                                          0,
+                                          499,
+                                          379
+                                      ],
+                      "reference_size":  [
+                                             1254,
+                                             1254
+                                         ],
+                      "reference_rect":  [
+                                             60,
+                                             62,
+                                             1135,
+                                             1083
+                                         ]
+                  }
+}
