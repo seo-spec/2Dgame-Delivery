@@ -133,14 +133,14 @@ class CargoDebugText:
                                  target=self.delivery_target)
 
         if controller.state == StageState.RETURNING:
-            self._notice('배송 완료! 미니맵의 복귀 지점으로 이동하세요. 배달소 구역에 들어가면 완료됩니다.')
+            self._notice('배송 완료! 미니맵의 배달소로 복귀하세요.\n배달소 복귀 구역에 들어가면 완료됩니다.')
         elif controller.state == StageState.FAILED:
             self.draw_failure_hint(delivery_houses, total_revenue, controller)
         elif waiting:
-            self._notice('먼저 미니맵의 배달소로 이동하세요. 화물 수령 → 고객 배송 → 배달소 복귀')
+            self._notice('미니맵의 배달소에서 화물을 수령하세요.\n수령 → 고객 배송 → 배달소 복귀')
         elif controller.state == StageState.DELIVERING and not self.delivery_feedback:
             self._notice(f'남은 배송 {len(delivery_houses) - completed}곳 · '
-                         '우측 배송지 이름을 미니맵과 고객 이름표에서 찾으세요. 배송 후 배달소 복귀')
+                         '미니맵·고객 이름표로 확인하세요.\n모든 배송을 마친 뒤 배달소로 복귀하세요.')
         if self.delivery_feedback:
             # 경고(90)/실패(100)/조작(70)보다 뒤, 일반 상태(20)보다 먼저 놓는다.
             self._notice(self.delivery_feedback[0], kind='배송', priority=60)

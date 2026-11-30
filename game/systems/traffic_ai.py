@@ -179,14 +179,16 @@ class TrafficAI:
         data = json.loads((ROOT / path).read_text(encoding='utf-8'))
         if not data.get('enabled'):
             return
-        # 경로가 지나는 기존 T자 도로에 실제로 그려지는 신호 객체를 만든다.
+        # 추가 데이터가 남아 있어도 십자 교차로에만 신호를 허용한다.
         # 화면·NPC·기존 벌금 시스템이 같은 신호 객체를 공유한다.
         for node in data.get('signal_nodes', []):
             column, row = node['tile']
             mask = road_map.roads.get((column, row), 0)
             center = ((column+.5)*road_map.tile_size, (row+.5)*road_map.tile_size)
-            if mask.bit_count() < 3:
-                raise ValueError('교통 신호는 실제 교차로에만 연결할 수 있습니다.')
+            if mask != 15:
+                continue
+            if any(signal.center==center for signal in signals):
+                continue  # 월드에서 이미 만든 십자 신호를 중복 생성하지 않는다.
             for fx, fy, incoming_bit in ((1,0,8),(-1,0,2),(0,1,4),(0,-1,1)):
                 if mask & incoming_bit:
                     self.signals.append(TrafficSignal(self.camera, center, (fx,fy),

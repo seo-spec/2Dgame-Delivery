@@ -2,26 +2,7 @@
   "stage_id": 2,
   "enabled": true,
   "status": "배회 제거·건물 출입·실제 정류장 승하차 연결, 화면 검증 미완료",
-  "signal_nodes": [
-    {
-      "tile": [
-        6,
-        1
-      ]
-    },
-    {
-      "tile": [
-        10,
-        8
-      ]
-    },
-    {
-      "tile": [
-        10,
-        4
-      ]
-    }
-  ],
+  "signal_nodes": [],
   "road_width": 112,
   "lane_offset": 28,
   "driving_side": "right",

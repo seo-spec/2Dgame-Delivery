@@ -3703,8 +3703,8 @@
       "id": "s2_kiosk_0",
       "asset": "utility_cabinet",
       "position": [
-        2300,
-        2060
+        2064,
+        2110
       ],
       "size": [
         104,
@@ -3726,8 +3726,8 @@
       "id": "s2_kiosk_1",
       "asset": "utility_cabinet",
       "position": [
-        3000,
-        2060
+        3036,
+        2110
       ],
       "size": [
         104,
@@ -3772,7 +3772,7 @@
       "id": "s2_kiosk_3",
       "asset": "utility_cabinet",
       "position": [
-        2650,
+        2664,
         1140
       ],
       "size": [
@@ -3796,7 +3796,7 @@
       "asset": "utility_cabinet",
       "position": [
         3400,
-        1170
+        1210
       ],
       "size": [
         104,
