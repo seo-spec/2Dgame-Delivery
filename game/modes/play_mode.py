@@ -46,7 +46,7 @@ from game.world.road_map import RoadMap, create_decorations
 from game.world.traffic_signal import TrafficSignal
 from game.systems.traffic_penalties import TrafficPenalties
 from game.systems.traffic_ai import TrafficAI
-from game.config.stages import get_selected_stage, get_next_stage, select_stage
+from game.config.stages import get_selected_stage, get_next_stage, select_stage, unlock_next_stage
 from game.config.simulation import MAX_FRAME_TIME, MAX_STEP_TIME
 from game.systems.stage import GameController, StageState
 from game.ui.hud import CargoDebugText
@@ -241,6 +241,7 @@ def continue_after_clear():
     if controller.state != StageState.CLEAR or _stage_transition_pending:
         return False
     following = get_next_stage(current_stage)
+    unlock_next_stage(current_stage)
     _stage_transition_pending = True
     if following is not None:
         from game.modes import loading_mode
@@ -551,6 +552,7 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
               + (f': {controller.failure_reason}' if controller.failure_reason else ''))
     # 이동·충돌과 배송 상태 판정 후, 복귀 중일 때만 중심 좌표로 도착을 판정한다.
     if controller.check_return(motorcycle.x, motorcycle.y, pickup_bounds):
+        unlock_next_stage(current_stage)
         completed = sum(house.delivered for house in delivery_houses)
         print(f'[STAGE CLEAR] 배송={completed}/{len(delivery_houses)}, '
               f'최종 수익={total_revenue}원, 목표={controller.target_revenue}원')

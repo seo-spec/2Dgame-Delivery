@@ -42,6 +42,25 @@ STAGE_2 = StageConfig(
                                                (750, 220.0)))), ready=True, shuffle_deadlines=False)
 STAGES = {1: STAGE_1, 2: STAGE_2}
 _selected_stage_id = 1
+_unlocked_stage_ids = {1}  # 실행 중 진행만 유지한다. 파일 저장은 하지 않는다.
+
+
+def is_stage_unlocked(stage_id):
+    return stage_id in _unlocked_stage_ids and stage_id in STAGES and STAGES[stage_id].ready
+
+
+def unlock_next_stage(stage):
+    following = get_next_stage(stage)
+    if following is not None:
+        _unlocked_stage_ids.add(following.stage_id)
+
+
+def toggle_stage_two_lock():
+    if 2 in _unlocked_stage_ids:
+        _unlocked_stage_ids.remove(2)
+    else:
+        _unlocked_stage_ids.add(2)
+    return is_stage_unlocked(2)
 
 
 def get_stage(stage_id=1):

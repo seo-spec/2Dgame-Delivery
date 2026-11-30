@@ -1,12 +1,12 @@
 """타이틀과 플레이 사이의 스테이지 선택. 미완성 단계는 진입하지 않는다."""
 from pathlib import Path
 from pico2d import (SDL_KEYDOWN,SDL_MOUSEBUTTONDOWN,SDL_MOUSEMOTION,SDL_QUIT,
-                    SDLK_ESCAPE,SDLK_RETURN,SDLK_LEFT,SDLK_RIGHT,
+                    SDLK_ESCAPE,SDLK_RETURN,SDLK_LEFT,SDLK_RIGHT,SDLK_1,
                     get_events,get_canvas_width,get_canvas_height,clear_canvas,
                     update_canvas,draw_rectangle)
 from game.core import game_framework
 from game.config.fonts import FONT_PATH
-from game.config.stages import STAGES,get_selected_stage,select_stage
+from game.config.stages import STAGES,get_selected_stage,select_stage,is_stage_unlocked,toggle_stage_two_lock
 from game.ui.cached_font import CachedFont
 from game.ui.progress_hud import PANEL,EDGE,HIGHLIGHT,CREAM,MINT,AMBER,MUTED
 from game.world.start_scene_art import load_compact_image
@@ -69,7 +69,7 @@ def contains(bounds,x,y):
 
 def available(stage_id):
     stage=STAGES.get(stage_id)
-    return stage is not None and stage.ready
+    return stage is not None and stage.ready and is_stage_unlocked(stage_id)
 
 
 def activate_selection():
@@ -78,7 +78,9 @@ def activate_selection():
         return False
     stage_id=STAGE_IDS[selection]
     if not available(stage_id):
-        error='아직 준비 중인 스테이지입니다.'
+        stage=STAGES.get(stage_id)
+        error=('1스테이지를 클리어하면 열립니다.' if stage is not None and stage.ready
+               else '아직 준비 중인 스테이지입니다.')
         return False
     try:
         select_stage(stage_id)
@@ -110,6 +112,10 @@ def handle_events():
         if transition_pending:
             continue
         if event.type==SDL_KEYDOWN and not getattr(event,'repeat',0):
+            if event.key==SDLK_1:
+                opened=toggle_stage_two_lock()
+                error='치트: 2스테이지 '+('잠금 해제' if opened else '잠금')
+                continue
             if event.key==SDLK_ESCAPE:
                 back();return
             if event.key in (SDLK_LEFT,SDLK_RIGHT):
@@ -155,8 +161,10 @@ def draw():
     title_font.draw(width/2-120,height-92,'스테이지 선택',CREAM,max_width=300)
     for index,stage_id in enumerate(STAGE_IDS):
         left,bottom,right,top=card_bounds(index)
-        ready=available(stage_id)
-        color=MINT if selection==index and ready else AMBER if selection==index else EDGE
+        stage=STAGES.get(stage_id)
+        ready=stage is not None and stage.ready
+        unlocked=available(stage_id)
+        color=MINT if selection==index and unlocked else AMBER if selection==index else EDGE
         box((left,bottom,right,top),color)
         box((left+3,bottom+3,right-3,top-3),PANEL)
         box((left+5,top-6,right-5,top-4),HIGHLIGHT)
@@ -165,15 +173,26 @@ def draw():
         image_width=right-left-24
         image_height=image_width*.75
         if image is not None:
-            image.draw((left+right)/2,top-50-image_height/2,image_width,image_height)
+            image.opacify(1.0 if unlocked else .25)
+            try:
+                image.draw((left+right)/2,top-50-image_height/2,image_width,image_height)
+            finally:
+                image.opacify(1.0)
         else:
             box((left+12,top-50-image_height,right-12,top-50),EDGE)
             title_font.draw((left+right)/2-12,top-50-image_height/2,'?',MUTED,max_width=40)
-        stage=STAGES.get(stage_id)
+        if ready and not unlocked:
+            cx,cy=(left+right)/2,top-50-image_height/2
+            box((cx-14,cy+12,cx-8,cy+32),AMBER)
+            box((cx+8,cy+12,cx+14,cy+32),AMBER)
+            box((cx-8,cy+26,cx+8,cy+32),AMBER)
+            box((cx-22,cy-16,cx+22,cy+16),AMBER)
+            box((cx-3,cy-7,cx+3,cy+4),PANEL)
         font.draw(left+16,bottom+62,stage.name if ready else '준비 중',CREAM if ready else MUTED,
                   max_width=right-left-32)
-        detail=(f'배송 {len(stage.deliveries)}곳 · 목표 {stage.target_revenue:,}원' if ready
-                else '다음 배달 구역을 준비하고 있어요')
+        detail=(f'배송 {len(stage.deliveries)}곳 · 목표 {stage.target_revenue:,}원' if unlocked
+                else '1스테이지 클리어 후 해제' if ready else '다음 배달 구역을 준비하고 있어요')
         font.draw(left+16,bottom+30,detail,MUTED,max_width=right-left-32)
     font.draw(136,92,error or '← → 선택 · Enter 시작 · 카드 클릭으로 시작',AMBER if error else CREAM,max_width=width-272)
+    font.draw(136,60,'치트 1: 2스테이지 잠금 / 해제',MUTED,max_width=width-272)
     update_canvas()

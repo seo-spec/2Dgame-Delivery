@@ -9,11 +9,16 @@ from game.systems.stage import StageState
 
 class StageTransitionTests(unittest.TestCase):
     def setUp(self):
+        self.unlocked=stages._unlocked_stage_ids.copy()
+        stages._unlocked_stage_ids.clear()
+        stages._unlocked_stage_ids.add(1)
         self.selected=stages.get_selected_stage().stage_id
         self.old=(play_mode.controller,play_mode.current_stage,play_mode._stage_transition_pending)
         play_mode._stage_transition_pending=False
 
     def tearDown(self):
+        stages._unlocked_stage_ids.clear()
+        stages._unlocked_stage_ids.update(self.unlocked)
         stages.select_stage(self.selected)
         play_mode.controller,play_mode.current_stage,play_mode._stage_transition_pending=self.old
 
@@ -25,6 +30,7 @@ class StageTransitionTests(unittest.TestCase):
             self.assertFalse(play_mode.continue_after_clear())
             change.assert_called_once_with(loading_mode)
         self.assertEqual(stages.get_selected_stage(),stages.STAGE_2)
+        self.assertTrue(stages.is_stage_unlocked(2))
 
     def test_unfinished_stage_cannot_advance(self):
         play_mode.current_stage=stages.STAGE_1

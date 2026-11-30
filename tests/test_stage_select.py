@@ -8,11 +8,15 @@ from game.modes import stage_select_mode as screen,title_mode,play_mode,loading_
 
 class StageSelectTests(unittest.TestCase):
     def setUp(self):
+        self.unlocked=stages._unlocked_stage_ids.copy()
+        stages._unlocked_stage_ids.add(2)
         self.selected=stages.get_selected_stage().stage_id
         self.state=(screen.selection,screen.transition_pending,screen.error)
         screen.transition_pending=False
 
     def tearDown(self):
+        stages._unlocked_stage_ids.clear()
+        stages._unlocked_stage_ids.update(self.unlocked)
         stages.select_stage(self.selected)
         screen.selection,screen.transition_pending,screen.error=self.state
 
@@ -62,6 +66,27 @@ class StageSelectTests(unittest.TestCase):
                 self.assertFalse(play_mode.activate_pause_selection())
                 change.assert_called_once_with(screen)
         self.assertEqual(stages.get_selected_stage(),stages.STAGE_2)
+
+    def test_one_toggles_only_stage_two_and_ignores_key_repeat(self):
+        stages._unlocked_stage_ids.discard(2)
+        press=SimpleNamespace(type=screen.SDL_KEYDOWN,key=screen.SDLK_1,repeat=0)
+        repeat=SimpleNamespace(type=screen.SDL_KEYDOWN,key=screen.SDLK_1,repeat=1)
+        with patch.object(screen,'get_events',return_value=[press,repeat]):
+            screen.handle_events()
+        self.assertTrue(screen.available(2))
+        self.assertTrue(screen.available(1))
+        self.assertFalse(screen.available(3))
+        with patch.object(screen,'get_events',return_value=[press]):
+            screen.handle_events()
+        self.assertFalse(screen.available(2))
+
+    def test_locked_stage_cannot_start(self):
+        stages._unlocked_stage_ids.discard(2)
+        screen.selection=1
+        with patch.object(screen.game_framework,'change_mode') as change:
+            self.assertFalse(screen.activate_selection())
+            change.assert_not_called()
+        self.assertIn('클리어',screen.error)
 
 
 if __name__=='__main__':
