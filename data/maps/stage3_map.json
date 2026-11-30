@@ -1,4 +1,4 @@
-{
+{"traffic_routes_file": "data/maps/stage3_traffic_routes.json",
     "stage_id":  3,
     "district":  "중앙 상업 지구",
     "tile_size":  600,

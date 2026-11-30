@@ -176,7 +176,7 @@ class TrafficAI:
         self.junction_requests = {}
         self.clock = 0.0
         path = road_map.config.get('traffic_routes_file')
-        if road_map.stage_config.stage_id != 2 or not path:
+        if road_map.stage_config.stage_id not in (2, 3) or not path:
             return
         data = json.loads((ROOT / path).read_text(encoding='utf-8'))
         if not data.get('enabled'):

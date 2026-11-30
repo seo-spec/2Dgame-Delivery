@@ -1,0 +1,1512 @@
+{
+  "stage_id": 3,
+  "enabled": true,
+  "signal_nodes": [],
+  "routes": [
+    {
+      "id": "s3_traffic_00",
+      "vehicle": "car",
+      "sprite": "yellow_taxi",
+      "loop": true,
+      "speed_initial": 75,
+      "start_fraction": 0.0,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            925,
+            1200
+          ],
+          "end": [
+            925,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            2400
+          ],
+          "radius": 275,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1200,
+            2675
+          ],
+          "end": [
+            2400,
+            2675
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            2400
+          ],
+          "radius": 275,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2675,
+            2400
+          ],
+          "end": [
+            2675,
+            1200
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            1200
+          ],
+          "radius": 275,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2400,
+            925
+          ],
+          "end": [
+            1200,
+            925
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            1200
+          ],
+          "radius": 275,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_01",
+      "vehicle": "car",
+      "sprite": "teal_sedan",
+      "loop": true,
+      "speed_initial": 75,
+      "start_fraction": 0.5,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            925,
+            1200
+          ],
+          "end": [
+            925,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            2400
+          ],
+          "radius": 275,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1200,
+            2675
+          ],
+          "end": [
+            2400,
+            2675
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            2400
+          ],
+          "radius": 275,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2675,
+            2400
+          ],
+          "end": [
+            2675,
+            1200
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            1200
+          ],
+          "radius": 275,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2400,
+            925
+          ],
+          "end": [
+            1200,
+            925
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            1200
+          ],
+          "radius": 275,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_02",
+      "vehicle": "car",
+      "sprite": "cream_van",
+      "loop": true,
+      "speed_initial": 81,
+      "start_fraction": 0.09,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            975,
+            1200
+          ],
+          "end": [
+            975,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            2400
+          ],
+          "radius": 225,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1200,
+            2625
+          ],
+          "end": [
+            2400,
+            2625
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            2400
+          ],
+          "radius": 225,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2625,
+            2400
+          ],
+          "end": [
+            2625,
+            1200
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            1200
+          ],
+          "radius": 225,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2400,
+            975
+          ],
+          "end": [
+            1200,
+            975
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            1200
+          ],
+          "radius": 225,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_03",
+      "vehicle": "car",
+      "sprite": "orange_car",
+      "loop": true,
+      "speed_initial": 81,
+      "start_fraction": 0.59,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            975,
+            1200
+          ],
+          "end": [
+            975,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            2400
+          ],
+          "radius": 225,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1200,
+            2625
+          ],
+          "end": [
+            2400,
+            2625
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            2400
+          ],
+          "radius": 225,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2625,
+            2400
+          ],
+          "end": [
+            2625,
+            1200
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            1200
+          ],
+          "radius": 225,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2400,
+            975
+          ],
+          "end": [
+            1200,
+            975
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            1200
+          ],
+          "radius": 225,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_04",
+      "vehicle": "car",
+      "sprite": "light_truck",
+      "loop": true,
+      "speed_initial": 87,
+      "start_fraction": 0.18,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            1025,
+            1200
+          ],
+          "end": [
+            1025,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            2400
+          ],
+          "radius": 175,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1200,
+            2575
+          ],
+          "end": [
+            2400,
+            2575
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            2400
+          ],
+          "radius": 175,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2575,
+            2400
+          ],
+          "end": [
+            2575,
+            1200
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            1200
+          ],
+          "radius": 175,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2400,
+            1025
+          ],
+          "end": [
+            1200,
+            1025
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            1200
+          ],
+          "radius": 175,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_05",
+      "vehicle": "car",
+      "sprite": "yellow_taxi",
+      "loop": true,
+      "speed_initial": 87,
+      "start_fraction": 0.6799999999999999,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            1025,
+            1200
+          ],
+          "end": [
+            1025,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            2400
+          ],
+          "radius": 175,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1200,
+            2575
+          ],
+          "end": [
+            2400,
+            2575
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            2400
+          ],
+          "radius": 175,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2575,
+            2400
+          ],
+          "end": [
+            2575,
+            1200
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            1200
+          ],
+          "radius": 175,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2400,
+            1025
+          ],
+          "end": [
+            1200,
+            1025
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            1200
+          ],
+          "radius": 175,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_06",
+      "vehicle": "car",
+      "sprite": "teal_sedan",
+      "loop": true,
+      "speed_initial": 93,
+      "start_fraction": 0.27,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            1075,
+            1200
+          ],
+          "end": [
+            1075,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            2400
+          ],
+          "radius": 125,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1200,
+            2525
+          ],
+          "end": [
+            2400,
+            2525
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            2400
+          ],
+          "radius": 125,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2525,
+            2400
+          ],
+          "end": [
+            2525,
+            1200
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            1200
+          ],
+          "radius": 125,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2400,
+            1075
+          ],
+          "end": [
+            1200,
+            1075
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            1200
+          ],
+          "radius": 125,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_07",
+      "vehicle": "car",
+      "sprite": "cream_van",
+      "loop": true,
+      "speed_initial": 93,
+      "start_fraction": 0.77,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            1075,
+            1200
+          ],
+          "end": [
+            1075,
+            2400
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            2400
+          ],
+          "radius": 125,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            1200,
+            2525
+          ],
+          "end": [
+            2400,
+            2525
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            2400
+          ],
+          "radius": 125,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            2525,
+            2400
+          ],
+          "end": [
+            2525,
+            1200
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            2400,
+            1200
+          ],
+          "radius": 125,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            2400,
+            1075
+          ],
+          "end": [
+            1200,
+            1075
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            1200,
+            1200
+          ],
+          "radius": 125,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_08",
+      "vehicle": "car",
+      "sprite": "orange_car",
+      "loop": true,
+      "speed_initial": 75,
+      "start_fraction": 0.13,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            2725,
+            3000
+          ],
+          "end": [
+            2725,
+            3600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3600
+          ],
+          "radius": 275,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3000,
+            3875
+          ],
+          "end": [
+            3600,
+            3875
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3600
+          ],
+          "radius": 275,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3875,
+            3600
+          ],
+          "end": [
+            3875,
+            3000
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3000
+          ],
+          "radius": 275,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2725
+          ],
+          "end": [
+            3000,
+            2725
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3000
+          ],
+          "radius": 275,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_09",
+      "vehicle": "car",
+      "sprite": "light_truck",
+      "loop": true,
+      "speed_initial": 75,
+      "start_fraction": 0.63,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            2725,
+            3000
+          ],
+          "end": [
+            2725,
+            3600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3600
+          ],
+          "radius": 275,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3000,
+            3875
+          ],
+          "end": [
+            3600,
+            3875
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3600
+          ],
+          "radius": 275,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3875,
+            3600
+          ],
+          "end": [
+            3875,
+            3000
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3000
+          ],
+          "radius": 275,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2725
+          ],
+          "end": [
+            3000,
+            2725
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3000
+          ],
+          "radius": 275,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_10",
+      "vehicle": "car",
+      "sprite": "yellow_taxi",
+      "loop": true,
+      "speed_initial": 81,
+      "start_fraction": 0.22,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            2775,
+            3000
+          ],
+          "end": [
+            2775,
+            3600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3600
+          ],
+          "radius": 225,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3000,
+            3825
+          ],
+          "end": [
+            3600,
+            3825
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3600
+          ],
+          "radius": 225,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3825,
+            3600
+          ],
+          "end": [
+            3825,
+            3000
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3000
+          ],
+          "radius": 225,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2775
+          ],
+          "end": [
+            3000,
+            2775
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3000
+          ],
+          "radius": 225,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_11",
+      "vehicle": "car",
+      "sprite": "teal_sedan",
+      "loop": true,
+      "speed_initial": 81,
+      "start_fraction": 0.72,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            2775,
+            3000
+          ],
+          "end": [
+            2775,
+            3600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3600
+          ],
+          "radius": 225,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3000,
+            3825
+          ],
+          "end": [
+            3600,
+            3825
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3600
+          ],
+          "radius": 225,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3825,
+            3600
+          ],
+          "end": [
+            3825,
+            3000
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3000
+          ],
+          "radius": 225,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2775
+          ],
+          "end": [
+            3000,
+            2775
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3000
+          ],
+          "radius": 225,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_12",
+      "vehicle": "car",
+      "sprite": "cream_van",
+      "loop": true,
+      "speed_initial": 87,
+      "start_fraction": 0.31,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            2825,
+            3000
+          ],
+          "end": [
+            2825,
+            3600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3600
+          ],
+          "radius": 175,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3000,
+            3775
+          ],
+          "end": [
+            3600,
+            3775
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3600
+          ],
+          "radius": 175,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3775,
+            3600
+          ],
+          "end": [
+            3775,
+            3000
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3000
+          ],
+          "radius": 175,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2825
+          ],
+          "end": [
+            3000,
+            2825
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3000
+          ],
+          "radius": 175,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_13",
+      "vehicle": "car",
+      "sprite": "orange_car",
+      "loop": true,
+      "speed_initial": 87,
+      "start_fraction": 0.8099999999999999,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            2825,
+            3000
+          ],
+          "end": [
+            2825,
+            3600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3600
+          ],
+          "radius": 175,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3000,
+            3775
+          ],
+          "end": [
+            3600,
+            3775
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3600
+          ],
+          "radius": 175,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3775,
+            3600
+          ],
+          "end": [
+            3775,
+            3000
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3000
+          ],
+          "radius": 175,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2825
+          ],
+          "end": [
+            3000,
+            2825
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3000
+          ],
+          "radius": 175,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_14",
+      "vehicle": "car",
+      "sprite": "light_truck",
+      "loop": true,
+      "speed_initial": 93,
+      "start_fraction": 0.4,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            2875,
+            3000
+          ],
+          "end": [
+            2875,
+            3600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3600
+          ],
+          "radius": 125,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3000,
+            3725
+          ],
+          "end": [
+            3600,
+            3725
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3600
+          ],
+          "radius": 125,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3725,
+            3600
+          ],
+          "end": [
+            3725,
+            3000
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3000
+          ],
+          "radius": 125,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2875
+          ],
+          "end": [
+            3000,
+            2875
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3000
+          ],
+          "radius": 125,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    },
+    {
+      "id": "s3_traffic_15",
+      "vehicle": "car",
+      "sprite": "yellow_taxi",
+      "loop": true,
+      "speed_initial": 93,
+      "start_fraction": 0.9,
+      "segments": [
+        {
+          "kind": "line",
+          "start": [
+            2875,
+            3000
+          ],
+          "end": [
+            2875,
+            3600
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3600
+          ],
+          "radius": 125,
+          "start_degrees": 180,
+          "end_degrees": 90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3000,
+            3725
+          ],
+          "end": [
+            3600,
+            3725
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3600
+          ],
+          "radius": 125,
+          "start_degrees": 90,
+          "end_degrees": 0
+        },
+        {
+          "kind": "line",
+          "start": [
+            3725,
+            3600
+          ],
+          "end": [
+            3725,
+            3000
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3600,
+            3000
+          ],
+          "radius": 125,
+          "start_degrees": 0,
+          "end_degrees": -90
+        },
+        {
+          "kind": "line",
+          "start": [
+            3600,
+            2875
+          ],
+          "end": [
+            3000,
+            2875
+          ]
+        },
+        {
+          "kind": "arc",
+          "center": [
+            3000,
+            3000
+          ],
+          "radius": 125,
+          "start_degrees": 270,
+          "end_degrees": 180
+        }
+      ]
+    }
+  ],
+  "pedestrian_journeys": []
+}

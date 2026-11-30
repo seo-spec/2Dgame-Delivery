@@ -141,7 +141,7 @@ def init(stage_config=None):
             solid_obstacles.append(decoration)
             static_colliders.append(RectObstacle(decoration.get_collision_bounds()))
     traffic_ai = None
-    if current_stage.stage_id == 2:
+    if current_stage.stage_id in (2, 3):
         loading_feedback.checkpoint('도시 교통 준비')
         traffic_ai = TrafficAI(road_map, signals, static_colliders)
         game_world.add_object(traffic_ai, game_world.ACTORS)
