@@ -46,7 +46,7 @@ from game.world.road_map import RoadMap, create_decorations
 from game.world.traffic_signal import TrafficSignal
 from game.systems.traffic_penalties import TrafficPenalties
 from game.systems.traffic_ai import TrafficAI
-from game.config.stages import get_selected_stage
+from game.config.stages import get_selected_stage, get_next_stage, select_stage
 from game.config.simulation import MAX_FRAME_TIME, MAX_STEP_TIME
 from game.systems.stage import GameController, StageState
 from game.ui.hud import CargoDebugText
@@ -79,6 +79,7 @@ paused = False
 pause_selection = 0
 _prepared_for_entry = False
 current_stage = None
+_stage_transition_pending = False
 
 
 def prepare_for_entry():
@@ -89,6 +90,8 @@ def prepare_for_entry():
 
 
 def init(stage_config=None):
+    global _stage_transition_pending
+    _stage_transition_pending = False
     global current_stage
     global _prepared_for_entry
     if _prepared_for_entry:
@@ -233,6 +236,23 @@ def finish():
     delivery_houses.clear()
 
 
+def continue_after_clear():
+    global _stage_transition_pending
+    if controller.state != StageState.CLEAR or _stage_transition_pending:
+        return False
+    following = get_next_stage(current_stage)
+    _stage_transition_pending = True
+    if following is not None:
+        from game.modes import loading_mode
+        select_stage(following.stage_id)
+        game_framework.change_mode(loading_mode)
+    else:
+        from game.modes import title_mode
+        select_stage(1)
+        game_framework.change_mode(title_mode)
+    return True
+
+
 def handle_events():
     global space_pressed, delivery_requested, restart_frame, paused, pause_selection
     restart_requested = False
@@ -240,6 +260,11 @@ def handle_events():
         if event.type == SDL_QUIT:
             game_framework.quit()
             return
+        if (event.type == SDL_MOUSEBUTTONDOWN and event.button==1 and not paused
+                and controller.state==StageState.CLEAR):
+            if cargo_debug_text.clear_continue_at(event.x,get_canvas_height()-1-event.y):
+                continue_after_clear()
+                return
         if paused and not restart_requested and event.type in (SDL_MOUSEMOTION, SDL_MOUSEBUTTONDOWN):
             selected = cargo_debug_text.pause_button_at(event.x, get_canvas_height() - 1 - event.y)
             if selected is not None:
@@ -299,6 +324,10 @@ def handle_events():
                     and controller.state in (StageState.FAILED, StageState.CLEAR)):
                 restart_requested = True
             continue
+        if (event.key==SDLK_RETURN and event.type==SDL_KEYDOWN and fresh_press
+                and controller.state==StageState.CLEAR):
+            continue_after_clear()
+            return
         if event.key in (SDLK_PAGEUP, SDLK_PAGEDOWN):
             if event.type == SDL_KEYDOWN and fresh_press:
                 cargo_debug_text.change_delivery_page(-1 if event.key == SDLK_PAGEUP else 1)
@@ -571,7 +600,7 @@ def draw():
         notice_obstacles.extend(((12, 158, camera.viewport_width - 12, 267),
                                  (12, 280, 680, get_canvas_height() - 78)))
     if controller.state == StageState.CLEAR:
-        notice_obstacles.append((270, 264, camera.viewport_width - 270, 442))
+        notice_obstacles.append((270, 206, camera.viewport_width - 270, 442))
     cargo_debug_text.begin_notices(notice_obstacles)
     cargo_debug_text.set_delivery_target(target)
     diagnostics = traffic_penalties.diagnostics(motorcycle) if debug_view.enabled else ()
@@ -580,7 +609,8 @@ def draw():
     cargo_debug_text.draw_delivery_hint(target)
     cargo_debug_text.draw_pickup_hint(controller.state == StageState.WAITING and in_pickup_zone())
     if controller.state == StageState.CLEAR:
-        cargo_debug_text.draw_clear_result(delivery_houses, total_revenue, controller.target_revenue)
+        cargo_debug_text.draw_clear_result(delivery_houses, total_revenue, controller.target_revenue,
+                                           next_stage=get_next_stage(current_stage))
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_restart_hint()
     minimap.draw(motorcycle, visible_delivery_houses, meteor_system,

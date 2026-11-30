@@ -33,7 +33,7 @@ STAGE_1 = StageConfig(
 
 # PRD 확정: 7곳/7화물, 3500원, 1단계 완료 후 진입.
 # 초기안: 240초, 아래 기본비/마감. 전용 시장 골목 맵 크기는 4200×3000이다.
-# 자동차/오토바이 경로 데이터만 준비했으며 AI는 후속 제작한다.
+# 교통 AI와 1단계 클리어 후 로딩 전환을 연결했다. 해금의 영구 저장은 별도다.
 STAGE_2 = StageConfig(
     2, '골목길 배달', 'data/maps/stage2_map.json', (4200, 3000), 240.0, 3500,
     tuple((f'{chr(65 + i)}집', f'stage2_cargo_{i + 1:02d}', fee, deadline)
@@ -50,6 +50,11 @@ def get_stage(stage_id=1):
 
 def get_selected_stage():
     return get_stage(_selected_stage_id)
+
+
+def get_next_stage(stage):
+    following = STAGES.get(stage.stage_id+1)
+    return following.require_ready() if following is not None and following.ready else None
 
 
 def select_stage(stage_id):

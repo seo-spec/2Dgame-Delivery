@@ -227,7 +227,7 @@ class TrafficAI:
                 if station is None:
                     raise ValueError('버스 승하차 지점에 실제 정류장 연결이 없습니다.')
                 if hypot(station['position'][0]-stop['point'][0],
-                         station['position'][1]-stop['point'][1]) > 120:
+                         station['position'][1]-stop['point'][1]) > 140:
                     raise ValueError('버스 승하차 위치가 정류장에서 너무 멉니다.')
                 vehicle.stops.append((vehicle.route.point_distance(stop['point']),
                                       max(0.0,float(stop.get('dwell_seconds',3.0)))))
@@ -490,7 +490,7 @@ class TrafficAI:
             spec = vehicle.sprite_spec
             vehicle.image.clip_composite_draw(*spec['clip'],angle-pi/2,'',round(sx),round(sy),
                                                vehicle.width,vehicle.length)
-        for person in self.pedestrians:
+        for person in sorted(self.pedestrians,key=lambda p:-p.y):
             person.draw(camera)
 
     def close(self):

@@ -100,6 +100,19 @@ class CommuterTests(unittest.TestCase):
         self.assertTrue(leaving.active)
         self.assertTrue(manager.alighted)
 
+    def test_refill_reserves_free_slot_and_avoids_person_at_front(self):
+        fresh=Commuter({**self.spec,'id':'fresh','role':'boarding','interval':24,
+                        'destination':[128,32],'boarding_point':[128,32]},None,self.net)
+        waiting=Commuter({**self.spec,'id':'waiting','role':'boarding','initial_queue':True,
+                          'destination':[160,32],'boarding_point':[128,32]},None,self.net)
+        # 이전 뒷사람이 앞자리로 이동한 뒤 새 승객이 도착하는 상황이다.
+        waiting.x=128;waiting.y=32;waiting.queue_slot=(128,32)
+        manager=CityCommuters(self.map,[fresh,waiting])
+        manager.advance(.05,[],[],[],(450,450),(450,450),18)
+        self.assertEqual(fresh.destination,(160,32))
+        self.assertNotEqual(fresh.queue_slot,waiting.queue_slot)
+        self.assertNotIn((128,32),fresh.path)
+
 
 if __name__=='__main__':
     unittest.main()

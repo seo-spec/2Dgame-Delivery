@@ -12,6 +12,7 @@ class Commuter(Pedestrian):
         self.timer = spec.get('delay',0)
         self.opacity = 0.0
         self.active = False
+        self.queue_slot = None
         if spec.get('initial_queue'):
             point = network.nearest(spec['destination'])
             if point is not None and hypot(point[0]-spec['destination'][0],point[1]-spec['destination'][1])<=20:
@@ -22,22 +23,26 @@ class Commuter(Pedestrian):
                 self.active = True
                 self.opacity = 1.0
                 self.facing = 0
+                self.queue_slot = point
 
     def circles(self):
         return super().circles() if self.active else ()
 
-    def begin(self, obstacles, road_map, player_end, player_radius):
+    def begin(self, obstacles, road_map, player_end, player_radius, destination_override=None):
         source = self.network.nearest(self.spec['source'])
-        destination = self.network.nearest(self.spec['destination'])
+        destination_port = destination_override or self.spec['destination']
+        destination = self.network.nearest(destination_port)
         if source is None or destination is None or source==destination:
             return False
         if any(hypot(node[0]-port[0],node[1]-port[1])>20 for node,port in
-               ((source,self.spec['source']),(destination,self.spec['destination']))):
+               ((source,self.spec['source']),(destination,destination_port))):
             return False  # 문이 막혔을 때 다른 위치에서 나타나는 것으로 덮지 않는다.
         if (hypot(source[0]-player_end[0],source[1]-player_end[1])<player_radius+16
                 or not is_circle_path_clear(*source,*source,10,obstacles,(road_map.width,road_map.height))):
             return False
-        path = self.network.trip(source,None,self.rng,destination=destination)
+        path = self.network.trip(source,None,self.rng,
+                                 blocked=self.occupied_nodes(obstacles,player_end,player_radius),
+                                 destination=destination)
         if not path:
             return False
         self.x,self.y = source
@@ -52,6 +57,7 @@ class Commuter(Pedestrian):
         self.state = 'emerging'
         self.timer = .35
         self.active = True
+        self.queue_slot = destination if self.spec['role']=='boarding' else None
         self.facing = self.direction(path[0][0]-source[0],path[0][1]-source[1])
         return True
 
@@ -75,6 +81,7 @@ class Commuter(Pedestrian):
                 else:
                     self.active = False
                     self.state = 'hidden'
+                    self.queue_slot = None
                     self.timer = self.spec.get('interval',24)
             return
         if self.state=='queue':
@@ -118,6 +125,8 @@ class CityCommuters:
         self.people = people
         self.was_dwelling = False
         self.alighted = False
+        self.queue_slots = tuple(dict.fromkeys(p.network.nearest(p.spec['destination'])
+                                for p in people if p.spec['role']=='boarding'))
 
     def advance(self,dt,vehicles,static,hazards,player_start,player_end,player_radius):
         bus = next((v for v in vehicles if v.kind=='bus' and v.dwell_remaining>.05
@@ -132,13 +141,17 @@ class CityCommuters:
             walking = any(p is not person and p.active and p.state in ('walking','emerging','entering')
                           for p in self.people)
             role = person.spec['role']
-            if person.state=='queue' and bus is not None and bus.dwell_remaining>.4:
-                if hypot(person.x-bus.pose[0],person.y-bus.pose[1])<80:
-                    dock = person.network.nearest(person.spec.get('boarding_point',person.spec['destination']))
-                    if hypot(person.x-dock[0],person.y-dock[1])<5:
+            claimed = {p.queue_slot for p in self.people if p is not person and p.active
+                       and p.spec['role']=='boarding'}
+            if person.state=='queue':
+                dock = person.network.nearest(person.spec.get('boarding_point',person.spec['destination']))
+                if hypot(person.x-dock[0],person.y-dock[1])<5:
+                    if (bus is not None and bus.dwell_remaining>.4
+                            and hypot(person.x-bus.pose[0],person.y-bus.pose[1])<80):
                         person.enter()
-                    elif not any(hypot(p.x-dock[0],p.y-dock[1])<24
-                                 for p in self.people if p is not person and p.active):
+                elif dock not in claimed:
+                    if not any(hypot(p.x-dock[0],p.y-dock[1])<28
+                               for p in self.people if p is not person and p.active):
                         path = person.network.trip((person.x,person.y),None,person.rng,destination=dock)
                         if path:
                             person.path = path
@@ -146,11 +159,17 @@ class CityCommuters:
                             person.segment_origin = (person.x,person.y)
                             person.pause_remaining = 0
                             person.state = 'walking'
-            if not person.active and person.timer<=0 and not walking:
+                            person.queue_slot = dock
+            if not person.active and person.timer<=0:
                 if role=='alighting':
                     if bus is not None and bus.dwell_remaining>.7 and not self.alighted:
                         if person.begin(obstacles,self.road_map,player_end,player_radius):
                             self.alighted = True
-                elif bus is None:
-                    person.begin(obstacles,self.road_map,player_end,player_radius)
+                elif bus is None and not walking:
+                    if role=='boarding':
+                        free = next((slot for slot in self.queue_slots if slot not in claimed),None)
+                        if free is not None:
+                            person.begin(obstacles,self.road_map,player_end,player_radius,free)
+                    else:
+                        person.begin(obstacles,self.road_map,player_end,player_radius)
             person.advance(dt,self.road_map,obstacles,player_start,player_end,player_radius)

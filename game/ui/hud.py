@@ -238,7 +238,14 @@ class CargoDebugText:
                 'R: 다시 시작 · 키를 떼고 다시 누르세요')
         self._notice(self.failure_summary, kind='실패', priority=100)
 
-    def draw_clear_result(self, delivery_houses, total_revenue, target_revenue):
+    def clear_continue_bounds(self):
+        return 292,210,settings.VIEWPORT_WIDTH-292,250
+
+    def clear_continue_at(self,x,y):
+        left,bottom,right,top=self.clear_continue_bounds()
+        return left<=x<=right and bottom<=y<=top
+
+    def draw_clear_result(self, delivery_houses, total_revenue, target_revenue, next_stage=None):
         completed = sum(house.delivered for house in delivery_houses)
         left, bottom, right, top = 270, 264, settings.VIEWPORT_WIDTH - 270, 442
         self._box(left + 2, bottom, right - 2, top, hud_style.EDGE)
@@ -263,6 +270,11 @@ class CargoDebugText:
         self.font.draw(left + 22, 289,
                        f'목표 {target_revenue:,}원: ' + ('달성' if achieved else '미달성'),
                        hud_style.MINT if achieved else hud_style.RED, max_width=inner_width)
+        bl,bb,br,bt=self.clear_continue_bounds()
+        self._box(bl,bb,br,bt,hud_style.EDGE)
+        self._box(bl+2,bb+2,br-2,bt-2,hud_style.PANEL)
+        label = f'Enter: {next_stage.stage_id}스테이지 시작' if next_stage else 'Enter: 타이틀로'
+        self.font.draw(bl+14,(bb+bt)/2,label,hud_style.MINT,max_width=br-bl-28)
 
     def draw_restart_hint(self):
         self._notice('R: 다시 시작', kind='조작', priority=80)
