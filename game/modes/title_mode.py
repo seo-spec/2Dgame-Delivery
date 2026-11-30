@@ -28,6 +28,7 @@ from game.core import game_framework
 from game.config import title_animation
 from game.config.fonts import FONT_PATH
 from game.ui.cached_font import CachedFont
+from game.core import background_music
 
 
 _pico = import_module('pico2d.pico2d')
@@ -40,6 +41,7 @@ routes = []
 elapsed = 0.0
 menu_font = None
 title_font = None
+credit_font = None
 selection = 0
 
 GAME_TITLE = 'ALLEYWAY'
@@ -62,6 +64,9 @@ TITLE_SHADOW_COLOR = (12, 23, 30)
 
 
 def init():
+    global credit_font
+    credit_font = CachedFont(FONT_PATH, 14)
+    background_music.start()
     global background, streetlamp, light_glow, menu_font, title_font, selection, elapsed
     selection = 0
     elapsed = 0.0
@@ -96,6 +101,10 @@ def init():
 
 
 def finish():
+    global credit_font
+    if credit_font is not None:
+        credit_font.close()
+    credit_font = None
     global background, streetlamp, light_glow, menu_font, title_font, elapsed
     if menu_font is not None:
         menu_font.close()
@@ -336,4 +345,9 @@ def draw():
             menu_font.draw(round(left + 18 * scale_x), y, '>', SELECTED_COLOR)
         color = SELECTED_COLOR if active else TEXT_COLOR
         menu_font.draw(round(left + 48 * scale_x), y, label, color)
+    draw_rectangle(0, 0, width, 58, 25, 39, 48, filled=True)
+    cargo_credit = 'Music: Local Forecast - Elevator | Kevin MacLeod (incompetech.com)'
+    # 메뉴와 독립된 하단 패널에 출처와 라이선스 주소를 항상 표시한다.
+    credit_font.draw(16, 40, cargo_credit, (245, 239, 218))
+    credit_font.draw(16, 18, 'CC BY 4.0 | creativecommons.org/licenses/by/4.0/ | Original audio', (190, 210, 210))
     update_canvas()

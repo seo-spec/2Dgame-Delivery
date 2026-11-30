@@ -123,6 +123,8 @@ def reset_bounds():
 def change_bgm_volume(amount):
     global BGM_VOLUME
     BGM_VOLUME = max(0, min(100, BGM_VOLUME + amount))
+    from game.core import background_music
+    background_music.set_volume(BGM_VOLUME)
 
 
 def volume_button_bounds(direction):
