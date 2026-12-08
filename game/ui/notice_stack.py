@@ -65,7 +65,7 @@ class NoticeStack:
                 lines = self._wrap(text, width - 94)
                 height = 22 * len(lines) + 18
                 # 하단 카드 위부터 탐색하고, 중앙/왼쪽/오른쪽 후보를 차례로 검사한다.
-                for bottom in range(132, int(self.height - 80 - height) + 1, 12):
+                for bottom in range(int(self.height - 76 - height), 12, -12):
                     for left in ((self.width - width) / 2, 20, self.width - width - 20):
                         bounds = (left, bottom, left + width, bottom + height)
                         if any(self._overlaps(bounds, obstacle) for obstacle in occupied):

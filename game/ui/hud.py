@@ -1,14 +1,13 @@
-"""상단 진행 정보·하단 화물 상태·오른쪽 배송 마감 HUD."""
+"""상단 진행 정보와 우측 통합 배송 HUD."""
 
 from math import ceil
 from collections import deque
 
-from pico2d import get_canvas_height, load_image, draw_rectangle
+from pico2d import get_canvas_height, draw_rectangle
 from game.ui.cached_font import CachedFont
 from game.ui.progress_hud import ProgressHUD
 from game.ui import progress_hud as hud_style
 from game.ui.delivery_panel import DeliveryPanel
-from game.ui.cargo_panel import CargoPanel
 from game.ui.notice_stack import NoticeStack
 from game.core import debug_view
 from game.core import game_framework
@@ -30,16 +29,11 @@ YELLOW = (255, 205, 104)
 class CargoDebugText:
     def __init__(self, delivery_count=5):
         self.delivery_count = delivery_count
-        self.delivery_page = 0
-        self.delivery_page_size = 5
-        self.delivery_target = None
+        self.return_notice_remaining = 2.5
         self.font = CachedFont(FONT_PATH, FONT_SIZE)
         self.menu_font = CachedFont(FONT_PATH, 30)
         self.progress_hud = ProgressHUD()
-        self.cargo_icons = {}
-        self.delivery_panel = DeliveryPanel(self.font, self.progress_hud.label_font,
-                                            self.progress_hud.value_font, self.cargo_icons)
-        self.cargo_panel = CargoPanel(self.font, self.progress_hud.label_font, self.cargo_icons)
+        self.delivery_panel = DeliveryPanel(self.progress_hud.label_font, self.progress_hud.value_font)
         self.notices = NoticeStack(self.font, self.progress_hud.label_font)
         # 현재 스테이지 배송 수만큼 보관하고 한 건씩 표시한다.
         self.delivery_feedback = deque()
@@ -56,7 +50,6 @@ class CargoDebugText:
         self.font.close()
         self.menu_font.close()
         self.progress_hud.close()
-        self.cargo_icons.clear()
 
     def record_delivery_success(self, house):
         """정산이 끝난 성공 데이터만 복사한다. UI에서 보상을 다시 계산하지 않는다."""
@@ -68,14 +61,6 @@ class CargoDebugText:
         self.delivery_feedback.append(
             f'{house.label} 배송 완료 · +{house.reward:,}원 · 고객 {house.delivered_mood or "보통"}')
 
-    def change_delivery_page(self, direction):
-        pages = max(1, ceil(self.delivery_count / self.delivery_page_size))
-        self.delivery_page = (self.delivery_page + direction) % pages
-
-    def set_delivery_target(self, target):
-        # 실제 입력과 같은 current_delivery_target 결과만 표시한다. 자동 목적지 선택 아님.
-        self.delivery_target = target
-
     def update_delivery_feedback(self, dt):
         # 실제 배치된 시간만 소비해 경고/조작에 밀린 알림이 보이기 전에 사라지지 않는다.
         if not self.delivery_feedback or not self.feedback_visible:
@@ -85,13 +70,6 @@ class CargoDebugText:
             self.delivery_feedback.popleft()
             self.feedback_remaining = 3.0
             self.feedback_visible = False
-
-    def prepare_cargo_icons(self, cargo_list):
-        # 수령 시 한 번 불러오고 draw에서는 캐시만 사용한다. 수령 전에는 읽지 않는다.
-        for cargo in cargo_list:
-            cargo_type = cargo.cargo_type
-            if cargo_type is not None and cargo_type.type_id not in self.cargo_icons:
-                self.cargo_icons[cargo_type.type_id] = load_image(str(cargo_type.icon_path))
 
     def _box(self, left, bottom, right, top, color):
         draw_rectangle(round(left), round(bottom), round(right), round(top), *color, filled=True)
@@ -114,33 +92,17 @@ class CargoDebugText:
              traffic_diagnostics=()):
         width, height = settings.VIEWPORT_WIDTH, get_canvas_height()
         elapsed = controller.elapsed_time
-        waiting = controller.state == StageState.WAITING
         completed = sum(house.delivered for house in delivery_houses)
         remaining = max(0, ceil(controller.time_limit - elapsed))
         self.progress_hud.draw(width, height, remaining, completed, len(delivery_houses),
                                total_revenue, controller)
 
         cargo_by_id = {cargo.cargo_id: cargo for cargo in cargo_list}
-        pages = max(1, ceil(len(delivery_houses) / self.delivery_page_size))
-        self.delivery_page %= pages
-        start = self.delivery_page * self.delivery_page_size
-        shown_houses = delivery_houses[start:start + self.delivery_page_size]
-        self.cargo_panel.draw(width, shown_houses, cargo_by_id,
-                              page_capacity=self.delivery_page_size if pages > 1 else None)
-
-        self.delivery_panel.draw(width, height, delivery_houses, cargo_by_id, controller,
-                                 page=self.delivery_page, page_size=self.delivery_page_size,
-                                 target=self.delivery_target)
-
-        if controller.state == StageState.RETURNING:
-            self._notice('배송 완료! 미니맵의 배달소로 복귀하세요.\n배달소 복귀 구역에 들어가면 완료됩니다.')
+        self.delivery_panel.draw(width, height, delivery_houses, cargo_by_id, controller)
+        if controller.state == StageState.RETURNING and self.return_notice_remaining > 0:
+            self._notice('목표 수익 달성! 배달소로 복귀하세요.', priority=85)
         elif controller.state == StageState.FAILED:
             self.draw_failure_hint(delivery_houses, total_revenue, controller)
-        elif waiting:
-            self._notice('미니맵의 배달소에서 화물을 수령하세요.\n수령 → 고객 배송 → 배달소 복귀')
-        elif controller.state == StageState.DELIVERING and not self.delivery_feedback:
-            self._notice(f'남은 배송 {len(delivery_houses) - completed}곳 · '
-                         '미니맵·고객 이름표로 확인하세요.\n모든 배송을 마친 뒤 배달소로 복귀하세요.')
         if self.delivery_feedback:
             # 경고(90)/실패(100)/조작(70)보다 뒤, 일반 상태(20)보다 먼저 놓는다.
             self._notice(self.delivery_feedback[0], kind='배송', priority=60)
@@ -211,7 +173,7 @@ class CargoDebugText:
 
     def draw_pickup_hint(self, visible):
         if visible:
-            self._notice('Space: 화물 수령 · 고객 배송 후 배달소로 복귀', kind='조작', priority=70)
+            self._notice('Space로 화물 수령', kind='조작', priority=70)
 
     def draw_failure_hint(self, delivery_houses, total_revenue, controller):
         """판정된 원인과 실패 시 결과를 한 배너에 고정한다. 원인을 재판정하지 않는다."""

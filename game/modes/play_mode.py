@@ -20,8 +20,6 @@ from pico2d import (
     SDLK_UP,
     SDLK_DOWN,
     SDLK_RETURN,
-    SDLK_PAGEUP,
-    SDLK_PAGEDOWN,
     clear_canvas,
     get_events,
     get_canvas_height,
@@ -337,10 +335,6 @@ def handle_events():
                 and controller.state==StageState.CLEAR):
             continue_after_clear()
             return
-        if event.key in (SDLK_PAGEUP, SDLK_PAGEDOWN):
-            if event.type == SDL_KEYDOWN and fresh_press:
-                cargo_debug_text.change_delivery_page(-1 if event.key == SDLK_PAGEUP else 1)
-            continue
         if controller.state in (StageState.FAILED, StageState.CLEAR):
             continue
         if event.key == SDLK_F4:
@@ -411,6 +405,8 @@ def update():
         delivery_requested = False
         return
     feedback_dt = game_framework.frame_time
+    if controller.state == StageState.RETURNING and isfinite(feedback_dt):
+        cargo_debug_text.return_notice_remaining -= max(0.0, feedback_dt)
     cargo_debug_text.update_delivery_feedback(
         max(0.0, feedback_dt) if isfinite(feedback_dt) else 0.0)
     if controller.state in (StageState.FAILED, StageState.CLEAR):
@@ -541,7 +537,6 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
             )
             for house, cargo in zip(delivery_houses, motorcycle.cargo_list):
                 print(f'[화물 종류] {house.label}: {cargo.cargo_type.name} ({cargo.cargo_id})')
-            cargo_debug_text.prepare_cargo_icons(motorcycle.cargo_list)
             if controller.start_delivery():
                 meteor_system.sync_stage(controller.state)
             print(f'[화물 수령 완료] 적재={len(motorcycle.cargo_list)}개, 배송 시작')
@@ -577,7 +572,6 @@ def draw():
     clear_canvas()
     game_world.render()
     label_reserved = [
-        (camera.viewport_left, 0, camera.viewport_left + camera.viewport_width, 158),
         (camera.viewport_left, get_canvas_height() - 78,
          camera.viewport_left + camera.viewport_width, get_canvas_height()),
         minimap.overlay_bounds(),
@@ -620,7 +614,6 @@ def draw():
     if controller.state == StageState.CLEAR:
         notice_obstacles.append((270, 206, camera.viewport_width - 270, 442))
     cargo_debug_text.begin_notices(notice_obstacles)
-    cargo_debug_text.set_delivery_target(target)
     diagnostics = traffic_penalties.diagnostics(motorcycle) if debug_view.enabled else ()
     cargo_debug_text.draw(motorcycle.cargo_list, total_revenue, delivery_houses, controller,
                           traffic_diagnostics=diagnostics)

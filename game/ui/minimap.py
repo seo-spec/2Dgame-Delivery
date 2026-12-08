@@ -43,11 +43,11 @@ class MiniMap:
 
     @property
     def center_x(self):
-        return settings.VIEWPORT_LEFT + settings.VIEWPORT_WIDTH - MINIMAP_MARGIN - MINIMAP_RADIUS
+        return settings.VIEWPORT_LEFT + settings.VIEWPORT_WIDTH + settings.DELIVERY_PANEL_WIDTH // 2
 
     @property
     def center_y(self):
-        return get_canvas_height() - 80 - MINIMAP_RADIUS
+        return get_canvas_height() - MINIMAP_MARGIN - MINIMAP_RADIUS
 
     def _rectangle(self, bounds, color):
         left, bottom = self.world_to_minimap(bounds[0], bounds[1])
@@ -128,37 +128,6 @@ class MiniMap:
             self._circle_line(x, y + 2, x, y, CREAM)
             self._disk(x, y - 2, 0.8, CREAM)
 
-    def _legend(self, returning=False):
-        cx, cy = self.center_x, self.center_y
-        # 기존 원 안의 하단 여백만 사용하므로 외부 예약 영역은 늘어나지 않는다.
-        for x, y, kind, label in ((cx - 48, cy - 68, 'player', '나'),
-                                  (cx + 8, cy - 68, 'return' if returning else 'delivery',
-                                   '복귀' if returning else '배송'),
-                                  (cx - 48, cy - 84, 'complete', '완료'),
-                                  (cx + 8, cy - 84, 'danger', '위험')):
-            if kind == 'player':
-                self._circle_line(x, y + 4, x - 4, y - 3, MINT)
-                self._circle_line(x - 4, y - 3, x + 4, y - 3, MINT)
-                self._circle_line(x + 4, y - 3, x, y + 4, MINT)
-            elif kind == 'delivery':
-                draw_rectangle(round(x - 3), round(y - 3), round(x + 3), round(y + 3),
-                               *AMBER, filled=True)
-            elif kind == 'complete':
-                self._circle_line(x - 4, y, x - 1, y - 3, MINT)
-                self._circle_line(x - 1, y - 3, x + 4, y + 3, MINT)
-            elif kind == 'return':
-                self._circle_line(x - 4, y, x, y + 4, MINT)
-                self._circle_line(x, y + 4, x + 4, y, MINT)
-                self._circle_line(x - 3, y, x - 3, y - 4, MINT)
-                self._circle_line(x - 3, y - 4, x + 3, y - 4, MINT)
-                self._circle_line(x + 3, y - 4, x + 3, y, MINT)
-            else:
-                self._ring(x, y, 4, RED)
-                self._circle_line(x - 2, y - 2, x + 2, y + 2, CREAM)
-                self._circle_line(x - 2, y + 2, x + 2, y - 2, CREAM)
-            # 기존 Galmuri 캐시를 공유하고 범례는 표시 배율만 작게 맞춘다.
-            self.font.draw(round(x + 9), round(y), label, MUTED, max_width=12 * len(label))
-
     def overlay_bounds(self):
         """월드 문구가 피해야 하는 미니맵·작은 경고 표시 영역."""
         return (self.center_x - MINIMAP_RADIUS - 8, self.center_y - MINIMAP_RADIUS - 56,
@@ -234,4 +203,3 @@ class MiniMap:
             self._circle_line(start[0], start[1], end[0], end[1], MINT)
         self._disk(x, y, 1.5, CREAM)
         self.font.draw(round(cx - 5), round(cy + 86), 'N', CREAM, max_width=12)
-        self._legend(returning)
