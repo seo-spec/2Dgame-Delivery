@@ -1,4 +1,4 @@
-"""배달소 출입구 조명과 지붕 환기구의 작은 수증기 효과."""
+﻿"""배달소 출입구 조명과 지붕 환기구의 작은 수증기 효과."""
 
 import ctypes
 from importlib import import_module
@@ -10,7 +10,7 @@ from game.core import game_framework
 _pico = import_module('pico2d.pico2d')
 
 
-def _soft_image(color, lobed=False):
+def soft_image(color, lobed=False):
     """초기화 시에만 작은 RGBA 텍스처를 만든다. 외곽 알파는 0이다."""
     size = 48
     pixels = bytearray(size * size * 4)
@@ -61,8 +61,8 @@ class DepotAmbience:
             self.light_offset = (0.0, 0.32)
             self.light_size = (0.22, 0.065)
             self.vent_offset = (0.282, 0.151)
-        self.light = _soft_image((255, 216, 143))
-        self.steam = _soft_image((207, 214, 209), lobed=True)
+        self.light = soft_image((255, 216, 143))
+        self.steam = soft_image((207, 214, 209), lobed=True)
 
     def update(self):
         dt = game_framework.frame_time
@@ -93,3 +93,4 @@ class DepotAmbience:
             size = self.width * (0.035 + 0.055 * progress)
             self.steam.draw(x + self.width * self.vent_offset[0] + drift,
                             y + self.height * self.vent_offset[1] + rise, size, size * 0.65)
+

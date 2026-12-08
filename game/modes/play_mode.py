@@ -1,7 +1,7 @@
 """플레이 객체 구성, 게임 월드 호출, 종료 입력 처리."""
 
 from random import sample
-from math import ceil, isfinite
+from math import ceil, hypot, isfinite
 from time import perf_counter
 
 from pico2d import (
@@ -497,6 +497,8 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
     # 정적 벽이 먼저 가로막은 경우 먼 NPC와의 예상 접촉을 피해로 세지 않는다.
     if abs(motorcycle.x-clipped_target[0]) + abs(motorcycle.y-clipped_target[1]) < 0.01:
         hits.update(dynamic_hits)
+    motorcycle.tire_trail.advance(motorcycle, step_dt, previous_speed,
+                                  hypot(motorcycle.x - previous_x, motorcycle.y - previous_y))
     collided = bool(hits) or meteor_system.landed_on_player
     fresh_contacts = meteor_system.suppress_crater_contacts(hits - contact_obstacles)
     if fresh_contacts and not collision_applied:

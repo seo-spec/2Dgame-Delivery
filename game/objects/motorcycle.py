@@ -10,6 +10,7 @@ from pico2d import (
 from game.core import game_framework
 from game.core import debug_view
 from game.ui.boost_effect import BoostEffect
+from game.world.tire_trail import TireTrail
 from game.config.motorcycle_catalog import get_selected_motorcycle
 from game.config.motorcycle_sprite import (
     SPRITE_FRAME_WIDTH, SPRITE_DRAW_SIZE,
@@ -48,6 +49,7 @@ class Motorcycle:
         self.speed = 0.0
         self.boost_multiplier = 1.0
         self.boost_effect = BoostEffect()
+        self.tire_trail = TireTrail(self)
         self.collision_radius = COLLISION_RADIUS
         # 0은 오른쪽, 양의 각도는 반시계 방향. 시작은 위쪽이다.
         self.angle = pi / 2
@@ -142,6 +144,7 @@ class Motorcycle:
         screen_x, screen_y = self.camera.world_to_screen(self.x, self.y)
         draw_x = screen_x + SPRITE_CENTER_OFFSET[0] - local_x * cos(correction) + local_y * sin(correction)
         draw_y = screen_y + SPRITE_CENTER_OFFSET[1] - local_x * sin(correction) - local_y * cos(correction)
+        self.tire_trail.draw()
         self.boost_effect.draw(self, display_angle)
         self.sprite_sheet.clip_composite_draw(
             origin_x + column * frame_width,
