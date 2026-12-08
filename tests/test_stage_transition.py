@@ -39,13 +39,13 @@ class StageTransitionTests(unittest.TestCase):
             self.assertFalse(play_mode.continue_after_clear())
             change.assert_not_called()
 
-    def test_last_prepared_stage_returns_to_selection_without_stage_three(self):
-        play_mode.current_stage=stages.STAGE_2
+    def test_final_stage_returns_to_selection(self):
+        play_mode.current_stage=stages.STAGE_3
         play_mode.controller=SimpleNamespace(state=StageState.CLEAR)
         with patch.object(play_mode.game_framework,'change_mode') as change:
             self.assertTrue(play_mode.continue_after_clear())
             change.assert_called_once_with(stage_select_mode)
-        self.assertEqual(stages.get_selected_stage(),stages.STAGE_2)
+        self.assertEqual(stages.get_selected_stage(),stages.STAGE_3)
 
 
 if __name__=='__main__':

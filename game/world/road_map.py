@@ -55,6 +55,10 @@ class RoadMap:
         for path in self.config.get('access_paths', []):
             rectangles.append(access_road_bounds(path))
         self.road_surface = RoadSurface(rectangles)
+        self.evening = None
+        if stage_config.stage_id in (2, 3):
+            from game.world.city_evening import CityEvening
+            self.evening = CityEvening(camera, self.config)
         self.spawn = self.config['spawn']
         self.road_finish = None
         self.road_finish_extensions = []
@@ -150,6 +154,8 @@ class RoadMap:
             finish.draw()
         for entrance in self.entrance_finishes:
             entrance.draw()
+        if self.evening:
+            self.evening.draw_ground()
 
     def _draw_access_paths(self):
         # 건물 입구와 도로를 연결하는 진입로. 건물 이미지보다 먼저 출력한다.
@@ -244,10 +250,8 @@ class MapDecoration:
 
 def create_decorations(camera, config, roads):
     decorations = []
-    if config.get('stage_id') == 3:
-        for x in (1170, 2430, 2970, 3630):
-            for y in (1300, 2100, 3100, 3550, 4300):
-                decorations.append(CityPole(camera, x, y))
+    for x, y in config.get('street_lamps', []):
+        decorations.append(CityPole(camera, x, y))
     filenames = {
         'building': 'building_sample.png',
         'shop': 'building_shop.png',

@@ -14,75 +14,75 @@
         {
           "kind": "line",
           "start": [
-            925,
+            935,
             1200
           ],
           "end": [
-            925,
-            2400
+            935,
+            2613
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            987,
+            2613
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2675
+            987,
+            2665
           ],
           "end": [
-            2400,
-            2675
+            2613,
+            2665
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2613,
+            2613
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2675,
-            2400
+            2665,
+            2613
           ],
           "end": [
-            2675,
-            1200
+            2665,
+            987
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2613,
+            987
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            925
+            2613,
+            935
           ],
           "end": [
             1200,
-            925
+            935
           ]
         },
         {
@@ -91,7 +91,7 @@
             1200,
             1200
           ],
-          "radius": 275,
+          "radius": 265,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -108,75 +108,75 @@
         {
           "kind": "line",
           "start": [
-            925,
+            935,
             1200
           ],
           "end": [
-            925,
-            2400
+            935,
+            2613
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            987,
+            2613
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2675
+            987,
+            2665
           ],
           "end": [
-            2400,
-            2675
+            2613,
+            2665
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2613,
+            2613
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2675,
-            2400
+            2665,
+            2613
           ],
           "end": [
-            2675,
-            1200
+            2665,
+            987
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2613,
+            987
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            925
+            2613,
+            935
           ],
           "end": [
             1200,
-            925
+            935
           ]
         },
         {
@@ -185,7 +185,7 @@
             1200,
             1200
           ],
-          "radius": 275,
+          "radius": 265,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -202,75 +202,75 @@
         {
           "kind": "line",
           "start": [
-            975,
+            1005,
             1200
           ],
           "end": [
-            975,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2625
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2625
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2625,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2625,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            975
+            2543,
+            1005
           ],
           "end": [
             1200,
-            975
+            1005
           ]
         },
         {
@@ -279,7 +279,7 @@
             1200,
             1200
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -296,75 +296,75 @@
         {
           "kind": "line",
           "start": [
-            975,
+            1005,
             1200
           ],
           "end": [
-            975,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2625
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2625
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2625,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2625,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            975
+            2543,
+            1005
           ],
           "end": [
             1200,
-            975
+            1005
           ]
         },
         {
@@ -373,7 +373,7 @@
             1200,
             1200
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -390,75 +390,75 @@
         {
           "kind": "line",
           "start": [
-            1025,
+            1005,
             1200
           ],
           "end": [
-            1025,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2575
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2575
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2575,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2575,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            1025
+            2543,
+            1005
           ],
           "end": [
             1200,
-            1025
+            1005
           ]
         },
         {
@@ -467,7 +467,7 @@
             1200,
             1200
           ],
-          "radius": 175,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -484,75 +484,75 @@
         {
           "kind": "line",
           "start": [
-            1025,
+            1005,
             1200
           ],
           "end": [
-            1025,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2575
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2575
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2575,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2575,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            1025
+            2543,
+            1005
           ],
           "end": [
             1200,
-            1025
+            1005
           ]
         },
         {
@@ -561,7 +561,7 @@
             1200,
             1200
           ],
-          "radius": 175,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -578,75 +578,75 @@
         {
           "kind": "line",
           "start": [
-            975,
+            1005,
             1200
           ],
           "end": [
-            975,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2625
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2625
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2625,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2625,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            975
+            2543,
+            1005
           ],
           "end": [
             1200,
-            975
+            1005
           ]
         },
         {
@@ -655,7 +655,7 @@
             1200,
             1200
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -672,75 +672,75 @@
         {
           "kind": "line",
           "start": [
-            975,
+            1005,
             1200
           ],
           "end": [
-            975,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2625
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2625
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2625,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2625,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            975
+            2543,
+            1005
           ],
           "end": [
             1200,
-            975
+            1005
           ]
         },
         {
@@ -749,7 +749,7 @@
             1200,
             1200
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -766,33 +766,33 @@
         {
           "kind": "line",
           "start": [
-            2725,
-            3000
+            2735,
+            2787
           ],
           "end": [
-            2725,
-            3600
+            2735,
+            3813
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3600
+            2787,
+            3813
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            3000,
-            3875
+            2787,
+            3865
           ],
           "end": [
             3600,
-            3875
+            3865
           ]
         },
         {
@@ -801,49 +801,49 @@
             3600,
             3600
           ],
-          "radius": 275,
+          "radius": 265,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3875,
+            3865,
             3600
           ],
           "end": [
-            3875,
-            3000
+            3865,
+            2787
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3600,
-            3000
+            3813,
+            2787
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3600,
-            2725
+            3813,
+            2735
           ],
           "end": [
-            3000,
-            2725
+            2787,
+            2735
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3000
+            2787,
+            2787
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -860,33 +860,33 @@
         {
           "kind": "line",
           "start": [
-            2725,
-            3000
+            2735,
+            2787
           ],
           "end": [
-            2725,
-            3600
+            2735,
+            3813
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3600
+            2787,
+            3813
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            3000,
-            3875
+            2787,
+            3865
           ],
           "end": [
             3600,
-            3875
+            3865
           ]
         },
         {
@@ -895,49 +895,49 @@
             3600,
             3600
           ],
-          "radius": 275,
+          "radius": 265,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3875,
+            3865,
             3600
           ],
           "end": [
-            3875,
-            3000
+            3865,
+            2787
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3600,
-            3000
+            3813,
+            2787
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3600,
-            2725
+            3813,
+            2735
           ],
           "end": [
-            3000,
-            2725
+            2787,
+            2735
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3000
+            2787,
+            2787
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -954,33 +954,33 @@
         {
           "kind": "line",
           "start": [
-            2775,
-            3000
+            2805,
+            2857
           ],
           "end": [
-            2775,
-            3600
+            2805,
+            3743
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3600
+            2857,
+            3743
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            3000,
-            3825
+            2857,
+            3795
           ],
           "end": [
             3600,
-            3825
+            3795
           ]
         },
         {
@@ -989,49 +989,49 @@
             3600,
             3600
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3825,
+            3795,
             3600
           ],
           "end": [
-            3825,
-            3000
+            3795,
+            2857
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3600,
-            3000
+            3743,
+            2857
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3600,
-            2775
+            3743,
+            2805
           ],
           "end": [
-            3000,
-            2775
+            2857,
+            2805
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3000
+            2857,
+            2857
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1048,33 +1048,33 @@
         {
           "kind": "line",
           "start": [
-            2775,
-            3000
+            2805,
+            2857
           ],
           "end": [
-            2775,
-            3600
+            2805,
+            3743
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3600
+            2857,
+            3743
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            3000,
-            3825
+            2857,
+            3795
           ],
           "end": [
             3600,
-            3825
+            3795
           ]
         },
         {
@@ -1083,49 +1083,49 @@
             3600,
             3600
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3825,
+            3795,
             3600
           ],
           "end": [
-            3825,
-            3000
+            3795,
+            2857
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3600,
-            3000
+            3743,
+            2857
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3600,
-            2775
+            3743,
+            2805
           ],
           "end": [
-            3000,
-            2775
+            2857,
+            2805
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3000
+            2857,
+            2857
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1142,33 +1142,33 @@
         {
           "kind": "line",
           "start": [
-            2825,
-            3000
+            2805,
+            2857
           ],
           "end": [
-            2825,
-            3600
+            2805,
+            3743
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3600
+            2857,
+            3743
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            3000,
-            3775
+            2857,
+            3795
           ],
           "end": [
             3600,
-            3775
+            3795
           ]
         },
         {
@@ -1177,49 +1177,49 @@
             3600,
             3600
           ],
-          "radius": 175,
+          "radius": 195,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3775,
+            3795,
             3600
           ],
           "end": [
-            3775,
-            3000
+            3795,
+            2857
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3600,
-            3000
+            3743,
+            2857
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3600,
-            2825
+            3743,
+            2805
           ],
           "end": [
-            3000,
-            2825
+            2857,
+            2805
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3000
+            2857,
+            2857
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1236,33 +1236,33 @@
         {
           "kind": "line",
           "start": [
-            2825,
-            3000
+            2805,
+            2857
           ],
           "end": [
-            2825,
-            3600
+            2805,
+            3743
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3600
+            2857,
+            3743
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            3000,
-            3775
+            2857,
+            3795
           ],
           "end": [
             3600,
-            3775
+            3795
           ]
         },
         {
@@ -1271,49 +1271,49 @@
             3600,
             3600
           ],
-          "radius": 175,
+          "radius": 195,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3775,
+            3795,
             3600
           ],
           "end": [
-            3775,
-            3000
+            3795,
+            2857
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3600,
-            3000
+            3743,
+            2857
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3600,
-            2825
+            3743,
+            2805
           ],
           "end": [
-            3000,
-            2825
+            2857,
+            2805
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3000
+            2857,
+            2857
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1330,33 +1330,33 @@
         {
           "kind": "line",
           "start": [
-            2775,
-            3000
+            2805,
+            2857
           ],
           "end": [
-            2775,
-            3600
+            2805,
+            3743
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3600
+            2857,
+            3743
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            3000,
-            3825
+            2857,
+            3795
           ],
           "end": [
             3600,
-            3825
+            3795
           ]
         },
         {
@@ -1365,49 +1365,49 @@
             3600,
             3600
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3825,
+            3795,
             3600
           ],
           "end": [
-            3825,
-            3000
+            3795,
+            2857
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3600,
-            3000
+            3743,
+            2857
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3600,
-            2775
+            3743,
+            2805
           ],
           "end": [
-            3000,
-            2775
+            2857,
+            2805
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3000
+            2857,
+            2857
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1424,33 +1424,33 @@
         {
           "kind": "line",
           "start": [
-            2775,
-            3000
+            2805,
+            2857
           ],
           "end": [
-            2775,
-            3600
+            2805,
+            3743
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3600
+            2857,
+            3743
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            3000,
-            3825
+            2857,
+            3795
           ],
           "end": [
             3600,
-            3825
+            3795
           ]
         },
         {
@@ -1459,49 +1459,49 @@
             3600,
             3600
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            3825,
+            3795,
             3600
           ],
           "end": [
-            3825,
-            3000
+            3795,
+            2857
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3600,
-            3000
+            3743,
+            2857
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            3600,
-            2775
+            3743,
+            2805
           ],
           "end": [
-            3000,
-            2775
+            2857,
+            2805
           ]
         },
         {
           "kind": "arc",
           "center": [
-            3000,
-            3000
+            2857,
+            2857
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1518,75 +1518,75 @@
         {
           "kind": "line",
           "start": [
-            925,
+            935,
             1200
           ],
           "end": [
-            925,
-            2400
+            935,
+            2613
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            987,
+            2613
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2675
+            987,
+            2665
           ],
           "end": [
-            2400,
-            2675
+            2613,
+            2665
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2613,
+            2613
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2675,
-            2400
+            2665,
+            2613
           ],
           "end": [
-            2675,
-            1200
+            2665,
+            987
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2613,
+            987
           ],
-          "radius": 275,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            925
+            2613,
+            935
           ],
           "end": [
             1200,
-            925
+            935
           ]
         },
         {
@@ -1595,7 +1595,7 @@
             1200,
             1200
           ],
-          "radius": 275,
+          "radius": 265,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1612,75 +1612,75 @@
         {
           "kind": "line",
           "start": [
-            975,
+            1005,
             1200
           ],
           "end": [
-            975,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2625
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2625
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2625,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2625,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            975
+            2543,
+            1005
           ],
           "end": [
             1200,
-            975
+            1005
           ]
         },
         {
@@ -1689,7 +1689,7 @@
             1200,
             1200
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1706,75 +1706,75 @@
         {
           "kind": "line",
           "start": [
-            1025,
+            1005,
             1200
           ],
           "end": [
-            1025,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2575
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2575
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2575,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2575,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 175,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            1025
+            2543,
+            1005
           ],
           "end": [
             1200,
-            1025
+            1005
           ]
         },
         {
@@ -1783,7 +1783,7 @@
             1200,
             1200
           ],
-          "radius": 175,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }
@@ -1800,75 +1800,75 @@
         {
           "kind": "line",
           "start": [
-            975,
+            1005,
             1200
           ],
           "end": [
-            975,
-            2400
+            1005,
+            2543
           ]
         },
         {
           "kind": "arc",
           "center": [
-            1200,
-            2400
+            1057,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 180,
           "end_degrees": 90
         },
         {
           "kind": "line",
           "start": [
-            1200,
-            2625
+            1057,
+            2595
           ],
           "end": [
-            2400,
-            2625
+            2543,
+            2595
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            2400
+            2543,
+            2543
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 90,
           "end_degrees": 0
         },
         {
           "kind": "line",
           "start": [
-            2625,
-            2400
+            2595,
+            2543
           ],
           "end": [
-            2625,
-            1200
+            2595,
+            1057
           ]
         },
         {
           "kind": "arc",
           "center": [
-            2400,
-            1200
+            2543,
+            1057
           ],
-          "radius": 225,
+          "radius": 52,
           "start_degrees": 0,
           "end_degrees": -90
         },
         {
           "kind": "line",
           "start": [
-            2400,
-            975
+            2543,
+            1005
           ],
           "end": [
             1200,
-            975
+            1005
           ]
         },
         {
@@ -1877,7 +1877,7 @@
             1200,
             1200
           ],
-          "radius": 225,
+          "radius": 195,
           "start_degrees": 270,
           "end_degrees": 180
         }

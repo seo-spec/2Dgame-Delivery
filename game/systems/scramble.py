@@ -1,4 +1,4 @@
-﻿"""중앙 스크램블의 제한된 보행자와 신호 주기."""
+"""중앙 스크램블의 제한된 보행자와 신호 주기."""
 from math import hypot
 from game.world.npc_art import load_npc_sheet
 from game.systems.static_collision import CircleObstacle, circle_touches_bounds
@@ -15,13 +15,13 @@ class Scramble:
     def advance(self, dt, player, radius, obstacles):
         self.elapsed += dt
         phase = self.elapsed % 56
-        occupied = any(2440 < v.pose[0] < 2960 and 2440 < v.pose[1] < 2960
+        occupied = any(2500 < v.pose[0] < 2900 and 2500 < v.pose[1] < 2900
                        for v in self.traffic.vehicles)
         if phase < 16:
             self.started = False
         if 24 <= phase < 26 and not self.started and not occupied:
             self.started = True
-            ports = [(2468,2468),(2932,2468),(2932,2932),(2468,2932)]
+            ports = [(2528,2528),(2872,2528),(2872,2872),(2528,2872)]
             for i in range(12):
                 a = ports[i%4]
                 b = ports[(i%4 + (2 if i<8 else 1))%4]

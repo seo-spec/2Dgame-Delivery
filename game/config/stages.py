@@ -1,6 +1,7 @@
 """공통 스테이지 설정. 미완성 단계는 맵 대체 없이 진입을 차단한다."""
 from dataclasses import dataclass
 from pathlib import Path
+from game.config.progress import records
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -33,7 +34,7 @@ STAGE_1 = StageConfig(
 
 # PRD 확정: 7곳/7화물, 3500원, 1단계 완료 후 진입.
 # 초기안: 240초, 아래 기본비/마감. 전용 시장 골목 맵 크기는 4200×3000이다.
-# 교통 AI와 1단계 클리어 후 로딩 전환을 연결했다. 해금의 영구 저장은 별도다.
+# 클리어 기록으로 다음 실행 시 해금을 복원한다.
 STAGE_2 = StageConfig(
     2, '골목길 배달', 'data/maps/stage2_map.json', (4200, 3000), 240.0, 3500,
     tuple((f'{chr(65 + i)}집', f'stage2_cargo_{i + 1:02d}', fee, deadline)
@@ -47,7 +48,7 @@ STAGE_3 = StageConfig(
           for i in range(9)), ready=True, shuffle_deadlines=False)
 STAGES = {1: STAGE_1, 2: STAGE_2, 3: STAGE_3}
 _selected_stage_id = 1
-_unlocked_stage_ids = {1}  # 실행 중 진행만 유지한다. 파일 저장은 하지 않는다.
+_unlocked_stage_ids = {1} | {int(key) + 1 for key in records if int(key) + 1 in STAGES}
 
 
 def is_stage_unlocked(stage_id):

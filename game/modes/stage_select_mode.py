@@ -5,6 +5,7 @@ from pico2d import (SDL_KEYDOWN,SDL_MOUSEBUTTONDOWN,SDL_MOUSEMOTION,SDL_QUIT,
                     get_events,get_canvas_width,get_canvas_height,clear_canvas,
                     update_canvas,draw_rectangle)
 from game.core import game_framework
+from game.config.progress import records
 from game.config.fonts import FONT_PATH
 from game.config.stages import STAGES,get_selected_stage,select_stage,is_stage_unlocked,toggle_stage_two_lock
 from game.ui.cached_font import CachedFont
@@ -192,8 +193,14 @@ def draw():
         font.draw(left+16,bottom+62,stage.name if ready else '준비 중',CREAM if ready else MUTED,
                   max_width=right-left-32)
         detail=(f'배송 {len(stage.deliveries)}곳 · 목표 {stage.target_revenue:,}원' if unlocked
-                else '1스테이지 클리어 후 해제' if ready else '다음 배달 구역을 준비하고 있어요')
-        font.draw(left+16,bottom+30,detail,MUTED,max_width=right-left-32)
+                else f'{stage_id-1}스테이지 클리어 후 해제' if ready else '다음 배달 구역을 준비하고 있어요')
+        record = records.get(str(stage_id))
+        if record:
+            bikes = ' · '.join(name for key, name in [('standard','기본'), ('blue','블루'), ('red','레드')]
+                               if key in record['bikes'])
+            font.draw(left+16,bottom+45,f'클리어 기종  {bikes}',MINT,max_width=right-left-32)
+            detail = f"최고 {record['revenue']:,}원 · 배송 잔여 {record['remaining']:.1f}초"
+        font.draw(left+16,bottom+22,detail,MUTED,max_width=right-left-32)
     font.draw(136,92,error or '← → 선택 · Enter 시작 · 카드 클릭으로 시작',AMBER if error else CREAM,max_width=width-272)
     font.draw(136,60,'치트 1: 2·3스테이지 잠금 / 해제',MUTED,max_width=width-272)
     update_canvas()

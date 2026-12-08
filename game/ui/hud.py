@@ -36,6 +36,7 @@ class CargoDebugText:
         self.delivery_panel = DeliveryPanel(self.progress_hud.label_font, self.progress_hud.value_font)
         self.notices = NoticeStack(self.font, self.progress_hud.label_font)
         # 현재 스테이지 배송 수만큼 보관하고 한 건씩 표시한다.
+        self.floating = []
         self.delivery_feedback = deque()
         self.feedback_seen = set()
         self.feedback_remaining = 3.0
@@ -61,7 +62,22 @@ class CargoDebugText:
         self.delivery_feedback.append(
             f'{house.label} 배송 완료 · +{house.reward:,}원 · 고객 {house.delivered_mood or "보통"}')
 
+    def pop_feedback(self, text, color, bike):
+        self.floating.append((text, color, bike.x, bike.y, 0.0))
+
+    def draw_floating(self, camera):
+        for text, color, x, y, age in self.floating:
+            sx, sy = camera.world_to_screen(x, y)
+            if not (0 <= sx <= camera.viewport_width and 0 <= sy <= camera.viewport_height):
+                continue
+            left = max(4, min(camera.viewport_width - 134, sx - 48))
+            top = max(16, min(camera.viewport_height - 78, sy + 55 + age * 37))
+            self.font.draw(round(left+1), round(top-1), text, NAVY, max_width=130)
+            self.font.draw(round(left), round(top), text, color, max_width=130)
+
     def update_delivery_feedback(self, dt):
+        self.floating = [(t, c, x, y, age + dt) for t, c, x, y, age in self.floating
+                         if age + dt < .85]
         # 실제 배치된 시간만 소비해 경고/조작에 밀린 알림이 보이기 전에 사라지지 않는다.
         if not self.delivery_feedback or not self.feedback_visible:
             return
@@ -93,14 +109,15 @@ class CargoDebugText:
         width, height = settings.VIEWPORT_WIDTH, get_canvas_height()
         elapsed = controller.elapsed_time
         completed = sum(house.delivered for house in delivery_houses)
-        remaining = max(0, ceil(controller.time_limit - elapsed))
+        return_timer = controller.state in (StageState.RETURNING, StageState.CLEAR) or controller.failure_reason == '복귀 시간 초과'
+        remaining = max(0, ceil(controller.return_remaining if return_timer else controller.time_limit - elapsed))
         self.progress_hud.draw(width, height, remaining, completed, len(delivery_houses),
                                total_revenue, controller)
 
         cargo_by_id = {cargo.cargo_id: cargo for cargo in cargo_list}
         self.delivery_panel.draw(width, height, delivery_houses, cargo_by_id, controller)
         if controller.state == StageState.RETURNING and self.return_notice_remaining > 0:
-            self._notice('목표 수익 달성! 배달소로 복귀하세요.', priority=85)
+            self._notice('목표 달성! 25초 안에 배달소로 복귀하세요.', priority=85)
         elif controller.state == StageState.FAILED:
             self.draw_failure_hint(delivery_houses, total_revenue, controller)
         if self.delivery_feedback:
@@ -180,7 +197,9 @@ class CargoDebugText:
         if self.failure_summary is None:
             reason = controller.failure_reason
             detail = ''
-            if reason == '배송 시간 초과':
+            if reason == '복귀 시간 초과':
+                advice = '마지막 배송 후 25초 안에 배달소 수령 구역에 들어가세요.'
+            elif reason == '배송 시간 초과':
                 advice = '다음 도전: 미니맵에서 남은 배송지를 확인하고 제한 시간 안에 배송하세요.'
             elif reason == '배송 수익·화물 손상·벌금으로 목표 달성 불가':
                 # 판정은 합산 수익의 상한만 기록한다. 손상/벌금의 단독 원인을 추정하지 않는다.

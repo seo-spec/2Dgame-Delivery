@@ -1,0 +1,20 @@
+{
+  "board.png": {
+    "source_rect": [
+      0,
+      0,
+      24,
+      36
+    ],
+    "reference_size": [
+      24,
+      36
+    ],
+    "reference_rect": [
+      0,
+      0,
+      24,
+      36
+    ]
+  }
+}

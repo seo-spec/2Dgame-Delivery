@@ -34,8 +34,11 @@ class DeliveryPanel:
         self.value_font.draw(left + 4, height - 282, '배송 현황', CREAM)
         first_top = height - 302
         stride = min(58, (first_top - 6) // max(1, len(houses)))
-        for index, house in enumerate(houses):
-            top = first_top - index * stride
+        rows = list(enumerate(houses))
+        if controller.state != StageState.WAITING:
+            rows.sort(key=lambda row: (row[1].delivered, row[1].deadline))
+        for slot, (index, house) in enumerate(rows):
+            top = first_top - slot * stride
             cargo = cargo_by_id.get(house.cargo_id)
             color = MUTED
             mood = '—'

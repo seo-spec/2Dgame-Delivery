@@ -198,6 +198,7 @@ class TrafficAI:
                                                      road_map.geometry.road_width,
                                                      road_map.geometry.sidewalk_width))
         all_signals = [*signals, *self.signals]
+        self.stop_lines = all_signals
         self.scramble_signals = []
         if road_map.stage_config.stage_id == 3:
             from game.systems.scramble import Scramble
@@ -505,18 +506,8 @@ class TrafficAI:
 
     def draw(self):
         camera = self.camera
-        for signal in self.signals:
-            # 실제 정지선을 짧은 흰 선으로 표시한다.
-            fx,fy = signal.forward_x,signal.forward_y
-            rx,ry = fy,-fx
-            x = signal.center[0]-fx*signal.entry_distance+rx*signal.road_width/4
-            y = signal.center[1]-fy*signal.entry_distance+ry*signal.road_width/4
-            span = signal.road_width/4 - 3
-            a = camera.world_to_screen(x-rx*span,y-ry*span)
-            b = camera.world_to_screen(x+rx*span,y+ry*span)
-            if (camera.viewport_left <= a[0] <= camera.viewport_left+camera.viewport_width
-                    and camera.viewport_bottom <= a[1] <= camera.viewport_bottom+camera.viewport_height):
-                draw_line(round(a[0]),round(a[1]),round(b[0]),round(b[1]),224,217,196)
+        for signal in self.stop_lines:
+            signal.draw_stop_line()
         for vehicle in self.vehicles:
             x,y,angle = vehicle.pose
             sx,sy = camera.world_to_screen(x,y)

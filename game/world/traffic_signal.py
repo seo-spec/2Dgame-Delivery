@@ -52,6 +52,17 @@ class TrafficSignal:
         if left <= right and bottom <= top:
             draw_rectangle(round(left), round(bottom), round(right), round(top), *color, filled=True)
 
+    def draw_stop_line(self):
+        shapes = EffectShapes(self.camera)
+        x = self.center[0] - self.forward_x * self.entry_distance
+        y = self.center[1] - self.forward_y * self.entry_distance
+        end = self.road_width / 2 - 3
+        red = self.state == 'red'
+        for thickness, color in ((6, (133, 73, 70) if red else (55, 118, 91)),
+                                 (2, (255, 120, 104) if red else (112, 255, 166))):
+            self._bar(shapes, x + self.right_x * 3, y + self.right_y * 3,
+                      x + self.right_x * end, y + self.right_y * end, thickness, color)
+
     def draw(self):
         shapes = EffectShapes(self.camera)
         sx, sy = self.camera.world_to_screen(self.head_x, self.head_y)

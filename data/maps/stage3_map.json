@@ -3,8 +3,8 @@
   "stage_id": 3,
   "district": "중앙 상업 지구",
   "tile_size": 600,
-  "road_width_ratio": 0.6666666666666666,
-  "lane_count": 8,
+  "road_width_ratio": 0.4666666666666667,
+  "lane_count": 4,
   "spawn": [
     1500,
     1250
@@ -116,7 +116,7 @@
         320,
         320
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -150,7 +150,7 @@
         320,
         320
       ],
-      "resource": "assets/images/stage2_market/market_restaurant.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -184,7 +184,7 @@
         320,
         320
       ],
-      "resource": "assets/images/stage3_city/office.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -218,7 +218,7 @@
         320,
         320
       ],
-      "resource": "assets/images/stage3_city/department.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -249,8 +249,8 @@
         3250
       ],
       "size": [
-        560,
-        320
+        480,
+        300
       ],
       "resource": "assets/images/stage2_city/market_station_v2.png",
       "collision": {
@@ -259,11 +259,11 @@
           0
         ],
         "size": [
-          280,
-          280
+          454,
+          260
         ]
       },
-      "delivery_label": "중앙역",
+      "delivery_label": "시장역",
       "delivery_zone": {
         "offset": [
           0,
@@ -286,7 +286,7 @@
         320,
         320
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -320,7 +320,7 @@
         320,
         320
       ],
-      "resource": "assets/images/stage3_city/office.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -354,7 +354,7 @@
         320,
         320
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -388,7 +388,7 @@
         320,
         320
       ],
-      "resource": "assets/images/stage3_city/office.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -422,7 +422,7 @@
         280,
         280
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -445,7 +445,7 @@
         280,
         280
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -468,7 +468,7 @@
         280,
         280
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -491,7 +491,7 @@
         280,
         280
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -514,7 +514,7 @@
         280,
         280
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -537,7 +537,7 @@
         280,
         280
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -560,7 +560,7 @@
         280,
         280
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -594,7 +594,7 @@
         280,
         280
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -628,7 +628,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -651,7 +651,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -697,7 +697,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -720,7 +720,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_restaurant.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -743,7 +743,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -766,7 +766,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -812,7 +812,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -835,7 +835,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_restaurant.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -858,7 +858,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -881,7 +881,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -927,7 +927,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -950,7 +950,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_restaurant.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -973,7 +973,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -996,7 +996,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -1042,7 +1042,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -1065,7 +1065,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_restaurant.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -1088,7 +1088,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -1111,7 +1111,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -1157,7 +1157,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -1180,7 +1180,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_restaurant.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -1203,7 +1203,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -1237,7 +1237,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -1283,7 +1283,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -1306,7 +1306,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_restaurant.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -1329,7 +1329,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -1352,7 +1352,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/apartment_brick_v1.png",
+      "resource": "assets/images/stage1_oblique/apartment.png",
       "collision": {
         "offset": [
           0,
@@ -1409,7 +1409,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_bakery.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -1443,7 +1443,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_restaurant.png",
+      "resource": "assets/images/stage1_oblique/cafe.png",
       "collision": {
         "offset": [
           0,
@@ -1477,7 +1477,7 @@
         260,
         260
       ],
-      "resource": "assets/images/stage2_market/market_slate_v1.png",
+      "resource": "assets/images/stage1_oblique/shop.png",
       "collision": {
         "offset": [
           0,
@@ -1486,6 +1486,52 @@
         "size": [
           224,
           224
+        ]
+      }
+    },
+    {
+      "id": "s3_station_west",
+      "asset": "shop",
+      "position": [
+        2926,
+        3250
+      ],
+      "size": [
+        158,
+        174
+      ],
+      "resource": "assets/images/stage2_market/convenience_store_v1.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          146,
+          138
+        ]
+      }
+    },
+    {
+      "id": "s3_station_east",
+      "asset": "cafe",
+      "position": [
+        3650,
+        3250
+      ],
+      "size": [
+        218,
+        210
+      ],
+      "resource": "assets/images/stage1_oblique/cafe.png",
+      "collision": {
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          206,
+          138
         ]
       }
     }
@@ -1520,7 +1566,7 @@
       "asset": "bench",
       "position": [
         3050,
-        1530
+        1230
       ],
       "size": [
         90,
@@ -1532,7 +1578,7 @@
       "asset": "bench",
       "position": [
         3670,
-        1530
+        1230
       ],
       "size": [
         90,
@@ -1568,7 +1614,7 @@
       "asset": "bench",
       "position": [
         3050,
-        3310
+        3010
       ],
       "size": [
         90,
@@ -1580,7 +1626,7 @@
       "asset": "bench",
       "position": [
         3670,
-        3310
+        3010
       ],
       "size": [
         90,
@@ -1655,6 +1701,153 @@
       "size": [
         90,
         60
+      ]
+    },
+    {
+      "id": "s3_plaza_0_tree",
+      "asset": "planter",
+      "position": [
+        2930,
+        3060
+      ],
+      "size": [
+        65,
+        55
+      ]
+    },
+    {
+      "id": "s3_plaza_0_bench",
+      "asset": "bench",
+      "position": [
+        2978,
+        3060
+      ],
+      "size": [
+        58,
+        39
+      ]
+    },
+    {
+      "id": "s3_plaza_0_board",
+      "asset": "mailbox",
+      "position": [
+        3011,
+        3060
+      ],
+      "size": [
+        20,
+        31
+      ],
+      "resource": "assets/images/city_evening/board.png"
+    },
+    {
+      "id": "s3_plaza_1_tree",
+      "asset": "planter",
+      "position": [
+        3540,
+        3060
+      ],
+      "size": [
+        65,
+        55
+      ]
+    },
+    {
+      "id": "s3_plaza_1_bench",
+      "asset": "bench",
+      "position": [
+        3588,
+        3060
+      ],
+      "size": [
+        58,
+        39
+      ]
+    },
+    {
+      "id": "s3_plaza_1_board",
+      "asset": "mailbox",
+      "position": [
+        3621,
+        3060
+      ],
+      "size": [
+        20,
+        31
+      ],
+      "resource": "assets/images/city_evening/board.png"
+    },
+    {
+      "id": "s3_plaza_2_tree",
+      "asset": "planter",
+      "position": [
+        2200,
+        1530
+      ],
+      "size": [
+        65,
+        55
+      ]
+    },
+    {
+      "id": "s3_plaza_2_bench",
+      "asset": "bench",
+      "position": [
+        2248,
+        1530
+      ],
+      "size": [
+        58,
+        39
+      ]
+    },
+    {
+      "id": "s3_plaza_2_board",
+      "asset": "mailbox",
+      "position": [
+        2281,
+        1530
+      ],
+      "size": [
+        20,
+        31
+      ],
+      "resource": "assets/images/city_evening/board.png"
+    },
+    {
+      "id": "s3_plaza_0_tree_canopy",
+      "asset": "tree",
+      "position": [
+        2930,
+        3083
+      ],
+      "size": [
+        60,
+        72
+      ]
+    },
+    {
+      "id": "s3_plaza_1_tree_canopy",
+      "asset": "tree",
+      "position": [
+        3540,
+        3083
+      ],
+      "size": [
+        60,
+        72
+      ]
+    },
+    {
+      "id": "s3_plaza_2_tree_canopy",
+      "asset": "tree",
+      "position": [
+        2200,
+        1553
+      ],
+      "size": [
+        60,
+        72
       ]
     }
   ],
@@ -1808,10 +2001,10 @@
   "road_markings": [
     {
       "bounds": [
-        2510,
-        2510,
-        2520,
-        2520
+        2567,
+        2567,
+        2574,
+        2574
       ],
       "color": [
         225,
@@ -1821,10 +2014,10 @@
     },
     {
       "bounds": [
-        2510,
-        2890,
-        2520,
-        2900
+        2567,
+        2833,
+        2574,
+        2840
       ],
       "color": [
         225,
@@ -1834,10 +2027,10 @@
     },
     {
       "bounds": [
-        2532,
-        2532,
-        2542,
-        2542
+        2582,
+        2582,
+        2589,
+        2589
       ],
       "color": [
         225,
@@ -1847,62 +2040,10 @@
     },
     {
       "bounds": [
-        2532,
-        2868,
-        2542,
-        2878
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2554,
-        2554,
-        2564,
-        2564
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2554,
-        2846,
-        2564,
-        2856
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2576,
-        2576,
-        2586,
-        2586
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2576,
-        2824,
-        2586,
-        2834
+        2582,
+        2818,
+        2589,
+        2825
       ],
       "color": [
         225,
@@ -1914,8 +2055,8 @@
       "bounds": [
         2598,
         2598,
-        2608,
-        2608
+        2605,
+        2605
       ],
       "color": [
         225,
@@ -1927,8 +2068,8 @@
       "bounds": [
         2598,
         2802,
-        2608,
-        2812
+        2605,
+        2809
       ],
       "color": [
         225,
@@ -1938,10 +2079,23 @@
     },
     {
       "bounds": [
+        2613,
+        2613,
         2620,
+        2620
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2613,
+        2787,
         2620,
-        2630,
-        2630
+        2794
       ],
       "color": [
         225,
@@ -1951,10 +2105,10 @@
     },
     {
       "bounds": [
-        2620,
-        2780,
-        2630,
-        2790
+        2629,
+        2629,
+        2636,
+        2636
       ],
       "color": [
         225,
@@ -1964,10 +2118,10 @@
     },
     {
       "bounds": [
-        2642,
-        2642,
-        2652,
-        2652
+        2629,
+        2771,
+        2636,
+        2778
       ],
       "color": [
         225,
@@ -1977,10 +2131,10 @@
     },
     {
       "bounds": [
-        2642,
-        2758,
-        2652,
-        2768
+        2644,
+        2644,
+        2651,
+        2651
       ],
       "color": [
         225,
@@ -1990,10 +2144,10 @@
     },
     {
       "bounds": [
-        2664,
-        2664,
-        2674,
-        2674
+        2644,
+        2756,
+        2651,
+        2763
       ],
       "color": [
         225,
@@ -2003,10 +2157,140 @@
     },
     {
       "bounds": [
-        2664,
+        2659,
+        2659,
+        2666,
+        2666
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2659,
+        2741,
+        2666,
+        2748
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2675,
+        2675,
+        2682,
+        2682
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2675,
+        2725,
+        2682,
+        2732
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2690,
+        2690,
+        2697,
+        2697
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2690,
+        2710,
+        2697,
+        2717
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2706,
+        2706,
+        2713,
+        2713
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2706,
+        2694,
+        2713,
+        2701
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2721,
+        2721,
+        2728,
+        2728
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2721,
+        2679,
+        2728,
+        2686
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
         2736,
-        2674,
-        2746
+        2736,
+        2743,
+        2743
       ],
       "color": [
         225,
@@ -2016,75 +2300,10 @@
     },
     {
       "bounds": [
-        2686,
-        2686,
-        2696,
-        2696
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2686,
-        2714,
-        2696,
-        2724
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2708,
-        2708,
-        2718,
-        2718
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2708,
-        2692,
-        2718,
-        2702
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2730,
-        2730,
-        2740,
-        2740
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2730,
-        2670,
-        2740,
-        2680
+        2736,
+        2664,
+        2743,
+        2671
       ],
       "color": [
         225,
@@ -2096,8 +2315,8 @@
       "bounds": [
         2752,
         2752,
-        2762,
-        2762
+        2759,
+        2759
       ],
       "color": [
         225,
@@ -2109,8 +2328,8 @@
       "bounds": [
         2752,
         2648,
-        2762,
-        2658
+        2759,
+        2655
       ],
       "color": [
         225,
@@ -2120,10 +2339,23 @@
     },
     {
       "bounds": [
+        2767,
+        2767,
         2774,
+        2774
+      ],
+      "color": [
+        225,
+        218,
+        194
+      ]
+    },
+    {
+      "bounds": [
+        2767,
+        2633,
         2774,
-        2784,
-        2784
+        2640
       ],
       "color": [
         225,
@@ -2133,10 +2365,10 @@
     },
     {
       "bounds": [
-        2774,
-        2626,
-        2784,
-        2636
+        2783,
+        2783,
+        2790,
+        2790
       ],
       "color": [
         225,
@@ -2146,10 +2378,10 @@
     },
     {
       "bounds": [
-        2796,
-        2796,
-        2806,
-        2806
+        2783,
+        2617,
+        2790,
+        2624
       ],
       "color": [
         225,
@@ -2159,10 +2391,10 @@
     },
     {
       "bounds": [
-        2796,
-        2604,
-        2806,
-        2614
+        2798,
+        2798,
+        2805,
+        2805
       ],
       "color": [
         225,
@@ -2172,10 +2404,10 @@
     },
     {
       "bounds": [
-        2818,
-        2818,
-        2828,
-        2828
+        2798,
+        2602,
+        2805,
+        2609
       ],
       "color": [
         225,
@@ -2185,10 +2417,10 @@
     },
     {
       "bounds": [
-        2818,
-        2582,
-        2828,
-        2592
+        2813,
+        2813,
+        2820,
+        2820
       ],
       "color": [
         225,
@@ -2198,10 +2430,10 @@
     },
     {
       "bounds": [
-        2840,
-        2840,
-        2850,
-        2850
+        2813,
+        2587,
+        2820,
+        2594
       ],
       "color": [
         225,
@@ -2211,10 +2443,10 @@
     },
     {
       "bounds": [
-        2840,
-        2560,
-        2850,
-        2570
+        2829,
+        2829,
+        2836,
+        2836
       ],
       "color": [
         225,
@@ -2224,49 +2456,10 @@
     },
     {
       "bounds": [
-        2862,
-        2862,
-        2872,
-        2872
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2862,
-        2538,
-        2872,
-        2548
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2884,
-        2884,
-        2894,
-        2894
-      ],
-      "color": [
-        225,
-        218,
-        194
-      ]
-    },
-    {
-      "bounds": [
-        2884,
-        2516,
-        2894,
-        2526
+        2829,
+        2571,
+        2836,
+        2578
       ],
       "color": [
         225,
@@ -2739,5 +2932,87 @@
       "parking_bays": [],
       "quiet_floor": true
     }
-  }
+  },
+  "street_lamps": [
+    [
+      1170,
+      1300
+    ],
+    [
+      1170,
+      2100
+    ],
+    [
+      1170,
+      3100
+    ],
+    [
+      1170,
+      3550
+    ],
+    [
+      1170,
+      4300
+    ],
+    [
+      2430,
+      1300
+    ],
+    [
+      2430,
+      2100
+    ],
+    [
+      2430,
+      3100
+    ],
+    [
+      2430,
+      3550
+    ],
+    [
+      2430,
+      4300
+    ],
+    [
+      2970,
+      1300
+    ],
+    [
+      2970,
+      2100
+    ],
+    [
+      2970,
+      3100
+    ],
+    [
+      2970,
+      3550
+    ],
+    [
+      2970,
+      4300
+    ],
+    [
+      3630,
+      1300
+    ],
+    [
+      3630,
+      2100
+    ],
+    [
+      3630,
+      3100
+    ],
+    [
+      3630,
+      3550
+    ],
+    [
+      3630,
+      4300
+    ]
+  ]
 }

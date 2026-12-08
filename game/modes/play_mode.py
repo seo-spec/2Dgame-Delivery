@@ -44,6 +44,7 @@ from game.world.road_map import RoadMap, create_decorations
 from game.world.traffic_signal import TrafficSignal
 from game.systems.traffic_penalties import TrafficPenalties
 from game.systems.traffic_ai import TrafficAI
+from game.config.progress import record_clear
 from game.config.stages import get_selected_stage, get_next_stage, select_stage, unlock_next_stage
 from game.config.simulation import MAX_FRAME_TIME, MAX_STEP_TIME
 from game.systems.stage import GameController, StageState
@@ -458,6 +459,7 @@ def meteor_buildings():
 def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
     """기존 사건 → 주행·손상 → 프레임 말 입력·정산 → 진행 판정을 수행한다."""
     global total_revenue
+    camera.shake_remaining = max(0.0, camera.shake_remaining - step_dt)
     if delivery_time is None:
         controller.advance_time(step_dt)
     elif controller.state == StageState.DELIVERING:
@@ -503,8 +505,13 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
         if traffic_ai is not None and fresh_contacts.intersection(v.obstacle_id for v in traffic_ai.actors):
             impact_speed = max(abs(impact_speed), dynamic_impact)
         if controller.state == StageState.DELIVERING:
+            before = sum(c.current_durability for c in motorcycle.cargo_list)
             for cargo in motorcycle.cargo_list:
                 cargo.apply_collision_damage(impact_speed)
+            lost = before - sum(c.current_durability for c in motorcycle.cargo_list)
+            if lost > 0:
+                cargo_debug_text.pop_feedback(f'총 내구 -{lost:.1f}', (255, 155, 119), motorcycle)
+        camera.shake(4.0)
         # 같은 프레임에 여러 장애물을 처음 접촉해도 감속은 한 번만 적용한다.
         motorcycle.apply_collision_slowdown()
         collision_applied = True
@@ -546,6 +553,8 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
             # 선택한 한 집만 완료·정산한다. 완료된 집은 다음 선택에서 제외한다.
             total_revenue += house.reward
             cargo_debug_text.record_delivery_success(house)
+            cargo_debug_text.pop_feedback(f'+{house.reward:,}원', (161, 247, 179), motorcycle)
+            camera.shake(2.0)
             print(
                 f'[배송 완료] 배송지={house.house_id}, 화물={house.cargo_id}, '
                 f'경과시간={controller.elapsed_time:.3f}초, '
@@ -559,6 +568,8 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
               + (f': {controller.failure_reason}' if controller.failure_reason else ''))
     # 이동·충돌과 배송 상태 판정 후, 복귀 중일 때만 중심 좌표로 도착을 판정한다.
     if controller.check_return(motorcycle.x, motorcycle.y, pickup_bounds):
+        record_clear(current_stage.stage_id, motorcycle.motorcycle_id, total_revenue,
+                     max(0, controller.time_limit - controller.elapsed_time))
         unlock_next_stage(current_stage)
         completed = sum(house.delivered for house in delivery_houses)
         print(f'[STAGE CLEAR] 배송={completed}/{len(delivery_houses)}, '
@@ -571,6 +582,8 @@ def draw():
     draw_started = perf_counter()
     clear_canvas()
     game_world.render()
+    if traffic_ai is not None:
+        traffic_ai.road_map.evening.draw_lights(motorcycle, traffic_ai)
     label_reserved = [
         (camera.viewport_left, get_canvas_height() - 78,
          camera.viewport_left + camera.viewport_width, get_canvas_height()),
@@ -617,6 +630,7 @@ def draw():
     diagnostics = traffic_penalties.diagnostics(motorcycle) if debug_view.enabled else ()
     cargo_debug_text.draw(motorcycle.cargo_list, total_revenue, delivery_houses, controller,
                           traffic_diagnostics=diagnostics)
+    cargo_debug_text.draw_floating(camera)
     cargo_debug_text.draw_delivery_hint(target)
     cargo_debug_text.draw_pickup_hint(controller.state == StageState.WAITING and in_pickup_zone())
     if controller.state == StageState.CLEAR:

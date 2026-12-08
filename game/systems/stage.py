@@ -23,6 +23,7 @@ class GameController:
         self.target_revenue = stage_config.target_revenue if stage_config is not None else target_revenue
         self.state = StageState.WAITING
         self.elapsed_time = 0.0
+        self.return_remaining = 25.0
         self.failure_reason = ''
         self.remaining_max_revenue = 0
 
@@ -36,6 +37,11 @@ class GameController:
     def advance_time(self, dt):
         if self.state == StageState.DELIVERING:
             self.elapsed_time += dt
+        elif self.state == StageState.RETURNING:
+            self.return_remaining -= dt
+            if self.return_remaining < -1e-8:
+                self.state = StageState.FAILED
+                self.failure_reason = '복귀 시간 초과'
 
     def can_deliver(self):
         return (self.state == StageState.DELIVERING
