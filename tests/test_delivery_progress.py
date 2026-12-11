@@ -17,8 +17,8 @@ class DeliveryProgressTests(unittest.TestCase):
             row = progress.load_records(path)['1']
             self.assertEqual(row, dict(bikes=['blue', 'red'], revenue=2900, remaining=13))
 
-    def test_return_deadline_accepts_boundary_then_fails_outside(self):
-        for dt, expected in [(25, StageState.CLEAR), (25.01, StageState.FAILED)]:
+    def test_return_has_no_deadline(self):
+        for dt, expected in [(25, StageState.CLEAR), (60, StageState.CLEAR)]:
             with self.subTest(dt=dt):
                 stage = GameController()
                 stage.state = StageState.RETURNING
@@ -26,4 +26,5 @@ class DeliveryProgressTests(unittest.TestCase):
                 stage.advance_time(dt)
                 stage.check_return(0, 0, (-1, -1, 1, 1))
                 self.assertEqual(stage.elapsed_time, 120)
+                self.assertEqual(stage.return_elapsed, dt)
                 self.assertEqual(stage.state, expected)

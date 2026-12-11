@@ -32,15 +32,15 @@ STAGE_1 = StageConfig(
      ('C집', 'sample_cargo_03', 600, 90.0), ('D집', 'sample_cargo_04', 650, 115.0),
      ('E집', 'sample_cargo_05', 700, 140.0)), ready=True)
 
-# PRD 확정: 7곳/7화물, 3500원, 1단계 완료 후 진입.
+# 시장 기본 4건의 정상 정산 합계는 2300원이다. 뒤의 3건은 현장 픽업이다.
 # 초기안: 240초, 아래 기본비/마감. 전용 시장 골목 맵 크기는 4200×3000이다.
 # 클리어 기록으로 다음 실행 시 해금을 복원한다.
 STAGE_2 = StageConfig(
-    2, '골목길 배달', 'data/maps/stage2_map.json', (4200, 3000), 240.0, 3500,
+    2, '골목길 배달', 'data/maps/stage2_map.json', (4200, 3000), 240.0, 2000,
     tuple((f'{chr(65 + i)}집', f'stage2_cargo_{i + 1:02d}', fee, deadline)
-          for i, (fee, deadline) in enumerate(((450, 55.0), (500, 80.0), (550, 105.0),
-                                               (600, 130.0), (650, 155.0), (700, 185.0),
-                                               (750, 220.0)))), ready=True, shuffle_deadlines=False)
+          for i, (fee, deadline) in enumerate(((500, 55.0), (550, 80.0), (600, 105.0),
+                                               (650, 130.0), (650, 55.0), (700, 65.0),
+                                               (750, 75.0)))), ready=True, shuffle_deadlines=False)
 # 3단계 주행 검토용 초기안. 교통·스크램블 신호는 후속 단계에서 연결한다.
 STAGE_3 = StageConfig(
     3, '도심 배달 전쟁', 'data/maps/stage3_map.json', (4800, 4800), 420.0, 4500,

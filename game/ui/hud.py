@@ -109,15 +109,15 @@ class CargoDebugText:
         width, height = settings.VIEWPORT_WIDTH, get_canvas_height()
         elapsed = controller.elapsed_time
         completed = sum(house.delivered for house in delivery_houses)
-        return_timer = controller.state in (StageState.RETURNING, StageState.CLEAR) or controller.failure_reason == '복귀 시간 초과'
-        remaining = max(0, ceil(controller.return_remaining if return_timer else controller.time_limit - elapsed))
-        self.progress_hud.draw(width, height, remaining, completed, len(delivery_houses),
+        return_timer = controller.state in (StageState.RETURNING, StageState.CLEAR)
+        remaining = max(0, ceil(controller.return_elapsed if return_timer else controller.time_limit - elapsed))
+        self.progress_hud.draw(width, height, remaining, completed, sum(h.accepted_at is not None for h in delivery_houses),
                                total_revenue, controller)
 
         cargo_by_id = {cargo.cargo_id: cargo for cargo in cargo_list}
         self.delivery_panel.draw(width, height, delivery_houses, cargo_by_id, controller)
         if controller.state == StageState.RETURNING and self.return_notice_remaining > 0:
-            self._notice('목표 달성! 25초 안에 배달소로 복귀하세요.', priority=85)
+            self._notice('목표 달성! 배달소로 복귀하세요.', priority=85)
         elif controller.state == StageState.FAILED:
             self.draw_failure_hint(delivery_houses, total_revenue, controller)
         if self.delivery_feedback:
@@ -158,6 +158,10 @@ class CargoDebugText:
     def _notice(self, text, kind='상태', priority=20):
         self.notices.add(text, kind, priority)
 
+    def draw_offer_hint(self, offer):
+        self._notice(f'Space 추가 픽업 · {offer.label}행 · {offer.base_fee:,}원 · 수락 후 {offer.deadline:.0f}초',
+                     kind='조작', priority=70)
+
     def draw_delivery_hint(self, target):
         if target is not None:
             self._notice(f'Space: {target.label} 배달 · 고객 앞 배송 구역', kind='조작', priority=70)
@@ -197,9 +201,7 @@ class CargoDebugText:
         if self.failure_summary is None:
             reason = controller.failure_reason
             detail = ''
-            if reason == '복귀 시간 초과':
-                advice = '마지막 배송 후 25초 안에 배달소 수령 구역에 들어가세요.'
-            elif reason == '배송 시간 초과':
+            if reason == '배송 시간 초과':
                 advice = '다음 도전: 미니맵에서 남은 배송지를 확인하고 제한 시간 안에 배송하세요.'
             elif reason == '배송 수익·화물 손상·벌금으로 목표 달성 불가':
                 # 판정은 합산 수익의 상한만 기록한다. 손상/벌금의 단독 원인을 추정하지 않는다.
@@ -213,10 +215,10 @@ class CargoDebugText:
             completed = sum(house.delivered for house in delivery_houses)
             self.failure_summary = (
                 f'{reason}\n'
-                f'배송 완료: {completed} / {len(delivery_houses)}곳\n'
+                f'배송 완료: {completed} / {sum(h.accepted_at is not None for h in delivery_houses)}곳\n'
                 f'현재 수익: {total_revenue:,}원 / 목표: {controller.target_revenue:,}원\n'
                 f'{detail}{advice}\n'
-                'R: 다시 시작 · 키를 떼고 다시 누르세요')
+                'R 같은 주문으로 재도전 · N 새 주문으로 시작')
         self._notice(self.failure_summary, kind='실패', priority=100)
 
     def clear_continue_bounds(self):
@@ -226,7 +228,7 @@ class CargoDebugText:
         left,bottom,right,top=self.clear_continue_bounds()
         return left<=x<=right and bottom<=y<=top
 
-    def draw_clear_result(self, delivery_houses, total_revenue, target_revenue, next_stage=None):
+    def draw_clear_result(self, delivery_houses, total_revenue, target_revenue, next_stage=None, return_elapsed=0):
         completed = sum(house.delivered for house in delivery_houses)
         left, bottom, right, top = 270, 264, settings.VIEWPORT_WIDTH - 270, 442
         self._box(left + 2, bottom, right - 2, top, hud_style.EDGE)
@@ -241,12 +243,13 @@ class CargoDebugText:
         self.progress_hud.label_font.draw(left + 22, 371, '최종 배송', hud_style.MUTED,
                                           max_width=100)
         self.progress_hud.value_font.draw(left + 132, 371,
-                                          f'{completed} / {len(delivery_houses)}', hud_style.CREAM,
+                                          f'{completed} / {sum(h.accepted_at is not None for h in delivery_houses)}', hud_style.CREAM,
                                           max_width=inner_width - 110)
         self.progress_hud.label_font.draw(left + 22, 337, '최종 수익', hud_style.MUTED,
                                           max_width=100)
         self.progress_hud.timer_font.draw(left + 132, 337, f'{total_revenue:,}원',
                                           hud_style.AMBER, max_width=inner_width - 110)
+        self.font.draw(left + 22, 313, f"복귀 소요 {return_elapsed:.1f}초", hud_style.CREAM, max_width=inner_width)
         achieved = total_revenue >= target_revenue
         self.font.draw(left + 22, 289,
                        f'목표 {target_revenue:,}원: ' + ('달성' if achieved else '미달성'),

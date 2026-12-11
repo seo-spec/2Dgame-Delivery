@@ -90,7 +90,51 @@ def prepare_for_entry():
     _prepared_for_entry = True
 
 
-def init(stage_config=None):
+def build_order_plan(stage, buildings):
+    settings = sample_delivery_settings(stage)
+    destinations = select_delivery_buildings(buildings, len(settings))
+    shops = []
+    if stage.stage_id == 2:
+        shops = ['s2_market_w', 's2_market_c', 's2_market_e']
+        # Each pickup must involve a trip to a different building.
+        for i, shop in enumerate(shops):
+            if destinations[4+i]['id'] == shop:
+                destinations[0], destinations[4+i] = destinations[4+i], destinations[0]
+    types = sample(CARGO_TYPES, len(settings))
+    return [(building['id'], order, kind, shops[i-4] if shops and i >= 4 else None)
+            for i, (building, order, kind) in enumerate(zip(destinations, settings, types))]
+
+
+def restore_orders(order_plan, buildings_by_id):
+    for building_id, (label, cargo_id, base_fee, deadline), cargo_type, shop_id in order_plan:
+        building = buildings_by_id[building_id]
+        house = DeliveryHouse(
+            building['id'], *building['position'], cargo_id,
+            zone_offset=building['delivery_zone']['offset'],
+            zone_size=building['delivery_zone']['size'],
+            base_fee=base_fee, deadline=deadline,
+            label=(f'{label[0]} · {building.get("delivery_label", label)}'
+                   if cargo_id.startswith(('stage2_', 'stage3_')) else building.get('delivery_label', label)),
+        )
+        house.order_spec = (building_id, (label, cargo_id, base_fee, deadline), cargo_type, shop_id)
+        house.cargo_type = cargo_type
+        if shop_id:
+            shop = buildings_by_id[shop_id]
+            dx, dy = shop['delivery_zone']['offset']
+            w, h = shop['delivery_zone']['size']
+            x, y = shop['position'][0] + dx, shop['position'][1] + dy
+            house.pickup = (x-w/2, y-h/2, x+w/2, y+h/2)
+            house.accepted_at = None
+        yield house
+
+
+def nearby_offer():
+    if not controller.can_deliver():
+        return None
+    return next((h for h in delivery_houses if h.offer_at(motorcycle.x, motorcycle.y)), None)
+
+
+def init(stage_config=None, order_plan=None):
     global stage_intro
     global _stage_transition_pending
     _stage_transition_pending = False
@@ -163,27 +207,11 @@ def init(stage_config=None):
     center_x, center_y = depot['position'][0] + offset_x, depot['position'][1] + offset_y
     pickup_bounds = (center_x - width / 2, center_y - height / 2,
                      center_x + width / 2, center_y + height / 2)
-    delivery_settings = sample_delivery_settings(current_stage)
-    selected_buildings = select_delivery_buildings(
-        road_map.config['buildings'], len(delivery_settings),
-    )
-    for building, (label, cargo_id, base_fee, deadline) in zip(
-            selected_buildings, delivery_settings):
-        house = DeliveryHouse(
-            building['id'], *building['position'], cargo_id,
-            zone_offset=building['delivery_zone']['offset'],
-            zone_size=building['delivery_zone']['size'],
-            base_fee=base_fee, deadline=deadline,
-            label=(f'{label[0]} · {building.get("delivery_label", label)}'
-                   if current_stage.stage_id in (2, 3) else building.get('delivery_label', label)),
-        )
+    if order_plan is None:
+        order_plan = build_order_plan(current_stage, road_map.config['buildings'])
+    for house in restore_orders(order_plan, buildings_by_id):
         delivery_houses.append(house)
         loading_feedback.checkpoint()
-        print(
-            f'[배송지 연결] PRD={label}, ID={house.house_id}, '
-            f'월드 위치=({house.x}, {house.y}), 지정 화물={house.cargo_id}, '
-            f'기본비={house.base_fee}원, 마감={house.deadline}초'
-        )
     # 건물·바닥 다음, 오토바이보다 먼저 그려 실제 바닥 표시처럼 보이게 한다.
     loading_feedback.checkpoint('안내 표시와 화면 준비')
     game_world.add_object(ZoneMarkers(camera, motorcycle, controller, delivery_houses, pickup_bounds),
@@ -264,6 +292,7 @@ def continue_after_clear():
 def handle_events():
     global space_pressed, delivery_requested, restart_frame, paused, pause_selection
     restart_requested = False
+    replay_plan = None
     for event in get_events():
         if event.type == SDL_QUIT:
             game_framework.quit()
@@ -323,14 +352,16 @@ def handle_events():
                     if pause_selection == 2:
                         return
             continue
-        if event.key == SDLK_F1:
+        if debug_view.developer_mode and event.key == SDLK_F1:
             if event.type == SDL_KEYDOWN and fresh_press:
                 debug_view.enabled = not debug_view.enabled
             continue
-        if event.key == SDLK_r:
+        if event.key in (SDLK_r, ord('n')):
             if (event.type == SDL_KEYDOWN and fresh_press
                     and controller.state in (StageState.FAILED, StageState.CLEAR)):
                 restart_requested = True
+                if event.key == SDLK_r:
+                    replay_plan = [house.order_spec for house in delivery_houses]
             continue
         if (event.key==SDLK_RETURN and event.type==SDL_KEYDOWN and fresh_press
                 and controller.state==StageState.CLEAR):
@@ -338,7 +369,7 @@ def handle_events():
             return
         if controller.state in (StageState.FAILED, StageState.CLEAR):
             continue
-        if event.key == SDLK_F4:
+        if debug_view.developer_mode and event.key == SDLK_F4:
             if event.type == SDL_KEYDOWN and fresh_press:
                 complete_all_deliveries()
             continue
@@ -363,7 +394,7 @@ def handle_events():
         # 남은 이벤트까지 소비한 뒤 재구성한다. 유지 중인 키는 해제 후 다시 눌러야 한다.
         previous_held_keys = held_keys.copy()
         finish()
-        init()
+        init(order_plan=replay_plan)
         held_keys.update(previous_held_keys)
         blocked_keys.update(previous_held_keys)
         restart_frame = True
@@ -537,17 +568,16 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
     if delivery_input:
         was_delivering = controller.state == StageState.DELIVERING
         if controller.state == StageState.WAITING and in_pickup_zone():
-            selected_types = sample(CARGO_TYPES, len(delivery_houses))
             motorcycle.cargo_list.extend(
-                Cargo(house.cargo_id, cargo_type=cargo_type)
-                for house, cargo_type in zip(delivery_houses, selected_types)
-            )
-            for house, cargo in zip(delivery_houses, motorcycle.cargo_list):
-                print(f'[화물 종류] {house.label}: {cargo.cargo_type.name} ({cargo.cargo_id})')
+                Cargo(h.cargo_id, cargo_type=h.cargo_type)
+                for h in delivery_houses if h.accepted_at is not None)
             if controller.start_delivery():
                 meteor_system.sync_stage(controller.state)
             print(f'[화물 수령 완료] 적재={len(motorcycle.cargo_list)}개, 배송 시작')
         house = current_delivery_target() if was_delivering else None
+        offer = nearby_offer() if was_delivering and house is None else None
+        if offer and offer.accept(controller.elapsed_time):
+            motorcycle.cargo_list.append(Cargo(offer.cargo_id, cargo_type=offer.cargo_type))
         if house is not None and house.try_deliver(
                 motorcycle.x, motorcycle.y, motorcycle.cargo_list, controller.elapsed_time):
             # 선택한 한 집만 완료·정산한다. 완료된 집은 다음 선택에서 제외한다.
@@ -602,6 +632,8 @@ def draw():
     target = current_delivery_target()
     visible_delivery_houses = delivery_houses if controller.state != StageState.WAITING else ()
     for house in visible_delivery_houses:
+        if house.accepted_at is None:
+            continue
         bounds = house.get_zone_bounds()
         if bounds is None:
             continue
@@ -616,6 +648,8 @@ def draw():
         if isinstance(decoration, ZoneMarkers):
             notice_obstacles.extend(decoration.notice_bounds())
     for house in visible_delivery_houses:
+        if house.accepted_at is None:
+            continue
         bounds = house.get_zone_bounds()
         if bounds is not None:
             lx, ly = camera.world_to_screen(bounds[0], bounds[3])
@@ -631,11 +665,14 @@ def draw():
     cargo_debug_text.draw(motorcycle.cargo_list, total_revenue, delivery_houses, controller,
                           traffic_diagnostics=diagnostics)
     cargo_debug_text.draw_floating(camera)
+    offer = nearby_offer() if target is None else None
+    if offer:
+        cargo_debug_text.draw_offer_hint(offer)
     cargo_debug_text.draw_delivery_hint(target)
     cargo_debug_text.draw_pickup_hint(controller.state == StageState.WAITING and in_pickup_zone())
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_clear_result(delivery_houses, total_revenue, controller.target_revenue,
-                                           next_stage=get_next_stage(current_stage))
+                                           next_stage=get_next_stage(current_stage), return_elapsed=controller.return_elapsed)
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_restart_hint()
     minimap.draw(motorcycle, visible_delivery_houses, meteor_system,
@@ -646,7 +683,7 @@ def draw():
     cargo_debug_text.draw_signal_penalty(traffic_penalties)
     if not paused:
         cargo_debug_text.draw_notices()
-        if stage_intro is not None and controller.state not in (StageState.FAILED, StageState.CLEAR):
+        if stage_intro is not None and controller.state == StageState.WAITING:
             stage_intro.draw()
     if paused:
         cargo_debug_text.draw_pause_menu(pause_selection)

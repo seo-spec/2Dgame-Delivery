@@ -63,13 +63,33 @@ class DeliveryHouse:
         self.delivered = False
         self.base_fee = base_fee
         self.deadline = deadline
+        self.accepted_at = 0.0
+        self.pickup = None
         self.reward = None  # 미정산과 0원 배송을 구분한다.
         self.delivered_mood = None
         # 건물 중심 기준 월드 단위 오프셋과 크기. 충돌 영역과는 별도다.
         self.zone_offset = tuple(zone_offset) if zone_offset is not None else None
         self.zone_size = tuple(zone_size) if zone_size is not None else None
 
+    def offer_at(self, x, y):
+        if self.pickup is None or self.accepted_at is not None:
+            return False
+        left, bottom, right, top = self.pickup
+        return left <= x <= right and bottom <= y <= top
+
+    def accept(self, elapsed):
+        if self.accepted_at is not None:
+            return False
+        self.accepted_at = elapsed
+        return True
+
+    def expected_reward(self, cargo, elapsed):
+        multiplier = {'만족': SATISFIED_REWARD_MULTIPLIER, '보통': NORMAL_REWARD_MULTIPLIER,
+                      '불만': DISSATISFIED_REWARD_MULTIPLIER}[self.get_customer_mood(elapsed)]
+        return floor(self.base_fee * multiplier * cargo.current_durability / cargo.max_durability)
+
     def get_customer_mood(self, elapsed_time):
+        elapsed_time -= self.accepted_at
         if elapsed_time <= self.deadline * SATISFIED_DEADLINE_RATIO:
             return '만족'
         if elapsed_time <= self.deadline:
@@ -104,15 +124,7 @@ class DeliveryHouse:
         if cargo is None:
             return False
         mood = self.get_customer_mood(elapsed_time)
-        multiplier = {
-            '만족': SATISFIED_REWARD_MULTIPLIER,
-            '보통': NORMAL_REWARD_MULTIPLIER,
-            '불만': DISSATISFIED_REWARD_MULTIPLIER,
-        }[mood]
-        # 손상 갱신 후의 내구도로 최종 금액만 버림한다. 완료 후 재정산하지 않는다.
-        reward = 0 if cargo.current_durability <= 0.0 else floor(
-            self.base_fee * multiplier * cargo.current_durability / cargo.max_durability
-        )
+        reward = self.expected_reward(cargo, elapsed_time)
         self.reward = reward
         self.delivered_mood = mood
         # 파손 여부와 무관하게 지정 화물과 배송지를 함께 완료한다. 화물은 보관한다.

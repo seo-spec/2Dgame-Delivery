@@ -36,26 +36,30 @@ class DeliveryPanel:
         stride = min(58, (first_top - 6) // max(1, len(houses)))
         rows = list(enumerate(houses))
         if controller.state != StageState.WAITING:
-            rows.sort(key=lambda row: (row[1].delivered, row[1].deadline))
+            rows.sort(key=lambda row: (row[1].delivered, row[1].accepted_at is None, (row[1].accepted_at or 0) + row[1].deadline))
         for slot, (index, house) in enumerate(rows):
             top = first_top - slot * stride
             cargo = cargo_by_id.get(house.cargo_id)
             color = MUTED
-            mood = '—'
             if controller.state == StageState.WAITING:
                 timing = '수령 전'
+            elif house.accepted_at is None:
+                timing = '픽업 가능'
             elif house.delivered:
-                timing, mood, color = '배송 완료', house.delivered_mood, MINT
+                timing, color = '배송 완료', MINT
             else:
-                delta = house.deadline - controller.elapsed_time
+                delta = house.accepted_at + house.deadline - controller.elapsed_time
                 seconds = ceil(abs(delta))
                 timing = f'{"남은" if delta >= 0 else "초과"} {seconds // 60:02}:{seconds % 60:02}'
-                mood = house.get_customer_mood(controller.elapsed_time)
                 color = RED if delta <= 10 else CREAM
-            durability = '—' if cargo is None else f'{cargo.current_durability / cargo.max_durability:.0%}'
             self._card(left, top - stride + 3, right, top, EDGE)
             name = house.label.split(' · ', 1)[-1]
             self.label_font.draw(left + 10, top - 13, f'[{chr(65 + index)}] {name}', CREAM, max_width=133)
             self.label_font.draw(right - 98, top - 13, timing, color, max_width=90)
-            self.label_font.draw(left + 10, top - 32, f'기분 {mood}', MUTED, max_width=120)
-            self.label_font.draw(right - 98, top - 32, f'내구 {durability}', MUTED, max_width=90)
+            kind = '기본 배송' if house.pickup is None else ('받을 주문' if house.accepted_at is None else '추가 배송')
+            amount = house.reward if house.delivered else (
+                house.expected_reward(cargo, controller.elapsed_time) if cargo else house.base_fee)
+            if cargo:
+                kind += f' · 내구 {cargo.current_durability / cargo.max_durability:.0%}'
+            self.label_font.draw(left + 10, top - 32, kind, MUTED, max_width=145)
+            self.label_font.draw(right - 98, top - 32, f'{amount:,}원', MINT, max_width=90)

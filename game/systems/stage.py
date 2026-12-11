@@ -23,7 +23,7 @@ class GameController:
         self.target_revenue = stage_config.target_revenue if stage_config is not None else target_revenue
         self.state = StageState.WAITING
         self.elapsed_time = 0.0
-        self.return_remaining = 25.0
+        self.return_elapsed = 0.0
         self.failure_reason = ''
         self.remaining_max_revenue = 0
 
@@ -38,10 +38,7 @@ class GameController:
         if self.state == StageState.DELIVERING:
             self.elapsed_time += dt
         elif self.state == StageState.RETURNING:
-            self.return_remaining -= dt
-            if self.return_remaining < -1e-8:
-                self.state = StageState.FAILED
-                self.failure_reason = '복귀 시간 초과'
+            self.return_elapsed += dt
 
     def can_deliver(self):
         return (self.state == StageState.DELIVERING
@@ -50,7 +47,7 @@ class GameController:
     def evaluate(self, delivery_houses, total_revenue, cargo_list):
         if self.state != StageState.DELIVERING:
             return
-        all_delivered = bool(delivery_houses) and all(house.delivered for house in delivery_houses)
+        all_delivered = bool(delivery_houses) and all(house.delivered for house in delivery_houses if house.accepted_at is not None)
         # 마지막 배송의 정산까지 반영한 후 성공을 먼저 판단한다. 경계 시각도 포함한다.
         if all_delivered and total_revenue >= self.target_revenue and self.can_deliver():
             self.state = StageState.RETURNING
@@ -58,14 +55,13 @@ class GameController:
         cargo_by_id = {cargo.cargo_id: cargo for cargo in cargo_list}
         self.remaining_max_revenue = 0
         for house in delivery_houses:
+            if house.accepted_at is None:
+                self.remaining_max_revenue += floor(house.base_fee * SATISFIED_REWARD_MULTIPLIER)
+                continue
             cargo = cargo_by_id.get(house.cargo_id)
             if house.delivered or cargo is None or cargo.delivered or cargo.current_durability <= 0.0:
                 continue
-            # 현재 기분과 관계없이 만족 배율을 상한으로 사용하고 건별로 한 번 버린다.
-            self.remaining_max_revenue += floor(
-                house.base_fee * SATISFIED_REWARD_MULTIPLIER
-                * cargo.current_durability / cargo.max_durability
-            )
+            self.remaining_max_revenue += house.expected_reward(cargo, self.elapsed_time)
         if total_revenue + self.remaining_max_revenue < self.target_revenue:
             self.failure_reason = '배송 수익·화물 손상·벌금으로 목표 달성 불가'
             self.state = StageState.FAILED

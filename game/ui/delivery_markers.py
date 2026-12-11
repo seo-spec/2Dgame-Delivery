@@ -193,6 +193,8 @@ class ZoneMarkers:
             return []
         bounds = []
         for house in self.delivery_houses:
+            if house.accepted_at is None:
+                continue
             zone = house.get_zone_bounds()
             if zone is None:
                 continue
@@ -215,6 +217,10 @@ class ZoneMarkers:
                                         self.motorcycle.x, self.motorcycle.y)
                   if self.controller.can_deliver() else None)
         for house in self.delivery_houses:
+            if house.accepted_at is None:
+                if state == StageState.DELIVERING:
+                    self._draw_marker(house.pickup, 'pickup', house.offer_at(self.motorcycle.x, self.motorcycle.y))
+                continue
             bounds = house.get_zone_bounds()
             if bounds is not None:
                 if house.delivered:

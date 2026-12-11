@@ -123,6 +123,8 @@ class MiniMap:
         for meteor in meteor_system.meteors:
             x, y = self.world_to_minimap(meteor.x, meteor.y)
             radius = max(3.0, min(5.0, meteor.radius * self.scale))
+            if getattr(meteor, 'crossing', False):
+                self._text(f'교차로 {meteor.remaining:.1f}초', x + 6, y + 6, WARNING_RED)
             color = WARNING_RED if meteor.warning_bright else (135, 48, 45)
             self._ring(x, y, radius, color)
             self._circle_line(x, y + 2, x, y, CREAM)
@@ -182,6 +184,15 @@ class MiniMap:
                 self._circle_line(sx + 4, sy - 4, sx + 4, sy, CREAM)
             self._text('복귀' if returning else '배달소', sx - 25, sy - 20, color)
         for index, house in enumerate(delivery_houses):
+            if house.accepted_at is None:
+                if returning:
+                    continue
+                l, b, r, t = house.pickup
+                px, py = self.world_to_minimap((l+r)/2, (b+t)/2)
+                self._ring(px, py, 4, MINT)
+                self._text("+" + chr(65 + index), px + 4, py, MINT)
+                if not house.offer_at(motorcycle.x, motorcycle.y):
+                    continue
             x, y = self.world_to_minimap(house.x, house.y)
             color = MINT if house.delivered else AMBER
             if house.delivered:

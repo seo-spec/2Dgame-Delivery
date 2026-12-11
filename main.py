@@ -14,10 +14,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', type=int, choices=(1, 2, 3), default=1,
                         help='개발용 스테이지 선택 화면의 초기 선택 단계')
+    parser.add_argument("--dev", action="store_true", help="개발 도구 활성화")
     args = parser.parse_args()
     from game.config.stages import select_stage
-    select_stage(args.stage)
-    if args.stage == 3:
+    from game.core import debug_view
+    debug_view.developer_mode = args.dev
+    select_stage(args.stage if args.dev else 1)
+    if args.dev and args.stage == 3:
         from game.config.stages import _unlocked_stage_ids
         _unlocked_stage_ids.add(3)
     open_canvas(settings.WINDOW_WIDTH, settings.WINDOW_HEIGHT, sync=True)

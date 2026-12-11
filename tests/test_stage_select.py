@@ -68,6 +68,7 @@ class StageSelectTests(unittest.TestCase):
                 change.assert_called_once_with(screen)
         self.assertEqual(stages.get_selected_stage(),stages.STAGE_2)
 
+    @patch.object(screen.debug_view, "developer_mode", True)
     def test_one_toggles_later_stages_and_ignores_key_repeat(self):
         stages._unlocked_stage_ids.discard(2)
         press=SimpleNamespace(type=screen.SDL_KEYDOWN,key=screen.SDLK_1,repeat=0)

@@ -47,10 +47,9 @@ class ProgressHUD:
         for divider in (delivery_x - 16, revenue_x - 16, state_x - 16):
             self._box(divider, bottom + 10, divider + 2, top - 10, EDGE)
 
-        urgent = ((controller.state == StageState.DELIVERING and remaining <= 30)
-                  or (controller.state == StageState.RETURNING and remaining <= 10))
+        urgent = controller.state == StageState.DELIVERING and remaining <= 30
         time_color = RED if urgent else CREAM
-        self.label_font.draw(28, height - 28, '복귀 시간' if controller.state in (StageState.RETURNING, StageState.CLEAR) or controller.failure_reason == '복귀 시간 초과' else '남은 시간', MUTED, max_width=88)
+        self.label_font.draw(28, height - 28, '복귀 시간' if controller.state in (StageState.RETURNING, StageState.CLEAR) else '남은 시간', MUTED, max_width=88)
         self.label_font.draw(28, height - 48, '시간 주의' if urgent else 'TIME',
                              RED if urgent else MUTED, max_width=88)
         self.timer_font.draw(122, height - 39, f'{remaining // 60:02d}:{remaining % 60:02d}',
