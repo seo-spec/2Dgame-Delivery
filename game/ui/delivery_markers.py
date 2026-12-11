@@ -91,6 +91,10 @@ class ZoneMarkers:
                 self._prepare(bounds, (house.x, house.y))
                 # 배송지 순서대로 남녀 외형을 섞고 실행 중에는 고정한다.
                 self.customer_variants[tuple(bounds)] = index % 2
+        for house in delivery_houses:
+            if house.pickup is not None and house.pickup not in self.positions:
+                left, _, right, top = house.pickup
+                self._prepare(house.pickup, ((left + right) / 2, top + 1))
 
     def _prepare(self, bounds, building):
         left, bottom, right, top = bounds

@@ -140,7 +140,7 @@ class MiniMap:
         top = self.center_y - MINIMAP_RADIUS - 10
         return self.center_x - 70, top - 36, self.center_x + 70, top
 
-    def draw(self, motorcycle, delivery_houses, meteor_system=None, returning=False):
+    def draw(self, motorcycle, delivery_houses, meteor_system=None, returning=False, offers_open=True):
         cx, cy = self.center_x, self.center_y
         radius = MINIMAP_RADIUS
         # 같은 반경 안에 정적 계단 테두리와 바탕을 그린다. 지도 좌표 변환은 유지한다.
@@ -185,7 +185,7 @@ class MiniMap:
             self._text('복귀' if returning else '배달소', sx - 25, sy - 20, color)
         for index, house in enumerate(delivery_houses):
             if house.accepted_at is None:
-                if returning:
+                if not offers_open or returning:
                     continue
                 l, b, r, t = house.pickup
                 px, py = self.world_to_minimap((l+r)/2, (b+t)/2)

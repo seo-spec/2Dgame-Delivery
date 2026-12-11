@@ -44,7 +44,7 @@ class DeliveryPanel:
             if controller.state == StageState.WAITING:
                 timing = '수령 전'
             elif house.accepted_at is None:
-                timing = '픽업 가능'
+                timing = '픽업 가능' if controller.can_deliver() else '미수락 · 종료'
             elif house.delivered:
                 timing, color = '배송 완료', MINT
             else:
@@ -56,7 +56,7 @@ class DeliveryPanel:
             name = house.label.split(' · ', 1)[-1]
             self.label_font.draw(left + 10, top - 13, f'[{chr(65 + index)}] {name}', CREAM, max_width=133)
             self.label_font.draw(right - 98, top - 13, timing, color, max_width=90)
-            kind = '기본 배송' if house.pickup is None else ('받을 주문' if house.accepted_at is None else '추가 배송')
+            kind = '기본 배송' if house.pickup is None else ('선택 주문' if house.accepted_at is None else '추가 배송')
             amount = house.reward if house.delivered else (
                 house.expected_reward(cargo, controller.elapsed_time) if cargo else house.base_fee)
             if cargo:

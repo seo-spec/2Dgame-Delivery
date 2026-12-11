@@ -158,8 +158,9 @@ class CargoDebugText:
     def _notice(self, text, kind='상태', priority=20):
         self.notices.add(text, kind, priority)
 
-    def draw_offer_hint(self, offer):
-        self._notice(f'Space 추가 픽업 · {offer.label}행 · {offer.base_fee:,}원 · 수락 후 {offer.deadline:.0f}초',
+    def draw_offer_hint(self, offer, target=None):
+        prompt = f'Space {target.label} 배송 · E' if target else 'Space'
+        self._notice(f'{prompt} 추가 픽업 · {offer.label}행 · {offer.base_fee:,}원 · 수락 후 {offer.deadline:.0f}초',
                      kind='조작', priority=70)
 
     def draw_delivery_hint(self, target):

@@ -82,12 +82,35 @@ class MeteorWaves:
                 return center, center
         return None
 
+    def create_crossing(self, clock, point, motorcycle, buildings, existing):
+        radius = config.sample_radius()
+        if placement_rejection(*point, radius, self.road_map, motorcycle, self.protected_bounds,
+                               buildings, existing, reject_player=False):
+            return None
+        candidate = PlacementCandidate(*point, radius, 'crossing')
+        self.prepare_navigation(motorcycle, buildings)
+        safe, _ = self.navigation.check(motorcycle, existing, [candidate], EscapeBudget())
+        if not safe:
+            return None
+        meteor = Meteor(*point, radius, started_at=clock, wave_id=0)
+        meteor.crossing = True
+        meteor.warning_duration = 12.0
+        return meteor
+
     def update(self, clock, motorcycle, buildings, existing):
         if not self.running or self.next_wave_at is None:
             return []
-        crossing = self.downtown_crossing(motorcycle) if clock >= self.next_crossing_at else None
-        if crossing is None and clock < self.next_wave_at:
-            return []
+        special = []
+        if clock >= self.next_crossing_at:
+            point = self.downtown_crossing(motorcycle)
+            if point:
+                self.next_crossing_at = clock + 20.0
+                meteor = self.create_crossing(clock, point, motorcycle, buildings, existing)
+                if meteor is not None:
+                    special.append(meteor)
+        if clock < self.next_wave_at:
+            return special
+        existing = (*existing, *special)
         # 밀린 주기를 반복 처리하지 않는다. 새 묶음은 현재부터 온전한 경고를 제공한다.
         scheduled_at = self.next_wave_at
         started = perf_counter()
@@ -134,12 +157,6 @@ class MeteorWaves:
                 return None
             return PlacementCandidate(x, y, radius, source)
 
-        if crossing:
-            self.next_crossing_at = clock + 20.0
-            radius = config.sample_radius()
-            if placement_rejection(*crossing, radius, self.road_map, motorcycle,
-                                   self.protected_bounds, buildings, existing, reject_player=False) is None:
-                planned.append(PlacementCandidate(*crossing, radius, 'crossing'))
         # 우선 배정도 같은 500회 후보 예산을 쓴다. 실패하면 화면의 다른 도로로 확대.
         for pool, source, limit in ((front_pool, 'front', config.MAX_NEAR_FRONT_ATTEMPTS),
                                     (view_pool, 'view', config.MAX_NEAR_VIEW_ATTEMPTS)):
@@ -192,10 +209,6 @@ class MeteorWaves:
         result = [Meteor(item.x, item.y, item.radius, started_at=clock,
                          wave_id=self.wave_number, fall_duration=duration)
                   for item, duration in zip(planned, durations)]
-        for meteor, item in zip(result, planned):
-            if item.source == 'crossing':
-                meteor.crossing = True
-                meteor.warning_duration = 12.0
         self.last_requested = requested
         self.last_count = len(result)
         self.last_attempts = attempts
@@ -230,7 +243,7 @@ class MeteorWaves:
         if len(result) < requested or self.last_near_count < near_requested:
             print(f'[운석 수량 조정] 묶음={self.wave_number}, 부족={requested - len(result)}, '
                   f'근처 부족={near_requested - self.last_near_count}, 사유={self.last_reason}, 경로={route_reason}')
-        return result
+        return special + result
 
     def status(self, clock):
         if self.started_at is None:

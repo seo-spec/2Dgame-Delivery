@@ -381,11 +381,15 @@ def handle_events():
             if debug_view.enabled and event.type == SDL_KEYDOWN and fresh_press:
                 meteor_system.toggle_tool()
             continue
+        if event.type == SDL_KEYDOWN and event.key == ord('e') and fresh_press:
+            if current_delivery_target() is not None and nearby_offer() is not None:
+                delivery_requested = delivery_requested or event.key
+            continue
         if event.type == SDL_KEYDOWN and event.key == SDLK_SPACE:
             # 구역 밖에서도 눌림을 기록해, 유지한 채 진입하는 입력을 배제한다.
             if not space_pressed:
                 space_pressed = True
-                delivery_requested = True
+                delivery_requested = delivery_requested or SDLK_SPACE
         elif event.type == SDL_KEYUP and event.key == SDLK_SPACE:
             space_pressed = False
         if event.type in (SDL_KEYDOWN, SDL_KEYUP):
@@ -468,7 +472,7 @@ def update():
             delivery_time = (elapsed_at_frame_start + elapsed_in_frame
                              if delivery_at_frame_start else None)
             collision_applied = _simulate_step(
-                step_dt, frame_request and index == steps - 1, delivery_time, collision_applied)
+                step_dt, frame_request if index == steps - 1 else False, delivery_time, collision_applied)
             if controller.state in (StageState.FAILED, StageState.CLEAR):
                 break
     finally:
@@ -567,7 +571,7 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
     # 입력은 이번 프레임의 이동·충돌·손상 결과로 판정하고, 실패해도 소비한다.
     if delivery_input:
         was_delivering = controller.state == StageState.DELIVERING
-        if controller.state == StageState.WAITING and in_pickup_zone():
+        if delivery_input == SDLK_SPACE and controller.state == StageState.WAITING and in_pickup_zone():
             motorcycle.cargo_list.extend(
                 Cargo(h.cargo_id, cargo_type=h.cargo_type)
                 for h in delivery_houses if h.accepted_at is not None)
@@ -575,7 +579,12 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
                 meteor_system.sync_stage(controller.state)
             print(f'[화물 수령 완료] 적재={len(motorcycle.cargo_list)}개, 배송 시작')
         house = current_delivery_target() if was_delivering else None
-        offer = nearby_offer() if was_delivering and house is None else None
+        offer = nearby_offer() if was_delivering else None
+        if delivery_input == ord('e'):
+            offer = offer if house is not None else None
+            house = None
+        elif house is not None:
+            offer = None
         if offer and offer.accept(controller.elapsed_time):
             motorcycle.cargo_list.append(Cargo(offer.cargo_id, cargo_type=offer.cargo_type))
         if house is not None and house.try_deliver(
@@ -665,10 +674,11 @@ def draw():
     cargo_debug_text.draw(motorcycle.cargo_list, total_revenue, delivery_houses, controller,
                           traffic_diagnostics=diagnostics)
     cargo_debug_text.draw_floating(camera)
-    offer = nearby_offer() if target is None else None
+    offer = nearby_offer()
     if offer:
-        cargo_debug_text.draw_offer_hint(offer)
-    cargo_debug_text.draw_delivery_hint(target)
+        cargo_debug_text.draw_offer_hint(offer, target)
+    else:
+        cargo_debug_text.draw_delivery_hint(target)
     cargo_debug_text.draw_pickup_hint(controller.state == StageState.WAITING and in_pickup_zone())
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_clear_result(delivery_houses, total_revenue, controller.target_revenue,
@@ -676,7 +686,7 @@ def draw():
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_restart_hint()
     minimap.draw(motorcycle, visible_delivery_houses, meteor_system,
-                 returning=controller.state == StageState.RETURNING)
+                 returning=controller.state == StageState.RETURNING, offers_open=controller.can_deliver())
     meteor_notices.draw(controller, meteor_system, minimap)
     if debug_view.enabled:
         meteor_system.draw_help(camera, cargo_debug_text.font)
