@@ -5,6 +5,7 @@ from importlib import import_module
 
 from game.systems.delivery import select_delivery_target
 from game.systems.stage import StageState
+from game.ui.progress_hud import PICKUP_BLUE
 from game.world.npc_art import load_npc_sheet
 
 
@@ -143,6 +144,8 @@ class ZoneMarkers:
                 or sy >= camera.viewport_bottom + camera.viewport_height):
             return
         color = COMPLETE if kind == 'complete' else ACTIVE if active else NORMAL
+        if kind == 'pickup' and self.controller.can_deliver():
+            color = PICKUP_BLUE
         alpha = 130 if kind == 'complete' else 255 if active else 195
         frame = self.frames[(round(right - left), round(top - bottom))]
         self._tint(frame, color, alpha)

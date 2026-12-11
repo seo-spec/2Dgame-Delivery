@@ -658,6 +658,10 @@ def draw():
             notice_obstacles.extend(decoration.notice_bounds())
     for house in visible_delivery_houses:
         if house.accepted_at is None:
+            if controller.can_deliver():
+                sign = cargo_debug_text.draw_market_sign(house, camera)
+                if sign is not None:
+                    notice_obstacles.append(sign)
             continue
         bounds = house.get_zone_bounds()
         if bounds is not None:

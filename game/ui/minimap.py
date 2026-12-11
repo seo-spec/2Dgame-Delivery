@@ -6,7 +6,7 @@ from pico2d import draw_line, draw_rectangle, get_canvas_width, get_canvas_heigh
 
 from game.config import settings
 from game.config.meteor import BLOCK_DURATION
-from game.ui.progress_hud import PANEL, EDGE, HIGHLIGHT, CREAM, MUTED, MINT, AMBER, RED
+from game.ui.progress_hud import PANEL, EDGE, HIGHLIGHT, CREAM, MUTED, MINT, AMBER, RED, PICKUP_BLUE
 MINIMAP_RADIUS = 104
 MINIMAP_MARGIN = 16
 MINIMAP_RESERVED_WIDTH = MINIMAP_RADIUS * 2 + MINIMAP_MARGIN * 2
@@ -183,14 +183,14 @@ class MiniMap:
                 self._circle_line(sx - 4, sy - 4, sx + 4, sy - 4, CREAM)
                 self._circle_line(sx + 4, sy - 4, sx + 4, sy, CREAM)
             self._text('복귀' if returning else '배달소', sx - 25, sy - 20, color)
+        pickups = []
         for index, house in enumerate(delivery_houses):
             if house.accepted_at is None:
                 if not offers_open or returning:
                     continue
                 l, b, r, t = house.pickup
                 px, py = self.world_to_minimap((l+r)/2, (b+t)/2)
-                self._ring(px, py, 4, MINT)
-                self._text("+" + chr(65 + index), px + 4, py, MINT)
+                pickups.append((px, py, chr(65 + index)))
                 if not house.offer_at(motorcycle.x, motorcycle.y):
                     continue
             x, y = self.world_to_minimap(house.x, house.y)
@@ -203,6 +203,13 @@ class MiniMap:
                                *color, filled=True)
             # 월드 고객 이름표·우측 패널과 같은 식별자를 사용한다.
             self.font.draw(round(x + 5), round(y + 3), chr(65 + index), color, max_width=10)
+        for px, py, identifier in pickups:
+            self._disk(px, py, 5, PANEL)
+            self._circle_line(px-4, py, px+4, py, PICKUP_BLUE)
+            self._circle_line(px, py-4, px, py+4, PICKUP_BLUE)
+            self.font.draw(round(px+5), round(py-6), identifier, PICKUP_BLUE, max_width=10)
+        if pickups:
+            self.font.draw(round(cx-65), round(cy-70), '+ 추가 픽업   ■ 배송지', CREAM, max_width=130)
         x, y = self.world_to_minimap(motorcycle.x, motorcycle.y)
         forward = (cos(motorcycle.angle), sin(motorcycle.angle))
         points = [(x + forward[0] * 7, y + forward[1] * 7),

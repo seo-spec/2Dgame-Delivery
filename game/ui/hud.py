@@ -158,6 +158,19 @@ class CargoDebugText:
     def _notice(self, text, kind='상태', priority=20):
         self.notices.add(text, kind, priority)
 
+    def draw_market_sign(self, house, camera):
+        left, bottom, right, _ = house.pickup
+        x, y = camera.world_to_screen((left + right) / 2, bottom)
+        if not (camera.viewport_left <= x <= camera.viewport_left + camera.viewport_width
+                and camera.viewport_bottom + 33 <= y <= get_canvas_height() - 78):
+            return
+        x = round(max(camera.viewport_left + 66, min(camera.viewport_left + camera.viewport_width - 66, x)))
+        y = round(y)
+        self._box(x-65, y-28, x+65, y-4, hud_style.PICKUP_BLUE)
+        self._box(x-63, y-26, x+63, y-6, hud_style.PANEL)
+        self.font.draw(x-57, y-16, f'+ {house.label[0]} 추가 픽업', hud_style.PICKUP_BLUE, max_width=114)
+        return x-65, y-28, x+65, y-4
+
     def draw_offer_hint(self, offer, target=None):
         prompt = f'Space {target.label} 배송 · E' if target else 'Space'
         self._notice(f'{prompt} 추가 픽업 · {offer.label}행 · {offer.base_fee:,}원 · 수락 후 {offer.deadline:.0f}초',
