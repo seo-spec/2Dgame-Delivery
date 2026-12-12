@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from game.core import debug_view
 
 SAVE_PATH = Path(os.environ.get('LOCALAPPDATA') or Path.home()) / 'AlleyDelivery' / 'progress.json'
 BIKES = ('standard', 'blue', 'red')
@@ -29,6 +30,9 @@ records = load_records(SAVE_PATH)
 
 
 def record_clear(stage_id, bike, revenue, remaining):
+    # 개발 세션의 해금은 stages에서 메모리로만 유지한다.
+    if debug_view.developer_mode:
+        return
     key = str(stage_id)
     old = records.get(key, dict(bikes=[], revenue=0, remaining=0))
     records[key] = dict(bikes=[b for b in BIKES if b == bike or b in old['bikes']],

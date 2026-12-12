@@ -18,6 +18,19 @@ AMBER = (240, 193, 90)
 RED = (238, 128, 108)
 
 
+def objective_hint(state, completed, total, revenue, target):
+    if state == StageState.WAITING:
+        return '배달소에서 수령', PICKUP_BLUE
+    if state == StageState.RETURNING:
+        return '배달소로 복귀', MINT
+    if state == StageState.DELIVERING:
+        if completed == total and revenue < target:
+            return '+ 추가 픽업 필요', PICKUP_BLUE
+        if revenue >= target:
+            return f'남은 배송 {total - completed}건', MINT
+    return '진행 상태', MUTED
+
+
 class ProgressHUD:
     def __init__(self):
         self.label_font = CachedFont(FONT_PATH, 16)
@@ -60,7 +73,12 @@ class ProgressHUD:
                              max_width=revenue_x - delivery_x - 26)
         self.value_font.draw(delivery_x, height - 47, f'{completed} / {total}', CREAM,
                              max_width=revenue_x - delivery_x - 26)
-        self.label_font.draw(revenue_x, height - 26, '수익 / 목표', MUTED,
+        revenue_label, label_color = '수익 / 목표', MUTED
+        if controller.state == StageState.DELIVERING:
+            gap = controller.target_revenue - revenue
+            revenue_label = f'수익 / 목표   ·   {gap:,}원 부족' if gap > 0 else '수익 / 목표   ·   목표 수익 달성'
+            label_color = AMBER if gap > 0 else MINT
+        self.label_font.draw(revenue_x, height - 26, revenue_label, label_color,
                              max_width=state_x - revenue_x - 26)
         self.value_font.draw(revenue_x, height - 47,
                              f'{revenue:,} / {controller.target_revenue:,}원', AMBER,
@@ -69,7 +87,8 @@ class ProgressHUD:
         state_color = (RED if controller.state == StageState.FAILED else
                        AMBER if controller.state == StageState.WAITING else MINT)
         self._box(state_x - 4, bottom + 7, state_x - 2, top - 7, state_color)
-        self.label_font.draw(state_x + 8, height - 26, '진행 상태', MUTED,
+        hint, hint_color = objective_hint(controller.state, completed, total, revenue, controller.target_revenue)
+        self.label_font.draw(state_x + 8, height - 26, hint, hint_color,
                              max_width=right - state_x - 24)
         self.value_font.draw(state_x + 8, height - 47, controller.state.value, state_color,
                              max_width=right - state_x - 24)

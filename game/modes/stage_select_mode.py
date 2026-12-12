@@ -203,5 +203,5 @@ def draw():
         font.draw(left+16,bottom+22,detail,MUTED,max_width=right-left-32)
     font.draw(136,92,error or '← → 선택 · Enter 시작 · 카드 클릭으로 시작',AMBER if error else CREAM,max_width=width-272)
     if debug_view.developer_mode:
-        font.draw(136,60,'치트 1: 2·3스테이지 잠금 / 해제',MUTED,max_width=width-272)
+        font.draw(136,60,'개발 모드 · 기록 저장 안 됨    1키로 2·3스테이지 잠금 / 해제',MUTED,max_width=width-272)
     update_canvas()
