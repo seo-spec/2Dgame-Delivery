@@ -1,11 +1,12 @@
 """타이틀과 플레이 사이의 스테이지 선택. 미완성 단계는 진입하지 않는다."""
 from pathlib import Path
 from pico2d import (SDL_KEYDOWN,SDL_MOUSEBUTTONDOWN,SDL_MOUSEMOTION,SDL_QUIT,
-                    SDLK_ESCAPE,SDLK_RETURN,SDLK_LEFT,SDLK_RIGHT,SDLK_1,
+                    SDLK_ESCAPE,SDLK_RETURN,SDLK_LEFT,SDLK_RIGHT,SDLK_1,SDLK_F8,
                     get_events,get_canvas_width,get_canvas_height,clear_canvas,
                     update_canvas,draw_rectangle)
 from game.core import game_framework, debug_view
 from game.config.progress import records
+from game.config.stages import reset_progress
 from game.config.achievements import TASKS, book
 from game.config.fonts import FONT_PATH
 from game.config.stages import STAGES,get_selected_stage,select_stage,is_stage_unlocked,toggle_stage_two_lock
@@ -21,11 +22,13 @@ font=title_font=None
 selection=0
 transition_pending=False
 show_tasks=False
+reset_pending=False
 error=''
 
 
 def init():
-    global show_tasks
+    global show_tasks,reset_pending
+    reset_pending=False
     show_tasks=False
     global background,font,title_font,selection,transition_pending,error
     transition_pending=False
@@ -110,7 +113,7 @@ def back():
 
 
 def handle_events():
-    global selection,error,show_tasks
+    global selection,error,show_tasks,reset_pending
     for event in get_events():
         if event.type==SDL_QUIT:
             game_framework.quit()
@@ -118,6 +121,23 @@ def handle_events():
         if transition_pending:
             continue
         keydown = event.type == SDL_KEYDOWN and not getattr(event, 'repeat', 0)
+        if reset_pending:
+            if keydown and event.key == SDLK_ESCAPE:
+                reset_pending = False
+            elif keydown and event.key == SDLK_F8:
+                reset_pending = False
+                try:
+                    reset_progress()
+                except OSError as exc:
+                    print(f'[초기화 실패] {exc}')
+                    error = '초기화 실패 · 저장 폴더의 파일 권한을 확인하세요.'
+                else:
+                    selection = 0
+                    error = '초기화 완료 · 2·3스테이지가 다시 잠겼습니다.'
+            continue
+        if keydown and event.key == SDLK_F8 and not show_tasks and not debug_view.developer_mode:
+            reset_pending = True
+            continue
         if keydown and (event.key == ord('a') or (show_tasks and event.key == SDLK_ESCAPE)):
             show_tasks = not show_tasks
             continue
@@ -250,5 +270,15 @@ def draw():
     font.draw(136,92,error or '← → 선택 · Enter 시작 · 카드 클릭으로 시작',AMBER if error else CREAM,max_width=width-272)
     if debug_view.developer_mode:
         font.draw(136,60,'개발 모드 · 기록 저장 안 됨    1키로 2·3스테이지 잠금 / 해제',MUTED,max_width=width-272)
+    else:
+        font.draw(136,60,'F8  플레이 기록 및 도전 과제 초기화',MUTED)
     draw_tasks()
+    if reset_pending:
+        cx, cy = width//2, height//2
+        box((cx-358,cy-119,cx+358,cy+119),AMBER)
+        box((cx-355,cy-116,cx+355,cy+116),PANEL)
+        title_font.draw(cx-312,cy+68,'게임 기록을 초기화할까요?',AMBER)
+        font.draw(cx-312,cy+14,'모든 클리어 기록과 도전 과제가 삭제되고 2·3스테이지가 잠깁니다.',CREAM,max_width=624)
+        font.draw(cx-312,cy-20,'삭제한 기록은 되돌릴 수 없습니다.',CREAM)
+        font.draw(cx-312,cy-74,'F8  초기화 확정                Esc  취소',AMBER)
     update_canvas()

@@ -55,6 +55,32 @@ def is_stage_unlocked(stage_id):
     return stage_id in _unlocked_stage_ids and stage_id in STAGES and STAGES[stage_id].ready
 
 
+def reset_progress():
+    from game.config import progress
+    from game.config.achievements import book
+
+    # 두 번째 파일을 지울 수 없으면 첫 번째 파일도 원래대로 복구한다.
+    try:
+        previous = progress.SAVE_PATH.read_bytes()
+    except FileNotFoundError:
+        previous = None
+    if previous is not None:
+        progress.SAVE_PATH.unlink()
+    try:
+        book.path.unlink(missing_ok=True)
+    except OSError:
+        if previous is not None:
+            progress.SAVE_PATH.write_bytes(previous)
+        raise
+    records.clear()
+    book.earned.clear()
+    book.s_stages.clear()
+    book.dirty = False
+    _unlocked_stage_ids.clear()
+    _unlocked_stage_ids.add(1)
+    select_stage(1)
+
+
 def unlock_next_stage(stage):
     following = get_next_stage(stage)
     if following is not None:

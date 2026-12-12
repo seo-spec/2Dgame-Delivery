@@ -1,5 +1,7 @@
 """타이틀→선택→로딩, 미완성 진입 차단, Exit/뒤로가기와 클릭 판정."""
 import unittest
+import tempfile
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from game.config import stages
@@ -7,6 +9,40 @@ from game.modes import stage_select_mode as screen,title_mode,play_mode,loading_
 
 
 class StageSelectTests(unittest.TestCase):
+    def test_reset_confirmation_and_persistence(self):
+        from game.config import progress, achievements
+        def press(key, repeat=0):
+            event = SimpleNamespace(type=screen.SDL_KEYDOWN, key=key, repeat=repeat)
+            with patch.object(screen, 'get_events', return_value=[event]):
+                screen.handle_events()
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'progress.json'
+            path.write_text('{}')
+            book = achievements.Achievements(path.with_name('achievements.json'), {'1': {}})
+            book.s_stages.add(1)
+            book.save()
+            with (patch.object(progress, 'SAVE_PATH', path),
+                  patch.object(achievements, 'book', book),
+                  patch.object(stages, 'records', {'1': {}}),
+                  patch.object(screen, 'reset_pending', False)):
+                stages._unlocked_stage_ids.add(3)
+                stages.select_stage(3)
+                screen.selection = 2
+                press(screen.SDLK_F8)
+                press(screen.SDLK_F8, repeat=1)
+                self.assertTrue(screen.reset_pending)
+                press(screen.SDLK_ESCAPE)
+                self.assertTrue(path.exists() and book.path.exists())
+                self.assertTrue(stages.is_stage_unlocked(3))
+                press(screen.SDLK_F8)
+                press(screen.SDLK_F8)
+                self.assertFalse(path.exists() or book.path.exists())
+                self.assertFalse(book.earned or book.s_stages or stages.records)
+                self.assertEqual(stages._unlocked_stage_ids, {1})
+                self.assertEqual(stages.get_selected_stage().stage_id, 1)
+                self.assertEqual(screen.selection, 0)
+
     def setUp(self):
         self.unlocked=stages._unlocked_stage_ids.copy()
         stages._unlocked_stage_ids.clear()
