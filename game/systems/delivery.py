@@ -83,10 +83,24 @@ class DeliveryHouse:
         self.accepted_at = elapsed
         return True
 
-    def expected_reward(self, cargo, elapsed):
+    def priority(self, elapsed):
+        if self.delivered:
+            return (3, 0)
+        if self.accepted_at is None:
+            return (2, 0)
+        due = self.accepted_at + self.deadline
+        return (int(due < elapsed), due)
+
+    def perfect_possible(self, cargo, elapsed):
+        return cargo.current_durability >= cargo.max_durability and self.get_customer_mood(elapsed) == '만족'
+
+    def mood_fee(self, mood):
         multiplier = {'만족': SATISFIED_REWARD_MULTIPLIER, '보통': NORMAL_REWARD_MULTIPLIER,
-                      '불만': DISSATISFIED_REWARD_MULTIPLIER}[self.get_customer_mood(elapsed)]
-        return floor(self.base_fee * multiplier * cargo.current_durability / cargo.max_durability)
+                      '불만': DISSATISFIED_REWARD_MULTIPLIER}[mood]
+        return self.base_fee * multiplier
+
+    def expected_reward(self, cargo, elapsed):
+        return floor(self.mood_fee(self.get_customer_mood(elapsed)) * cargo.current_durability / cargo.max_durability)
 
     def get_customer_mood(self, elapsed_time):
         elapsed_time -= self.accepted_at
@@ -126,6 +140,8 @@ class DeliveryHouse:
         mood = self.get_customer_mood(elapsed_time)
         reward = self.expected_reward(cargo, elapsed_time)
         self.reward = reward
+        self.combo_bonus = 0
+        self.undamaged_fee = floor(self.mood_fee(mood))
         self.delivered_mood = mood
         # 파손 여부와 무관하게 지정 화물과 배송지를 함께 완료한다. 화물은 보관한다.
         cargo.delivered = True

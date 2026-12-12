@@ -1,11 +1,11 @@
 """우측 280px 안에 배송지별 상태를 보여 주는 도트풍 카드 패널."""
 
-from math import ceil
+from math import ceil, floor
 
 from pico2d import draw_rectangle
 
 from game.config import settings
-from game.systems.stage import StageState
+from game.systems.stage import StageState, combo_bonus
 from game.ui.progress_hud import PANEL, EDGE, HIGHLIGHT, CREAM, MUTED, MINT, AMBER, RED
 
 
@@ -32,11 +32,15 @@ class DeliveryPanel:
         left, right = panel_x + 10, right_edge - 10
         # The docked map and its meteor warning occupy the first 270 pixels.
         self.value_font.draw(left + 4, height - 282, '배송 현황', CREAM)
+        if controller.can_deliver() and controller.combo:
+            bonus = combo_bonus(controller.combo + 1)
+            self.label_font.draw(right-144, height-282, f'{controller.combo}연속 · 다음 +{bonus}원',
+                                 AMBER, max_width=140)
         first_top = height - 302
         stride = min(58, (first_top - 6) // max(1, len(houses)))
         rows = list(enumerate(houses))
         if controller.state != StageState.WAITING:
-            rows.sort(key=lambda row: (row[1].delivered, row[1].accepted_at is None, (row[1].accepted_at or 0) + row[1].deadline))
+            rows.sort(key=lambda row: row[1].priority(controller.elapsed_time))
         for slot, (index, house) in enumerate(rows):
             top = first_top - slot * stride
             cargo = cargo_by_id.get(house.cargo_id)
@@ -59,7 +63,17 @@ class DeliveryPanel:
             kind = '기본 배송' if house.pickup is None else ('선택 주문' if house.accepted_at is None else '추가 배송')
             amount = house.reward if house.delivered else (
                 house.expected_reward(cargo, controller.elapsed_time) if cargo else house.base_fee)
+            tint = MUTED
             if cargo:
-                kind += f' · 내구 {cargo.current_durability / cargo.max_durability:.0%}'
-            self.label_font.draw(left + 10, top - 32, kind, MUTED, max_width=145)
+                durability = floor(cargo.current_durability * 1000 / cargo.max_durability) / 10
+                if controller.can_deliver() and not house.delivered:
+                    if house.perfect_possible(cargo, controller.elapsed_time):
+                        kind, tint = 'PERFECT 가능', MINT
+                        amount += combo_bonus(controller.combo + 1)
+                    elif house.get_customer_mood(controller.elapsed_time) == '불만':
+                        kind, tint = '지연 배송', RED
+                    else:
+                        kind, tint = '일반 배송', AMBER
+                kind += f' · {durability:g}%'
+            self.label_font.draw(left + 10, top - 32, kind, tint, max_width=145)
             self.label_font.draw(right - 98, top - 32, f'{amount:,}원', MINT, max_width=90)

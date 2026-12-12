@@ -13,7 +13,7 @@ from game.core import debug_view
 from game.core import game_framework
 from game.config import settings
 from game.config.fonts import FONT_PATH
-from game.systems.stage import COMBO_BONUS, StageState
+from game.systems.stage import settlement, StageState
 from game.systems.traffic_penalties import FINE_AMOUNT
 
 FONT_SIZE = 18
@@ -37,6 +37,7 @@ class CargoDebugText:
         self.notices = NoticeStack(self.font, self.progress_hud.label_font)
         # 현재 스테이지 배송 수만큼 보관하고 한 건씩 표시한다.
         self.floating = []
+        self.combo_break_time = 0
         self.bursts = deque(maxlen=8)
         self.delivery_feedback = deque()
         self.feedback_seen = set()
@@ -107,6 +108,7 @@ class CargoDebugText:
             self.font.draw(round(left), round(top), text, color, max_width=width)
 
     def update_delivery_feedback(self, dt):
+        self.combo_break_time = max(0, self.combo_break_time - dt)
         for _ in range(len(self.bursts)):
             kind, x, y, age = self.bursts.popleft()
             if age + dt < (0.55 if kind == 'coin' else 0.30):
@@ -151,6 +153,8 @@ class CargoDebugText:
 
         cargo_by_id = {cargo.cargo_id: cargo for cargo in cargo_list}
         self.delivery_panel.draw(width, height, delivery_houses, cargo_by_id, controller)
+        if self.combo_break_time and controller.state in (StageState.DELIVERING, StageState.RETURNING):
+            self._notice('COMBO BREAK · 연속 배송 종료', priority=65)
         if controller.state == StageState.RETURNING and self.return_notice_remaining > 0:
             self._notice('목표 달성! 배달소로 복귀하세요.', priority=85)
         elif controller.state == StageState.FAILED:
@@ -277,37 +281,33 @@ class CargoDebugText:
         left,bottom,right,top=self.clear_continue_bounds()
         return left<=x<=right and bottom<=y<=top
 
-    def draw_clear_result(self, delivery_houses, total_revenue, controller, next_stage=None, return_elapsed=0):
-        target_revenue = controller.target_revenue
-        completed = sum(house.delivered for house in delivery_houses)
-        left, bottom, right, top = 270, 264, settings.VIEWPORT_WIDTH - 270, 442
-        self._box(left + 2, bottom, right - 2, top, hud_style.EDGE)
-        self._box(left, bottom + 2, right, top - 2, hud_style.EDGE)
-        self._box(left + 2, bottom + 2, right - 2, top - 2, hud_style.PANEL)
-        self._box(left + 4, top - 4, right - 4, top - 2, hud_style.HIGHLIGHT)
-        self._box(left + 2, bottom + 10, left + 4, top - 10, hud_style.MINT)
-        inner_width = right - left - 44
+    def draw_clear_result(self, delivery_houses, total_revenue, controller, next_stage=None, fines=0):
+        left, right = 270, settings.VIEWPORT_WIDTH - 270
+        self._box(left, 264, right, 620, hud_style.EDGE)
+        self._box(left+2, 266, right-2, 618, hud_style.PANEL)
+        self._box(left+4, 616, right-4, 618, hud_style.HIGHLIGHT)
         grade = controller.grade(total_revenue)
-        self.menu_font.draw(left + 22, 414, 'STAGE CLEAR', hud_style.CREAM, max_width=inner_width-130)
-        self.menu_font.draw(right-134, 414, f'{grade} 등급',
+        self.menu_font.draw(left+22, 588, 'STAGE CLEAR', hud_style.CREAM, max_width=260)
+        self.menu_font.draw(right-134, 588, f'{grade} 등급',
                             {'S': YELLOW, 'A': GREEN, 'B': hud_style.PICKUP_BLUE, 'C': WHITE}[grade],
                             max_width=112)
-        self._box(left + 22, 392, right - 22, 394, hud_style.EDGE)
-        self.progress_hud.label_font.draw(left + 22, 371, '최종 배송', hud_style.MUTED,
-                                          max_width=100)
-        self.progress_hud.value_font.draw(left + 132, 371,
-                                          f'{completed} / {sum(h.accepted_at is not None for h in delivery_houses)}', hud_style.CREAM,
-                                          max_width=inner_width - 110)
-        self.progress_hud.label_font.draw(left + 22, 337, '최종 수익', hud_style.MUTED,
-                                          max_width=100)
-        self.progress_hud.timer_font.draw(left + 132, 337, f'{total_revenue:,}원',
-                                          hud_style.AMBER, max_width=inner_width - 110)
-        self.font.draw(left + 22, 313, f'PERFECT {controller.perfect_count}건 · 최고 {controller.best_combo}콤보 · 충돌 {controller.accidents}회',
-                       hud_style.CREAM, max_width=inner_width)
-        achieved = total_revenue >= target_revenue
-        self.font.draw(left + 22, 289,
-                       f'목표 {target_revenue:,}원 달성 · 복귀 {return_elapsed:.1f}초',
-                       hud_style.MINT if achieved else hud_style.RED, max_width=inner_width)
+        for y in (562, 392):
+            self._box(left+22, y, right-22, y+2, hud_style.EDGE)
+        for index, (label, amount) in enumerate(settlement(delivery_houses, fines)):
+            y = 542 - index*26
+            color = RED if amount < 0 else GREEN if amount > 0 and index else hud_style.CREAM
+            self.font.draw(left+22, y, label, hud_style.MUTED, max_width=230)
+            sign = '+' if index and amount > 0 else ''
+            self.font.draw(right-145, y, f'{sign}{amount:,}원', color, max_width=122)
+        self.font.draw(left+22, 366, '최종 수익', hud_style.CREAM)
+        self.progress_hud.timer_font.draw(right-170, 366, f'{total_revenue:,}원', YELLOW, max_width=148)
+        count = sum(h.delivered for h in delivery_houses)
+        stats = (f'배송 {count}건 · PERFECT {controller.perfect_count}건 · 최고 {controller.best_combo}콤보',
+                 f'충돌 {controller.accidents}회 · 복귀 {controller.return_elapsed:.1f}초',
+                 f'목표 {controller.target_revenue:,}원 달성 · {total_revenue * 100 // controller.target_revenue}%')
+        for i, line in enumerate(stats):
+            self.font.draw(left+22, 335-25*i, line, GREEN if i == 2 else hud_style.CREAM,
+                           max_width=right-left-44)
         bl,bb,br,bt=self.clear_continue_bounds()
         self._box(bl,bb,br,bt,hud_style.EDGE)
         self._box(bl+2,bb+2,br-2,bt-2,hud_style.PANEL)
@@ -346,8 +346,8 @@ class CargoDebugText:
         panel(cx - 268, cy - 310, cx + 268, cy - 227, hud_style.EDGE, hud_style.PANEL)
         for i, line in enumerate((
                 '화살표는 마감이 빠른 배송지의 방향과 직선거리를 표시해요.',
-                f'만족 + 내구 100% = PERFECT · 2콤보부터 건당 +{COMBO_BONUS}원',
-                'S  무충돌 120%    A  110%    B  무충돌 클리어    C  클리어')):
+                '마감 70% 이내 + 내구 100% · 2~5콤보 보너스 50 / 100 / 150 / 200원',
+                'S  120% · 무충돌 · PERFECT 절반 이상     A  110% · 충돌 1회 이하 · PERFECT 1건 이상')):
             self.progress_hud.label_font.draw(round(cx-250), round(cy-246-i*22), line,
                                               hud_style.CREAM, max_width=500)
         self.menu_font.draw(round(cx - 63), round(cy + 135), 'PAUSED', hud_style.CREAM,

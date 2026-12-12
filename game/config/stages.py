@@ -43,7 +43,7 @@ STAGE_2 = StageConfig(
                                                (750, 75.0)))), ready=True, shuffle_deadlines=False)
 # 3단계 주행 검토용 초기안. 교통·스크램블 신호는 후속 단계에서 연결한다.
 STAGE_3 = StageConfig(
-    3, '도심 배달 전쟁', 'data/maps/stage3_map.json', (4800, 4800), 420.0, 4500,
+    3, '도심 배달 전쟁', 'data/maps/stage3_map.json', (4800, 4800), 420.0, 5600,
     tuple((f'{chr(65+i)}집', f'stage3_cargo_{i+1:02d}', 650+i*25, 90.0+i*35)
           for i in range(9)), ready=True, shuffle_deadlines=False)
 STAGES = {1: STAGE_1, 2: STAGE_2, 3: STAGE_3}

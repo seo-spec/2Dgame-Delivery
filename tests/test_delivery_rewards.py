@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from game.objects.cargo import Cargo
 from game.systems.delivery import DeliveryHouse
-from game.systems.stage import GameController, StageState, navigation_target
+from game.systems.stage import GameController, StageState, navigation_target, combo_bonus, settlement
 from game.ui.hud import CargoDebugText
 
 
@@ -64,6 +64,7 @@ class DeliveryRewardsTests(unittest.TestCase):
 
     def test_effects_expire(self):
         hud = CargoDebugText.__new__(CargoDebugText)
+        hud.combo_break_time = 0
         hud.bursts, hud.floating, hud.delivery_feedback = deque(), [], []
         for kind in ('coin', 'impact'):
             hud.burst(SimpleNamespace(x=0, y=0), kind)
@@ -71,3 +72,36 @@ class DeliveryRewardsTests(unittest.TestCase):
         self.assertEqual(len(hud.bursts), 1)
         hud.update_delivery_feedback(.25)
         self.assertFalse(hud.bursts)
+
+    def test_combo_cap_and_future_income(self):
+        self.assertEqual([combo_bonus(i) for i in range(7)], [0, 0, 50, 100, 150, 200, 200])
+        self.stage.evaluate(self.houses, 0, self.cargo)
+        maximum = self.stage.remaining_max_revenue
+        self.assertEqual([self.deliver(i) for i in range(3)], [600, 650, 700])
+        self.assertEqual(maximum, 1950)
+
+    def test_settlement_matches_actual_income(self):
+        self.cargo[2].current_durability = 80
+        income = self.deliver(0) + self.deliver(1) + self.deliver(2, 14) - 100
+        items = settlement(self.houses, 100)
+        self.assertEqual([amount for _, amount in items], [1500, 200, 50, -150, -70, -100])
+        self.assertEqual(sum(amount for _, amount in items), income)
+
+    def test_deadlines_and_perfect_cutoff(self):
+        self.assertEqual(navigation_target(self.houses, 0, 0, elapsed=10)[0], '0')
+        self.assertEqual(navigation_target(self.houses, 0, 0, elapsed=10.1)[0], '1')
+        self.assertTrue(self.houses[0].perfect_possible(self.cargo[0], 7))
+        self.assertFalse(self.houses[0].perfect_possible(self.cargo[0], 7.01))
+        self.cargo[0].current_durability = 99.99
+        self.assertFalse(self.houses[0].perfect_possible(self.cargo[0], 7))
+
+    def test_high_income_requires_quality_for_top_grades(self):
+        self.stage.state = StageState.CLEAR
+        self.stage.scored_count = 3
+        self.assertEqual(self.stage.grade(1600), 'B')
+        self.stage.perfect_count = 1
+        self.assertEqual(self.stage.grade(1600), 'A')
+        self.stage.perfect_count = 2
+        self.assertEqual(self.stage.grade(1600), 'S')
+        self.stage.accidents = 2
+        self.assertEqual(self.stage.grade(1600), 'C')

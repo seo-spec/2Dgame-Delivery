@@ -535,6 +535,8 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
     collided = bool(hits) or meteor_system.landed_on_player
     fresh_contacts = meteor_system.suppress_crater_contacts(hits - contact_obstacles)
     if (fresh_contacts and not collision_applied) or meteor_system.landed_on_player:
+        if controller.combo >= 2:
+            cargo_debug_text.combo_break_time = 1.2
         controller.register_impact()
         cargo_debug_text.burst(motorcycle, 'impact')
     if fresh_contacts and not collision_applied:
@@ -594,7 +596,10 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
                 motorcycle.x, motorcycle.y, motorcycle.cargo_list, controller.elapsed_time):
             # 선택한 한 집만 완료·정산한다. 완료된 집은 다음 선택에서 제외한다.
             cargo = next(c for c in motorcycle.cargo_list if c.cargo_id == house.cargo_id)
+            previous_combo = controller.combo
             bonus = controller.score_delivery(house, cargo)
+            if previous_combo >= 2 and not controller.combo:
+                cargo_debug_text.combo_break_time = 1.2
             total_revenue += house.reward
             cargo_debug_text.record_delivery_success(house, controller.combo, bonus)
             cargo_debug_text.burst(motorcycle, 'coin')
@@ -681,14 +686,14 @@ def draw():
         notice_obstacles.extend(((12, 158, camera.viewport_width - 12, 267),
                                  (12, 280, 680, get_canvas_height() - 78)))
     if controller.state == StageState.CLEAR:
-        notice_obstacles.append((270, 206, camera.viewport_width - 270, 442))
+        notice_obstacles.append((270, 206, camera.viewport_width - 270, 620))
     cargo_debug_text.begin_notices(notice_obstacles)
     diagnostics = traffic_penalties.diagnostics(motorcycle) if debug_view.enabled else ()
     controller.navigation = None
     if controller.state in (StageState.DELIVERING, StageState.RETURNING):
         controller.navigation = navigation_target(
             delivery_houses, motorcycle.x, motorcycle.y,
-            pickup_bounds if controller.state == StageState.RETURNING else None)
+            pickup_bounds if controller.state == StageState.RETURNING else None, controller.elapsed_time)
     cargo_debug_text.draw(motorcycle.cargo_list, total_revenue, delivery_houses, controller,
                           traffic_diagnostics=diagnostics)
     cargo_debug_text.draw_floating(camera)
@@ -700,7 +705,7 @@ def draw():
     cargo_debug_text.draw_pickup_hint(controller.state == StageState.WAITING and in_pickup_zone())
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_clear_result(delivery_houses, total_revenue, controller,
-                                           next_stage=get_next_stage(current_stage), return_elapsed=controller.return_elapsed)
+                                           next_stage=get_next_stage(current_stage), fines=traffic_penalties.total_fines)
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_restart_hint()
     minimap.draw(motorcycle, visible_delivery_houses, meteor_system,
