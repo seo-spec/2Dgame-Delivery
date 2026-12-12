@@ -71,6 +71,8 @@ class GameController:
         self.combo = self.best_combo = self.perfect_count = self.accidents = 0
         self.navigation = None
         self.scored_count = 0
+        self.meteor_damage = False
+        self.new_achievements = []
 
     def register_impact(self):
         if self.state in (StageState.DELIVERING, StageState.RETURNING):

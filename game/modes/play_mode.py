@@ -45,6 +45,7 @@ from game.world.traffic_signal import TrafficSignal
 from game.systems.traffic_penalties import TrafficPenalties
 from game.systems.traffic_ai import TrafficAI
 from game.config.progress import record_clear
+from game.config.achievements import book
 from game.config.stages import get_selected_stage, get_next_stage, select_stage, unlock_next_stage
 from game.config.simulation import MAX_FRAME_TIME, MAX_STEP_TIME
 from game.systems.stage import GameController, StageState, navigation_target
@@ -505,6 +506,8 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
         game_framework.frame_time, motorcycle, meteor_buildings(),
         apply_damage=controller.state == StageState.DELIVERING)
     contact_obstacles.difference_update(expired_craters)
+    if meteor_system.damaged_cargo:
+        controller.meteor_damage = True
     # 착지 접촉을 미리 소비하여 일반 충돌 피해와 중복되지 않게 한다.
     contact_obstacles.update(meteor_system.landing_contacts)
     previous_x, previous_y = motorcycle.x, motorcycle.y
@@ -550,6 +553,8 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
                 cargo.apply_collision_damage(impact_speed)
             lost = before - sum(c.current_durability for c in motorcycle.cargo_list)
             if lost > 0:
+                if any(o.obstacle_id in fresh_contacts for o in meteor_system.obstacles):
+                    controller.meteor_damage = True
                 cargo_debug_text.pop_feedback(f'총 내구 -{lost:.1f}', (255, 155, 119), motorcycle)
         camera.shake(4.0)
         # 같은 프레임에 여러 장애물을 처음 접촉해도 감속은 한 번만 적용한다.
@@ -602,6 +607,11 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
                 cargo_debug_text.combo_break_time = 1.2
             total_revenue += house.reward
             cargo_debug_text.record_delivery_success(house, controller.combo, bonus)
+            awards = book.check(current_stage.stage_id, controller, delivery_houses)
+            controller.new_achievements.extend(awards)
+            if awards:
+                cargo_debug_text.delivery_feedback.appendleft('도전 과제 달성 · ' + ' / '.join(awards))
+                cargo_debug_text.feedback_remaining = 3.0
             cargo_debug_text.burst(motorcycle, 'coin')
             text = f'+{house.reward:,}원'
             if controller.combo:
@@ -621,6 +631,9 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
               + (f': {controller.failure_reason}' if controller.failure_reason else ''))
     # 이동·충돌과 배송 상태 판정 후, 복귀 중일 때만 중심 좌표로 도착을 판정한다.
     if controller.check_return(motorcycle.x, motorcycle.y, pickup_bounds):
+        controller.new_achievements.extend(book.check(
+            current_stage.stage_id, controller, delivery_houses,
+            grade=controller.grade(total_revenue), violations=traffic_penalties.violation_count))
         record_clear(current_stage.stage_id, motorcycle.motorcycle_id, total_revenue,
                      max(0, controller.time_limit - controller.elapsed_time))
         unlock_next_stage(current_stage)
@@ -687,6 +700,8 @@ def draw():
                                  (12, 280, 680, get_canvas_height() - 78)))
     if controller.state == StageState.CLEAR:
         notice_obstacles.append((270, 206, camera.viewport_width - 270, 620))
+        if controller.new_achievements:
+            notice_obstacles.append((18, 560 - 32*len(controller.new_achievements), 250, 620))
     cargo_debug_text.begin_notices(notice_obstacles)
     diagnostics = traffic_penalties.diagnostics(motorcycle) if debug_view.enabled else ()
     controller.navigation = None

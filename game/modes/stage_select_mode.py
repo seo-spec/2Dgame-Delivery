@@ -6,6 +6,7 @@ from pico2d import (SDL_KEYDOWN,SDL_MOUSEBUTTONDOWN,SDL_MOUSEMOTION,SDL_QUIT,
                     update_canvas,draw_rectangle)
 from game.core import game_framework, debug_view
 from game.config.progress import records
+from game.config.achievements import TASKS, book
 from game.config.fonts import FONT_PATH
 from game.config.stages import STAGES,get_selected_stage,select_stage,is_stage_unlocked,toggle_stage_two_lock
 from game.ui.cached_font import CachedFont
@@ -19,10 +20,13 @@ previews={}
 font=title_font=None
 selection=0
 transition_pending=False
+show_tasks=False
 error=''
 
 
 def init():
+    global show_tasks
+    show_tasks=False
     global background,font,title_font,selection,transition_pending,error
     transition_pending=False
     error=''
@@ -106,12 +110,22 @@ def back():
 
 
 def handle_events():
-    global selection,error
+    global selection,error,show_tasks
     for event in get_events():
         if event.type==SDL_QUIT:
             game_framework.quit()
             return
         if transition_pending:
+            continue
+        keydown = event.type == SDL_KEYDOWN and not getattr(event, 'repeat', 0)
+        if keydown and (event.key == ord('a') or (show_tasks and event.key == SDLK_ESCAPE)):
+            show_tasks = not show_tasks
+            continue
+        if event.type == SDL_MOUSEBUTTONDOWN and event.button == 1:
+            if contains(task_bounds(), event.x, get_canvas_height()-1-event.y):
+                show_tasks = not show_tasks
+                continue
+        if show_tasks:
             continue
         if event.type==SDL_KEYDOWN and not getattr(event,'repeat',0):
             if debug_view.developer_mode and event.key==SDLK_1:
@@ -147,6 +161,38 @@ def update():
 
 def box(bounds,color):
     draw_rectangle(*(round(v) for v in bounds),*color,filled=True)
+
+
+def task_bounds():
+    w, h = get_canvas_width(), get_canvas_height()
+    return w-288, h-86, w-32, h-38
+
+
+def draw_tasks():
+    left, bottom, right, top = task_bounds()
+    box((left,bottom,right,top), AMBER)
+    box((left+2,bottom+2,right-2,top-2), PANEL)
+    caption = '닫기 · A / Esc' if show_tasks else f'[A] 도전 과제   {len(book.earned)} / {len(TASKS)}'
+    font.draw(left+20, bottom+24, caption, AMBER, max_width=216)
+    if not show_tasks:
+        return
+    cx = get_canvas_width()//2
+    box((cx-472,44,cx+472,614), EDGE)
+    box((cx-469,47,cx+469,611), PANEL)
+    title_font.draw(cx-432,568,'도전 과제',CREAM)
+    title_font.draw(cx+286,568,f'{len(book.earned)} / {len(TASKS)}',AMBER)
+    for index, (key, (name, detail)) in enumerate(TASKS.items()):
+        y = 508-index*55
+        done = key in book.earned
+        color = MINT if done else MUTED
+        box((cx-432,y+26,cx+432,y+28), EDGE)
+        font.draw(cx-428,y,'달성' if done else '미달성',color)
+        font.draw(cx-312,y,name,CREAM if done else MUTED,max_width=225)
+        font.draw(cx-62,y,detail,color,max_width=490)
+    ranks = '  '.join(f'{i}단계 {"S" if i in book.s_stages else "-"}' for i in STAGE_IDS)
+    font.draw(cx-428,78,'골목길의 전설   ·   '+ranks,AMBER)
+    if debug_view.developer_mode:
+        font.draw(cx+160,78,'개발 모드 · 저장 안 됨',MUTED)
 
 
 def draw():
@@ -204,4 +250,5 @@ def draw():
     font.draw(136,92,error or '← → 선택 · Enter 시작 · 카드 클릭으로 시작',AMBER if error else CREAM,max_width=width-272)
     if debug_view.developer_mode:
         font.draw(136,60,'개발 모드 · 기록 저장 안 됨    1키로 2·3스테이지 잠금 / 해제',MUTED,max_width=width-272)
+    draw_tasks()
     update_canvas()

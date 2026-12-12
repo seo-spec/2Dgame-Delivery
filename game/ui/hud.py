@@ -282,6 +282,13 @@ class CargoDebugText:
         return left<=x<=right and bottom<=y<=top
 
     def draw_clear_result(self, delivery_houses, total_revenue, controller, next_stage=None, fines=0):
+        if controller.new_achievements:
+            bottom = 560 - 32*len(controller.new_achievements)
+            self._box(18,bottom,250,620,hud_style.EDGE)
+            self._box(20,bottom+2,248,618,hud_style.PANEL)
+            self.font.draw(34,592,'새 도전 과제 달성',YELLOW,max_width=200)
+            for i, name in enumerate(controller.new_achievements):
+                self.font.draw(34,558-32*i,name,GREEN,max_width=200)
         left, right = 270, settings.VIEWPORT_WIDTH - 270
         self._box(left, 264, right, 620, hud_style.EDGE)
         self._box(left+2, 266, right-2, 618, hud_style.PANEL)

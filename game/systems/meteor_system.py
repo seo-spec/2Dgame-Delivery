@@ -142,6 +142,7 @@ class MeteorSystem:
         return new_contacts
 
     def update(self, dt, motorcycle, buildings, *, apply_damage):
+        self.damaged_cargo = False
         if self.paused or self.closed or self.stage_state in (StageState.FAILED, StageState.CLEAR):
             return set()
         apply_damage = apply_damage and self.stage_state == StageState.DELIVERING
@@ -226,7 +227,10 @@ class MeteorSystem:
             self.grace_until = landing_time + config.CONTACT_GRACE_DURATION
             if apply_damage:
                 for cargo in motorcycle.cargo_list:
+                    before = cargo.current_durability
                     cargo.apply_meteor_damage()
+                    if cargo.current_durability < before:
+                        self.damaged_cargo = True
         self.message = ('운석 피격: 안전 위치 보정·정지 / 크레이터 3초 차단'
                         if impacted else '운석 착지: 크레이터 3초 차단')
         if expires <= self.clock:
