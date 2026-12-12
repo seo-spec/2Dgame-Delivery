@@ -1,7 +1,7 @@
 """배송 단계의 진행 상태와 시간·목표 판정."""
 
 from enum import Enum
-from math import floor
+from math import floor, hypot
 
 from game.systems.delivery import SATISFIED_REWARD_MULTIPLIER
 from game.config.settings import STAGE_1_TARGET_REVENUE, STAGE_1_TIME_LIMIT
@@ -15,6 +15,32 @@ class StageState(Enum):
     FAILED = '실패'
 
 
+COMBO_BONUS = 50
+
+
+def navigation_target(houses, x, y, depot=None):
+    """마감이 빠른 주문을 우선하고, 같은 마감이면 가까운 구역을 선택한다."""
+    def waypoint(label, bounds):
+        left, bottom, right, top = bounds
+        dx, dy = (left + right) / 2 - x, (bottom + top) / 2 - y
+        return label, dx, dy, hypot(dx, dy)
+
+    if depot is not None:
+        return waypoint('배달소', depot)
+    choices = []
+    for house in houses:
+        if house.delivered:
+            continue
+        pending = house.accepted_at is None
+        bounds = house.pickup if pending else house.get_zone_bounds()
+        if bounds:
+            point = waypoint('+' + house.label[0] if pending else house.label, bounds)
+            deadline = float('inf') if pending else house.accepted_at + house.deadline
+            choices.append((deadline, point))
+    if choices:
+        return min(choices, key=lambda item: (item[0], item[1][3]))[1]
+
+
 class GameController:
     def __init__(self, time_limit=STAGE_1_TIME_LIMIT, target_revenue=STAGE_1_TARGET_REVENUE,
                  stage_config=None):
@@ -26,6 +52,31 @@ class GameController:
         self.return_elapsed = 0.0
         self.failure_reason = ''
         self.remaining_max_revenue = 0
+        self.combo = self.best_combo = self.perfect_count = self.accidents = 0
+        self.navigation = None
+
+    def register_impact(self):
+        if self.state in (StageState.DELIVERING, StageState.RETURNING):
+            self.accidents += 1
+            self.combo = 0
+
+    def score_delivery(self, house, cargo):
+        perfect = house.delivered_mood == '만족' and cargo.current_durability >= cargo.max_durability
+        self.combo = self.combo + 1 if perfect else 0
+        self.best_combo = max(self.best_combo, self.combo)
+        self.perfect_count += int(perfect)
+        bonus = COMBO_BONUS if self.combo >= 2 else 0
+        house.reward += bonus
+        return bonus
+
+    def grade(self, revenue):
+        if self.state != StageState.CLEAR:
+            return None
+        if revenue * 10 >= self.target_revenue * 12 and not self.accidents:
+            return 'S'
+        if revenue * 10 >= self.target_revenue * 11:
+            return 'A'
+        return 'B' if not self.accidents else 'C'
 
     def start_delivery(self):
         if self.state != StageState.WAITING:
@@ -54,14 +105,21 @@ class GameController:
             return
         cargo_by_id = {cargo.cargo_id: cargo for cargo in cargo_list}
         self.remaining_max_revenue = 0
+        possible_perfects = 0
         for house in delivery_houses:
             if house.accepted_at is None:
                 self.remaining_max_revenue += floor(house.base_fee * SATISFIED_REWARD_MULTIPLIER)
+                possible_perfects += 1
                 continue
             cargo = cargo_by_id.get(house.cargo_id)
             if house.delivered or cargo is None or cargo.delivered or cargo.current_durability <= 0.0:
                 continue
             self.remaining_max_revenue += house.expected_reward(cargo, self.elapsed_time)
+            if (cargo.current_durability >= cargo.max_durability
+                    and house.get_customer_mood(self.elapsed_time) == '만족'):
+                possible_perfects += 1
+        # 콤보로 목표에 도달할 수 있는 판을 미리 실패 처리하지 않는다.
+        self.remaining_max_revenue += COMBO_BONUS * max(0, possible_perfects - (0 if self.combo else 1))
         if total_revenue + self.remaining_max_revenue < self.target_revenue:
             self.failure_reason = '배송 수익·화물 손상·벌금으로 목표 달성 불가'
             self.state = StageState.FAILED

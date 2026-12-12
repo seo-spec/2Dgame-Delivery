@@ -47,7 +47,7 @@ from game.systems.traffic_ai import TrafficAI
 from game.config.progress import record_clear
 from game.config.stages import get_selected_stage, get_next_stage, select_stage, unlock_next_stage
 from game.config.simulation import MAX_FRAME_TIME, MAX_STEP_TIME
-from game.systems.stage import GameController, StageState
+from game.systems.stage import GameController, StageState, navigation_target
 from game.ui.hud import CargoDebugText
 from game.ui.meteor_notices import MeteorNotices
 from game.ui.delivery_markers import ZoneMarkers
@@ -534,6 +534,9 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
                                   hypot(motorcycle.x - previous_x, motorcycle.y - previous_y))
     collided = bool(hits) or meteor_system.landed_on_player
     fresh_contacts = meteor_system.suppress_crater_contacts(hits - contact_obstacles)
+    if (fresh_contacts and not collision_applied) or meteor_system.landed_on_player:
+        controller.register_impact()
+        cargo_debug_text.burst(motorcycle, 'impact')
     if fresh_contacts and not collision_applied:
         # 직접 피해는 충돌 감속 전 속도로 화물마다 한 번만 계산한다.
         impact_speed = motorcycle.speed
@@ -590,9 +593,15 @@ def _simulate_step(step_dt, delivery_input, delivery_time, collision_applied):
         if house is not None and house.try_deliver(
                 motorcycle.x, motorcycle.y, motorcycle.cargo_list, controller.elapsed_time):
             # 선택한 한 집만 완료·정산한다. 완료된 집은 다음 선택에서 제외한다.
+            cargo = next(c for c in motorcycle.cargo_list if c.cargo_id == house.cargo_id)
+            bonus = controller.score_delivery(house, cargo)
             total_revenue += house.reward
-            cargo_debug_text.record_delivery_success(house)
-            cargo_debug_text.pop_feedback(f'+{house.reward:,}원', (161, 247, 179), motorcycle)
+            cargo_debug_text.record_delivery_success(house, controller.combo, bonus)
+            cargo_debug_text.burst(motorcycle, 'coin')
+            text = f'+{house.reward:,}원'
+            if controller.combo:
+                text = f'PERFECT ×{controller.combo}  {text}'
+            cargo_debug_text.pop_feedback(text, (255, 215, 100) if controller.combo else (161, 247, 179), motorcycle)
             camera.shake(2.0)
             print(
                 f'[배송 완료] 배송지={house.house_id}, 화물={house.cargo_id}, '
@@ -675,6 +684,11 @@ def draw():
         notice_obstacles.append((270, 206, camera.viewport_width - 270, 442))
     cargo_debug_text.begin_notices(notice_obstacles)
     diagnostics = traffic_penalties.diagnostics(motorcycle) if debug_view.enabled else ()
+    controller.navigation = None
+    if controller.state in (StageState.DELIVERING, StageState.RETURNING):
+        controller.navigation = navigation_target(
+            delivery_houses, motorcycle.x, motorcycle.y,
+            pickup_bounds if controller.state == StageState.RETURNING else None)
     cargo_debug_text.draw(motorcycle.cargo_list, total_revenue, delivery_houses, controller,
                           traffic_diagnostics=diagnostics)
     cargo_debug_text.draw_floating(camera)
@@ -685,7 +699,7 @@ def draw():
         cargo_debug_text.draw_delivery_hint(target)
     cargo_debug_text.draw_pickup_hint(controller.state == StageState.WAITING and in_pickup_zone())
     if controller.state == StageState.CLEAR:
-        cargo_debug_text.draw_clear_result(delivery_houses, total_revenue, controller.target_revenue,
+        cargo_debug_text.draw_clear_result(delivery_houses, total_revenue, controller,
                                            next_stage=get_next_stage(current_stage), return_elapsed=controller.return_elapsed)
     if controller.state == StageState.CLEAR:
         cargo_debug_text.draw_restart_hint()

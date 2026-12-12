@@ -1,6 +1,6 @@
 """상단 진행 정보와 우측 통합 배송 HUD."""
 
-from math import ceil
+from math import ceil, cos, sin, tau
 from collections import deque
 
 from pico2d import get_canvas_height, draw_rectangle
@@ -13,7 +13,7 @@ from game.core import debug_view
 from game.core import game_framework
 from game.config import settings
 from game.config.fonts import FONT_PATH
-from game.systems.stage import StageState
+from game.systems.stage import COMBO_BONUS, StageState
 from game.systems.traffic_penalties import FINE_AMOUNT
 
 FONT_SIZE = 18
@@ -37,6 +37,7 @@ class CargoDebugText:
         self.notices = NoticeStack(self.font, self.progress_hud.label_font)
         # 현재 스테이지 배송 수만큼 보관하고 한 건씩 표시한다.
         self.floating = []
+        self.bursts = deque(maxlen=8)
         self.delivery_feedback = deque()
         self.feedback_seen = set()
         self.feedback_remaining = 3.0
@@ -52,30 +53,64 @@ class CargoDebugText:
         self.menu_font.close()
         self.progress_hud.close()
 
-    def record_delivery_success(self, house):
+    def record_delivery_success(self, house, combo=0, bonus=0):
         """정산이 끝난 성공 데이터만 복사한다. UI에서 보상을 다시 계산하지 않는다."""
         if not house.delivered or house.house_id in self.feedback_seen:
             return
         if len(self.feedback_seen) >= self.delivery_count:
             return
         self.feedback_seen.add(house.house_id)
-        self.delivery_feedback.append(
-            f'{house.label} 배송 완료 · +{house.reward:,}원 · 고객 {house.delivered_mood or "보통"}')
+        detail = f'고객 {house.delivered_mood or "보통"}'
+        if combo:
+            detail = f'PERFECT · {combo}콤보'
+            if bonus:
+                detail += f' (보너스 {bonus}원 포함)'
+        self.delivery_feedback.append(f'{house.label} 배송 완료 · +{house.reward:,}원 · {detail}')
+
+    def burst(self, bike, kind):
+        self.bursts.append((kind, bike.x, bike.y, 0.0))
+
+    def draw_bursts(self, camera):
+        for kind, x, y, age in self.bursts:
+            sx, sy = camera.world_to_screen(x, y)
+            for i in range(10):
+                angle = tau*i/10
+                radius = 15 + age*(90 + i%3*35)
+                px = sx + cos(angle)*radius
+                py = sy + sin(angle)*radius - 260*age**2
+                if kind == 'coin':
+                    py += 135*age
+                if not (6 < px < camera.viewport_width-6 and 6 < py < camera.viewport_height-72):
+                    continue
+                if kind == 'coin':
+                    w = 1 + 3*abs(cos(age*15 + i))
+                    self._box(px-w, py-5, px+w, py+5, (178, 102, 43))
+                    self._box(px-w, py-3, px+w, py+4, YELLOW)
+                    self._box(px-1, py-2, px+1, py+3, (255, 248, 183))
+                else:
+                    r = 3 - age*7
+                    self._box(px-r, py-r, px+r, py+r, YELLOW if i%2 else (255, 108, 54))
 
     def pop_feedback(self, text, color, bike):
         self.floating.append((text, color, bike.x, bike.y, 0.0))
 
     def draw_floating(self, camera):
+        self.draw_bursts(camera)
         for text, color, x, y, age in self.floating:
             sx, sy = camera.world_to_screen(x, y)
             if not (0 <= sx <= camera.viewport_width and 0 <= sy <= camera.viewport_height):
                 continue
-            left = max(4, min(camera.viewport_width - 134, sx - 48))
+            width = 232 if text.startswith('PERFECT') else 130
+            left = max(4, min(camera.viewport_width - width - 4, sx - width//2))
             top = max(16, min(camera.viewport_height - 78, sy + 55 + age * 37))
-            self.font.draw(round(left+1), round(top-1), text, NAVY, max_width=130)
-            self.font.draw(round(left), round(top), text, color, max_width=130)
+            self.font.draw(round(left+1), round(top-1), text, NAVY, max_width=width)
+            self.font.draw(round(left), round(top), text, color, max_width=width)
 
     def update_delivery_feedback(self, dt):
+        for _ in range(len(self.bursts)):
+            kind, x, y, age = self.bursts.popleft()
+            if age + dt < (0.55 if kind == 'coin' else 0.30):
+                self.bursts.append((kind, x, y, age + dt))
         self.floating = [(t, c, x, y, age + dt) for t, c, x, y, age in self.floating
                          if age + dt < .85]
         # 실제 배치된 시간만 소비해 경고/조작에 밀린 알림이 보이기 전에 사라지지 않는다.
@@ -242,7 +277,8 @@ class CargoDebugText:
         left,bottom,right,top=self.clear_continue_bounds()
         return left<=x<=right and bottom<=y<=top
 
-    def draw_clear_result(self, delivery_houses, total_revenue, target_revenue, next_stage=None, return_elapsed=0):
+    def draw_clear_result(self, delivery_houses, total_revenue, controller, next_stage=None, return_elapsed=0):
+        target_revenue = controller.target_revenue
         completed = sum(house.delivered for house in delivery_houses)
         left, bottom, right, top = 270, 264, settings.VIEWPORT_WIDTH - 270, 442
         self._box(left + 2, bottom, right - 2, top, hud_style.EDGE)
@@ -251,8 +287,11 @@ class CargoDebugText:
         self._box(left + 4, top - 4, right - 4, top - 2, hud_style.HIGHLIGHT)
         self._box(left + 2, bottom + 10, left + 4, top - 10, hud_style.MINT)
         inner_width = right - left - 44
-        self.menu_font.draw(left + 22, 414, 'STAGE CLEAR', hud_style.CREAM,
-                            max_width=inner_width)
+        grade = controller.grade(total_revenue)
+        self.menu_font.draw(left + 22, 414, 'STAGE CLEAR', hud_style.CREAM, max_width=inner_width-130)
+        self.menu_font.draw(right-134, 414, f'{grade} 등급',
+                            {'S': YELLOW, 'A': GREEN, 'B': hud_style.PICKUP_BLUE, 'C': WHITE}[grade],
+                            max_width=112)
         self._box(left + 22, 392, right - 22, 394, hud_style.EDGE)
         self.progress_hud.label_font.draw(left + 22, 371, '최종 배송', hud_style.MUTED,
                                           max_width=100)
@@ -263,10 +302,11 @@ class CargoDebugText:
                                           max_width=100)
         self.progress_hud.timer_font.draw(left + 132, 337, f'{total_revenue:,}원',
                                           hud_style.AMBER, max_width=inner_width - 110)
-        self.font.draw(left + 22, 313, f"복귀 소요 {return_elapsed:.1f}초", hud_style.CREAM, max_width=inner_width)
+        self.font.draw(left + 22, 313, f'PERFECT {controller.perfect_count}건 · 최고 {controller.best_combo}콤보 · 충돌 {controller.accidents}회',
+                       hud_style.CREAM, max_width=inner_width)
         achieved = total_revenue >= target_revenue
         self.font.draw(left + 22, 289,
-                       f'목표 {target_revenue:,}원: ' + ('달성' if achieved else '미달성'),
+                       f'목표 {target_revenue:,}원 달성 · 복귀 {return_elapsed:.1f}초',
                        hud_style.MINT if achieved else hud_style.RED, max_width=inner_width)
         bl,bb,br,bt=self.clear_continue_bounds()
         self._box(bl,bb,br,bt,hud_style.EDGE)
@@ -303,6 +343,13 @@ class CargoDebugText:
             self._box(left + 4, top - 4, right - 4, top - 2, hud_style.HIGHLIGHT)
 
         panel(cx - 205, cy - 215, cx + 205, cy + 190, hud_style.EDGE, hud_style.PANEL)
+        panel(cx - 268, cy - 310, cx + 268, cy - 227, hud_style.EDGE, hud_style.PANEL)
+        for i, line in enumerate((
+                '화살표는 마감이 빠른 배송지의 방향과 직선거리를 표시해요.',
+                f'만족 + 내구 100% = PERFECT · 2콤보부터 건당 +{COMBO_BONUS}원',
+                'S  무충돌 120%    A  110%    B  무충돌 클리어    C  클리어')):
+            self.progress_hud.label_font.draw(round(cx-250), round(cy-246-i*22), line,
+                                              hud_style.CREAM, max_width=500)
         self.menu_font.draw(round(cx - 63), round(cy + 135), 'PAUSED', hud_style.CREAM,
                             max_width=220)
         self._box(cx - 165, cy + 103, cx + 165, cy + 105, hud_style.EDGE)

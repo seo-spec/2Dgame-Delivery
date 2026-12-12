@@ -90,5 +90,20 @@ class ProgressHUD:
         hint, hint_color = objective_hint(controller.state, completed, total, revenue, controller.target_revenue)
         self.label_font.draw(state_x + 8, height - 26, hint, hint_color,
                              max_width=right - state_x - 24)
-        self.value_font.draw(state_x + 8, height - 47, controller.state.value, state_color,
-                             max_width=right - state_x - 24)
+        if controller.navigation:
+            name, dx, dy, distance = controller.navigation
+            cx, cy = state_x + 19, height - 47
+            if distance:
+                ux, uy = dx / distance, dy / distance
+                # 화살표를 직접 그려 폰트의 방향 문자 지원 여부와 무관하게 회전한다.
+                for i in range(-8, 10):
+                    x, y = cx + ux*i, cy + uy*i
+                    for side in (-1, 1):
+                        offset = side*(9-i) if i >= 2 else 0
+                        px, py = x - uy*offset, y + ux*offset
+                        self._box(px-1, py-1, px+2, py+2, PICKUP_BLUE)
+            self.label_font.draw(state_x + 38, cy, f'{name} {round(distance)}px',
+                                 CREAM, max_width=right-state_x-44)
+        else:
+            self.value_font.draw(state_x + 8, height - 47, controller.state.value, state_color,
+                                 max_width=right - state_x - 24)
