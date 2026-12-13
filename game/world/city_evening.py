@@ -54,16 +54,23 @@ class CityEvening:
         if self.visible(sx, sy, width, height):
             self.light.draw(sx, sy, width, height)
 
-    def draw_lights(self, bike, traffic):
+    def draw_lights(self, bike, traffic, elapsed=0):
         c = self.camera
         self.tint.draw(c.viewport_left + c.viewport_width/2, c.viewport_bottom + c.viewport_height/2,
                        c.viewport_width, c.viewport_height)
-        self.light.opacify(.42)
         for x, y, width in self.windows:
-            self.glow(x, y, width, 19)
+            if self.visible(*c.world_to_screen(x, y), width, 24):
+                self.light.opacify(.54 + .16 * sin(elapsed * .65 + x + y))
+                self.glow(x, y, width, 24)
+                self.glow(x, y, width * .55, 11)
+        self.light.opacify(.32)
+        for x, y in self.lamps:
+            self.glow(x+8, y+60, 105, 90)
+            self.glow(x+8, y, 110, 46)
         self.light.opacify(.85)
         for x, y in self.lamps:
             self.glow(x+8, y+60, 38, 30)
+            self.glow(x+8, y+60, 14, 10)
         for vehicle in traffic.vehicles:
             x, y, angle = vehicle.pose
             fx, fy = cos(angle), sin(angle)

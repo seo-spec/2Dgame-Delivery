@@ -31,6 +31,7 @@ from game.core import debug_view
 from game.core import game_world
 from game.core import loading_feedback
 from game.world.camera import Camera
+from game.world.weather import Weather
 from game.objects.cargo import Cargo
 from game.config.cargo_types import CARGO_TYPES
 from game.systems.static_collision import RectObstacle, move_circle
@@ -57,6 +58,7 @@ from game.ui.stage_intro import StageIntro
 
 motorcycle = None
 camera = None
+weather = None
 cargo_debug_text = None
 minimap = None
 solid_obstacles = []
@@ -148,7 +150,7 @@ def init(stage_config=None, order_plan=None):
     global traffic_penalties, traffic_ai
     global meteor_system, meteor_notices
     global minimap
-    global motorcycle, camera, cargo_debug_text, space_pressed, delivery_requested
+    global motorcycle, camera, weather, cargo_debug_text, space_pressed, delivery_requested
     global controller, total_revenue
     global pickup_bounds
     global restart_frame, paused, pause_selection
@@ -173,6 +175,8 @@ def init(stage_config=None, order_plan=None):
     loading_feedback.checkpoint('도시 환경 준비')
     meteor_system = MeteorSystem(road_map)
     game_world.add_object(road_map, game_world.BACKGROUND)
+    weather = Weather(road_map)
+    game_world.add_object(weather, game_world.BACKGROUND)
     signals = []
     for decoration in create_decorations(camera, road_map.config, road_map.roads):
         loading_feedback.checkpoint()
@@ -245,7 +249,7 @@ def finish():
     static_colliders.clear()
     global minimap
     minimap = None
-    global motorcycle, camera, cargo_debug_text, space_pressed, delivery_requested
+    global motorcycle, camera, weather, cargo_debug_text, space_pressed, delivery_requested
     global controller, total_revenue
     global pickup_bounds
     global paused, pause_selection, restart_frame
@@ -264,6 +268,7 @@ def finish():
         motorcycle.pressed_keys.clear()
     motorcycle = None
     camera = None
+    weather = None
     if cargo_debug_text is not None:
         cargo_debug_text.close()
     cargo_debug_text = None
@@ -649,7 +654,8 @@ def draw():
     clear_canvas()
     game_world.render()
     if traffic_ai is not None:
-        traffic_ai.road_map.evening.draw_lights(motorcycle, traffic_ai)
+        traffic_ai.road_map.evening.draw_lights(motorcycle, traffic_ai, weather.elapsed)
+    weather.draw_air()
     label_reserved = [
         (camera.viewport_left, get_canvas_height() - 78,
          camera.viewport_left + camera.viewport_width, get_canvas_height()),
